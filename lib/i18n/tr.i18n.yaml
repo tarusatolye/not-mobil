@@ -209,7 +209,7 @@ login:
       browserDidntOpen: Giriş sayfası açılmadıysa buraya tıklayın
 profile:
   title: Hesap
-  logout: Çıkış yap
+  logout: Oturumu kapat
   quotaUsage: Toplam $total alanın $used kadarını ($percent%) kullandınız
   connectedTo: Bağlanılan sunucu
   quickLinks:
@@ -422,7 +422,7 @@ tarus:
     girisEkraninaDon: Giriş ekranına dön
   cikis:
     denetleniyor: Eşitleme denetleniyor…
-    baslik: Çıkış yap
+    baslik: Oturumu kapat
     aciklama: Bu cihazdaki notlar silinecek. Notlarınız not.tarus.tr'de kalır; yeniden giriş yaptığınızda cihaza iner.
     esitlenmemisBaslik: Eşitlenmemiş değişiklik var
     esitlenmemisAciklama: '${n} notta henüz not.tarus.tr''ye eşitlenmemiş değişiklik var. Şimdi çıkarsanız bu değişiklikler kaybolur.'

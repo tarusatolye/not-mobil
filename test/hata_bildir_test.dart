@@ -47,7 +47,11 @@ void main() {
     expect(govde['title'], 'Kalem çizmiyor');
     expect(govde['module'], 'Ayarlar');
     expect(govde['screenshot'], 'data:image/png;base64,AQID');
-    expect((govde['meta'] as Map)['appVersion'], isNotEmpty);
+    expect(
+      (govde['meta'] as Map)['appVersion'],
+      matches(RegExp(r'^\d+\.\d+\.\d+\+\d+$')),
+    );
+    expect((govde['meta'] as Map)['client'], 'not-mobil');
   });
 
   test('sunucunun hata ayrıntısını iletir', () async {

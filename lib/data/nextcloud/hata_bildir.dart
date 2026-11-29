@@ -38,6 +38,10 @@ abstract final class HataBildir {
     return _ekranAdlari[a.toLowerCase()] ?? a;
   }
 
+  /// Bildirimdeki sürüm: «1.3.2+103020» (pusula-mobil `hataSurumu.ts`; Hata
+  /// Panosu `+` sonrasını sürüm karşılaştırmasında yok sayar).
+  static String get surum => '$buildName+$buildNumber';
+
   static bool get bagliMi => stows.ncPassword.value.isNotEmpty;
 
   static Uri get sunucu => stows.url.value.isEmpty
@@ -80,7 +84,8 @@ abstract final class HataBildir {
           'meta': {
             'platform': Platform.operatingSystem,
             'platformVersion': Platform.operatingSystemVersion,
-            'appVersion': buildName,
+            'client': 'not-mobil',
+            'appVersion': surum,
           },
         }),
       );

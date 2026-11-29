@@ -170,7 +170,7 @@ class _Translations$profile$tr extends Translations$profile$en {
 
 	// Translations
 	@override String get title => 'Hesap';
-	@override String get logout => 'Çıkış yap';
+	@override String get logout => 'Oturumu kapat';
 	@override String quotaUsage({required Object total, required Object used, required Object percent}) => 'Toplam ${total} alanın ${used} kadarını (${percent}%) kullandınız';
 	@override String get connectedTo => 'Bağlanılan sunucu';
 	@override late final _Translations$profile$quickLinks$tr quickLinks = _Translations$profile$quickLinks$tr._(_root);
@@ -946,7 +946,7 @@ class _Translations$tarus$cikis$tr extends Translations$tarus$cikis$en {
 
 	// Translations
 	@override String get denetleniyor => 'Eşitleme denetleniyor…';
-	@override String get baslik => 'Çıkış yap';
+	@override String get baslik => 'Oturumu kapat';
 	@override String get aciklama => 'Bu cihazdaki notlar silinecek. Notlarınız not.tarus.tr\'de kalır; yeniden giriş yaptığınızda cihaza iner.';
 	@override String get esitlenmemisBaslik => 'Eşitlenmemiş değişiklik var';
 	@override String esitlenmemisAciklama({required Object n}) => '${n} notta henüz not.tarus.tr\'ye eşitlenmemiş değişiklik var. Şimdi çıkarsanız bu değişiklikler kaybolur.';

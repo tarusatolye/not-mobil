@@ -227,8 +227,8 @@ class Translations$profile$en {
 	/// en: 'Account'
 	String get title => 'Account';
 
-	/// en: 'Log out'
-	String get logout => 'Log out';
+	/// en: 'Sign out'
+	String get logout => 'Sign out';
 
 	/// en: 'You're using $used of $total ($percent%)'
 	String quotaUsage({required Object used, required Object total, required Object percent}) => 'You\'re using ${used} of ${total} (${percent}%)';
@@ -1603,8 +1603,8 @@ class Translations$tarus$cikis$en {
 	/// en: 'Checking sync…'
 	String get denetleniyor => 'Checking sync…';
 
-	/// en: 'Log out'
-	String get baslik => 'Log out';
+	/// en: 'Sign out'
+	String get baslik => 'Sign out';
 
 	/// en: 'The notes on this device will be deleted. Your notes stay on not.tarus.tr and are downloaded again when you sign in.'
 	String get aciklama => 'The notes on this device will be deleted. Your notes stay on not.tarus.tr and are downloaded again when you sign in.';
@@ -1624,8 +1624,8 @@ class Translations$tarus$cikis$en {
 	/// en: 'Sync'
 	String get esitle => 'Sync';
 
-	/// en: 'Log out anyway'
-	String get yineDeCik => 'Log out anyway';
+	/// en: 'Sign out anyway'
+	String get yineDeCik => 'Sign out anyway';
 
 	/// en: 'Sync started. You can log out again once it finishes.'
 	String get esitlemeBasladi => 'Sync started. You can log out again once it finishes.';

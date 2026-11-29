@@ -209,7 +209,7 @@ login:
       browserDidntOpen: Login page didn't open? Click here
 profile:
   title: Account
-  logout: Log out
+  logout: Sign out
   quotaUsage: You're using $used of $total ($percent%)
   quotaUsageUncapped: You're using $used
   connectedTo: Connected to
@@ -421,14 +421,14 @@ tarus:
     girisEkraninaDon: Back to sign in
   cikis:
     denetleniyor: Checking sync…
-    baslik: Log out
+    baslik: Sign out
     aciklama: The notes on this device will be deleted. Your notes stay on not.tarus.tr and are downloaded again when you sign in.
     esitlenmemisBaslik: Unsynced changes
     esitlenmemisAciklama: '${n} notes have changes that are not synced to not.tarus.tr yet. If you log out now, these changes will be lost.'
     denetlenemediBaslik: Could not check sync
     denetlenemediAciklama: not.tarus.tr could not be reached, so it is unknown whether the notes on this device are synced. If you log out, the notes are deleted from this device and unsynced changes are lost.
     esitle: Sync
-    yineDeCik: Log out anyway
+    yineDeCik: Sign out anyway
     esitlemeBasladi: Sync started. You can log out again once it finishes.
   esitleme:
     gecici: The server is not responding right now. Your notes are safe on this device; syncing will retry automatically.

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:saber/data/nextcloud/hata_bildir.dart';
 import 'package:saber/pages/user/hata_bildir_sayfasi.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
+import 'package:saber/tarus/tarus_olcu.dart';
 import 'package:saber/tarus/tarus_renkler.dart';
 
 /// Basılı tutma menüsü: web'deki sağ tık menüsünün mobil karşılığı
@@ -85,7 +86,7 @@ class _HataBildirDiyalogu extends StatelessWidget {
       backgroundColor: r.card,
       insetPadding: const EdgeInsets.all(24),
       shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(24)),
+        borderRadius: const BorderRadius.all(Radius.circular(TarusOlcu.rModal)),
         side: BorderSide(color: r.border),
       ),
       child: ConstrainedBox(
