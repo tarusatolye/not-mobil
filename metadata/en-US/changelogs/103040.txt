@@ -1,0 +1,1 @@
+Settings and dialogs match the other tarus apps; Hata bildir reports include the app version.
