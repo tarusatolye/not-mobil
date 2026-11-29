@@ -1,0 +1,1 @@
+Long-press Hata bildir (report a bug) is now a small centered dialog; reports include the page name and app version.
