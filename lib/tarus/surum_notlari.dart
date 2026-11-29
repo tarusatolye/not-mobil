@@ -10,6 +10,12 @@ const ilkYayin = '2 Ekim 2026';
 
 const surumNotlari = <SurumNotu>[
   SurumNotu(
+    '1.3.4',
+    '30 Kasım 2026',
+    'Ayarlar ve pencereler diğer tarus uygulamalarıyla aynı görünümde; '
+        'Hata bildir artık uygulama sürümünü de gönderir.',
+  ),
+  SurumNotu(
     '1.3.3',
     '29 Kasım 2026',
     'Ayarlar ve pencereler diğer tarus uygulamalarıyla aynı görünümde: '
