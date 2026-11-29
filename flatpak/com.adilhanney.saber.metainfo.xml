@@ -207,7 +207,8 @@
         <release version="1.3.2" date="2026-11-29">
             <description>
                 <ul>
-                    <li>Release_notes_will_be_added_here</li>
+                    <li>Long-press Hata bildir (report a problem) is now a small centered dialog</li>
+                    <li>Reports include the page name and the app version</li>
                 </ul>
             </description>
         </release>
