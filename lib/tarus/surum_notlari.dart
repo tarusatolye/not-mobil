@@ -10,6 +10,13 @@ const ilkYayin = '2 Ekim 2026';
 
 const surumNotlari = <SurumNotu>[
   SurumNotu(
+    '1.3.2',
+    '29 Kasım 2026',
+    'Bir sorunla karşılaşınca ekrana uzun basıp Hata bildir’i seçebilirsiniz; '
+        'menü artık ortada küçük bir pencere olarak açılır. Bildirimle birlikte '
+        'bulunduğunuz sayfanın Türkçe adı ve uygulama sürümü de gönderilir.',
+  ),
+  SurumNotu(
     '1.3.1',
     '15 Kasım 2026',
     'Hesap ekranı diğer tarus uygulamalarıyla aynı düzende: profil kartı, '

@@ -17,6 +17,27 @@ abstract final class HataBildir {
   /// Pusula alanı metin; ekran görüntüsü base64 gömülür, büyükse reddedilir.
   static const enBuyukGoruntu = 2 * 1024 * 1024;
 
+  /// Bildirimdeki ekran adı: teknik rota/alt sayfa adı yerine kullanıcının
+  /// gördüğü Türkçe ad (pusula-mobil `ekranAdi.ts`). Bilinmeyen ad olduğu
+  /// gibi döner; boşsa uygulama adı.
+  static const _ekranAdlari = {
+    'recent': 'Hızlı Bakış',
+    'home': 'Hızlı Bakış',
+    'browse': 'Notlar',
+    'whiteboard': 'Beyaz tahta',
+    'settings': 'Ayarlar',
+    'login': 'Giriş',
+    'profile': 'Hesap',
+    'logs': 'Kayıtlar',
+    'edit': 'Not düzenleyici',
+  };
+
+  static String ekranAdi(String? ad) {
+    final a = (ad ?? '').trim();
+    if (a.isEmpty) return 'Not Mobil';
+    return _ekranAdlari[a.toLowerCase()] ?? a;
+  }
+
   static bool get bagliMi => stows.ncPassword.value.isNotEmpty;
 
   static Uri get sunucu => stows.url.value.isEmpty
@@ -52,7 +73,7 @@ abstract final class HataBildir {
         body: jsonEncode({
           'title': baslik.trim(),
           'description': aciklama.trim(),
-          'module': modul,
+          'module': ekranAdi(modul),
           'screenshot': goruntu == null
               ? ''
               : 'data:$goruntuTuru;base64,${base64Encode(goruntu)}',

@@ -164,6 +164,7 @@ derlenir (Visual Studio Build Tools gerekir). Build Tools yoksa yerel deneme iç
 çeviren yerel bir kopya kullanılabilir (2026-10-07 turunda böyle çalıştırıldı; commit edilmez).
 
 ## Sürüm notları
+- **1.3.2** (2026-11-29): Uzun basma Hata bildir menüsü ortada küçük pencere oldu; bildirime Türkçe sayfa adı ve uygulama sürümü eklenir (`lib/components/baglam_menusu.dart`, `lib/data/nextcloud/hata_bildir.dart`).
 - **1.3.1** (2026-11-15, tarus-kabuk mobil eşitlemesi; 15 Kasım denetimi sonrası): Hesap ekranı (`/profile`,
   `done_login_step.dart`) Arkiv/Sistem Hesap yapısına alındı: ortalı profil kartı (baş harf avatarı, ad, e-posta,
   «Pusula hesabı» rozeti, «Tarus Kimlik & SSO Profili» → `TarusBaglantilar.kimlik`), bölümler Eşitleme ve depolama

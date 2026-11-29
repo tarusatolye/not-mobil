@@ -55,10 +55,10 @@ void main() {
   ) async {
     await tester.pumpWidget(uygulama());
     await basiliTut(tester, find.byKey(const Key('bos')));
-    expect(find.text('Hata bildir'), findsOneWidget);
+    expect(find.text('Hata bildir'), findsNWidgets(2));
     expect(find.text('Vazgeç'), findsOneWidget);
 
-    await tester.tap(find.text('Bildir'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Hata bildir'));
     await tester.pumpAndSettle();
     expect(find.byType(HataBildirSayfasi), findsOneWidget);
     expect(find.text('Ekran: Deneme'), findsOneWidget);
