@@ -10,6 +10,13 @@ const ilkYayin = '2 Ekim 2026';
 
 const surumNotlari = <SurumNotu>[
   SurumNotu(
+    '1.3.3',
+    '29 Kasım 2026',
+    'Ayarlar ve pencereler diğer tarus uygulamalarıyla aynı görünümde: '
+        'Tema Görünüm bölümünde, çıkış düğmesi «Oturumu kapat», pencere '
+        'köşeleri daha yuvarlak. Hata bildir artık uygulama sürümünü de gönderir.',
+  ),
+  SurumNotu(
     '1.3.2',
     '29 Kasım 2026',
     'Bir sorunla karşılaşınca ekrana uzun basıp Hata bildir’i seçebilirsiniz; '
