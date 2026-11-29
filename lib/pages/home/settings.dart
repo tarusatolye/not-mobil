@@ -208,7 +208,8 @@ class _SettingsPageState extends State<SettingsPage> {
                     ],
                   ),
 
-                  TarusBolumEtiketi(t.tarus.ayar.tema),
+                  // Tema, Pusula'daki gibi Görünüm bölümünün parçasıdır.
+                  const SizedBox(height: 10),
                   const TarusTemaSecici(),
 
                   TarusBolumEtiketi(t.settings.prefCategories.writing),

@@ -147,7 +147,7 @@ class DoneLoginStep extends StatelessWidget {
     final h = t.tarus.hesap;
 
     // Kardeş uygulamaların Hesap ekranı (Arkiv/Sistem/Pusula) yapısı:
-    // profil kartı → bölümler → uygulama kartı → Çıkış yap.
+    // profil kartı → bölümler → uygulama kartı → Oturumu kapat.
     return ListenableBuilder(
       listenable: Listenable.merge([
         stows.gorunenAd,

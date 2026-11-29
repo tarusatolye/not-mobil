@@ -114,7 +114,7 @@ class _HataBildirSayfasiState extends State<HataBildirSayfasi> {
                       Icon(TarusIkon.hataBildir, size: 14, color: r.muted2),
                       const SizedBox(width: 6),
                       Text(
-                        'Ekran: ${widget.modul}',
+                        'Ekran: ${widget.modul}  ·  Sürüm ${HataBildir.surum}',
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,

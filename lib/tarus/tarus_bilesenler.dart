@@ -547,7 +547,7 @@ class const TarusDugmeSirasi(
 }
 
 /// Onay penceresi (Arkiv/Sistem Mobil `Notice.confirm` karşılığı): ortada,
-/// köşe 24, üstte 52 px yuvarlak ikon rozeti, ortalı başlık 17,5 / 800 ve
+/// köşe 22 (Pusula modal), üstte 52 px yuvarlak ikon rozeti, ortalı başlık 17,5 / 800 ve
 /// açıklama, altta [TarusDugmeSirasi]. Kapat düğmesi ve başlık çizgisi yok.
 class TarusOnay extends StatelessWidget {
   const new({
@@ -580,7 +580,7 @@ class TarusOnay extends StatelessWidget {
       backgroundColor: r.card,
       insetPadding: const EdgeInsets.all(24),
       shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(24)),
+        borderRadius: const BorderRadius.all(Radius.circular(TarusOlcu.rModal)),
         side: BorderSide(color: r.border),
       ),
       child: ConstrainedBox(

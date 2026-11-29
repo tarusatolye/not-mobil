@@ -61,7 +61,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Hata bildir'));
     await tester.pumpAndSettle();
     expect(find.byType(HataBildirSayfasi), findsOneWidget);
-    expect(find.text('Ekran: Deneme'), findsOneWidget);
+    expect(find.textContaining('Ekran: Deneme'), findsOneWidget);
   });
 
   testWidgets('Vazgeç menüyü kapatır', (tester) async {
