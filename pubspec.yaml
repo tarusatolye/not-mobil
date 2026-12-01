@@ -69,7 +69,7 @@ dependencies:
 
   pdf: ^3.8.4
   share_plus: ^13.3.1
-  file_picker: ^13.1.0
+  file_picker: ^13.4.1
   android_file_picker:
 
   regexed_validator: ^2.0.0+1
@@ -134,7 +134,7 @@ dependencies:
 
   args: ^2.5.0
 
-  flutter_web_auth_2: ^5.0.1
+  flutter_web_auth_2: ^6.1.0
 
   pdfrx: ^2.6.5 # 2.5.0 requires material_ui
   path: ^1.9.1
@@ -150,7 +150,7 @@ dependencies:
   background_downloader: ^9.6.6
 
   flutter_hooks: ^0.21.4
-  image: ">=4.8.0 <4.11.0" # 4.11+ archive >=4.1 ister; pdf archive<4.1 ile sınırlıyor
+  image: ^4.11.0 # 4.11+ archive >=4.1 ister; pdf archive<4.1 ile sınırlıyor
   pool: ^1.5.2
 
 dev_dependencies:
@@ -170,9 +170,9 @@ dev_dependencies:
 
   yaml: ^3.1.2
 
-  golden_screenshot: ^11.1.1
+  golden_screenshot: ^12.2.0
 
-  sentry_dart_plugin: ^3.1.1
+  sentry_dart_plugin: ^3.6.0
 
 dependency_overrides:
   # https://github.com/GregoryConrad/native_toolchain_rust/issues/103
