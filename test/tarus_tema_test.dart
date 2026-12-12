@@ -101,7 +101,7 @@ void main() {
   });
 
   test('kabuktaki TemaSecici sırasıyla eşleşir (ozluk deposu yanında ise)', () {
-    final kabuk = File('../ozluk/tarus-kabuk/components/TemaSecici.tsx');
+    final kabuk = File('../kabuk/web/components/TemaSecici.tsx');
     if (!kabuk.existsSync()) return; // CI'da ozluk yok
     final idler = RegExp(r"id: '(\w+)'")
         .allMatches(kabuk.readAsStringSync())

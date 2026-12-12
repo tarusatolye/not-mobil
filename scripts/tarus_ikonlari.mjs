@@ -5,7 +5,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const KOK = path.resolve(process.argv[2]);
-const MARKA = path.resolve(KOK, '..', 'ozluk', 'tarus-kabuk', 'marka');
+const MARKA = path.resolve(KOK, '..', 'kabuk', 'marka');
 const { sharpBul } = await import(pathToFileURL(path.join(MARKA, 'sharp-bul.mjs')).href);
 const sharp = sharpBul();
 const marka = JSON.parse(fs.readFileSync(path.join(MARKA, 'marka.json'), 'utf8'));
