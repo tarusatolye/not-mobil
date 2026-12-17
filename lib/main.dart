@@ -30,6 +30,7 @@ import 'package:saber/pages/editor/editor.dart';
 import 'package:saber/pages/home/home.dart';
 import 'package:saber/pages/logs.dart';
 import 'package:saber/pages/user/login.dart';
+import 'package:saber/tarus/acilis_ekrani.dart';
 import 'package:saber/tarus/projeler.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:worker_manager/worker_manager.dart';
@@ -124,7 +125,11 @@ Future<void> appRunner(List<String> args) async {
   });
 
   HttpOverrides.global = NcHttpOverrides();
-  runApp(SentryWidget(child: TranslationProvider(child: const App())));
+  runApp(
+    SentryWidget(
+      child: TranslationProvider(child: const AcilisKatmani(child: App())),
+    ),
+  );
   startSyncAfterLoaded();
   setupBackgroundSync();
 }
