@@ -1,8 +1,6 @@
 # not-mobil — ajan haritası
 
-Not uygulamasının mobil istemcisi: Flutter, Saber çatalı (Saber'den güncelleme alınmaz; dosyaları doğrudan düzenlenir). Kurallar `ozluk/ajan-ozeti.md`, mobil kuralları `ozluk/tarus-kabuk/STANDARTLAR-MOBIL.md`. Ayrıntılı kılavuz `TARUS_NOT.md` (21 KB): bütün okuma, `rg -n "^## " TARUS_NOT.md` ile bölüm aç.
-
-**Belgeler Beyin'e** (kullanıcı 2026-11-14): tasarım, plan, not, rapor ve md belgeleri repoya ya da yerel diske değil Beyin'e yazılır (`bilgi` MCP ya da `PUT https://yetki.tarus.tr/bilgi/belgeler/<yol>/`); repoda yalnız kod ve kodun yanındaki zorunlu belgeler (README, CLAUDE.md, AGENTS.md, CHANGELOG) kalır.
+Not uygulamasının mobil istemcisi: Flutter, Saber çatalı (Saber'den güncelleme alınmaz; dosyaları doğrudan düzenlenir). Kurallar Beyin `ajanlar/ajan-ozeti` (`/mnt/beyin/ajanlar/ajan-ozeti.md`), mobil kuralları Beyin `uygulamalar/kabuk/kurallar/standartlar-mobil`. Ayrıntılı kılavuz `TARUS_NOT.md` (21 KB): bütün okuma, `rg -n "^## " TARUS_NOT.md` ile bölüm aç.
 
 ## Yapı
 - `lib/tarus/` tarus katmanı — yeni arayüzü buradan kur:
@@ -14,7 +12,7 @@ Not uygulamasının mobil istemcisi: Flutter, Saber çatalı (Saber'den güncell
 - Testler `test/*_test.dart`; `test/goldens/` yalnız Linux'ta üretilir.
 
 ## Sürüm
-`dart scripts/bump_version.dart --custom X.Y.Z --quiet` (`dart run` değil) → `lib/data/version.dart`, `pubspec.yaml`; sonra `metadata/en-US/changelogs/<buildNumber>.txt`, `store/play/tr-TR/yenilikler.txt` (≤500 karakter), `lib/tarus/surum_notlari.dart`, `TARUS_NOT.md` «Sürüm notları» ve `ozluk/surum-notlari/surum-notlari-not-mobil.md`. `test/version_test.dart` eşitliği denetler.
+`dart scripts/bump_version.dart --custom X.Y.Z --quiet` (`dart run` değil) → `lib/data/version.dart`, `pubspec.yaml`; sonra `metadata/en-US/changelogs/<buildNumber>.txt`, `store/play/tr-TR/yenilikler.txt` (≤500 karakter), `lib/tarus/surum_notlari.dart`, `TARUS_NOT.md` «Sürüm notları» ve Beyin `surum-notlari/not-mobil/<A-B-C>`. `test/version_test.dart` eşitliği denetler.
 
 ## Doğrulama (derleme gerçekten çalışmalı)
 ```
@@ -28,13 +26,8 @@ Derleme hatası varsa iş bitmemiştir; araç çalışmıyorsa (analiz sunucusu 
 - Saber kodu büyük (`lib/components/canvas`, `lib/data/editor`): ilgisiz yerleri okuma; değişikliği `lib/tarus` ve dokunduğun ekranla sınırla.
 - Birkaç eşlik PR'ı aynı sürümü (1.3.0 gibi) açarsa sürüm dosyaları çakışır; PR'dan önce `main` ile birleştir, notları birleştir.
 
-## Taslak ve onay kuralı
+## Beyin ve onay
 
-- Arayüz ya da tasarım taslağı HTML olarak Beyin'e `<uygulama>/taslak/<ad>.html` yoluyla yazılır; kullanıcıya yerel dosya yolu verilmez.
-- Kullanıcının kararını gerektiren her şey Sistem › Projeler'de onay olarak açılır; karar orada verilir ve ilgili işe düşer.
-
-## Beyin (bilgi kaynağı)
-
-- Göreve başlamadan önce Beyin dizinini oku: `T:\Ortak\Beyin\genel\tarus.md` (Mac: `/Volumes/arkiv/Ortak/Beyin/genel/tarus.md`); sonra yalnız işle ilgili parçayı aç.
-- Paylaşıma erişemeyen ajanlar aynı belgeleri yetki Beyin API'si (`/bilgi/belgeler/<yol>/`) üzerinden okur.
-- Beyin'de gizli değer (parola, anahtar, belirteç) tutulmaz; yalnız nerede durduğu yazılır.
+- Belgeler (tasarım, plan, not, rapor, md) repoya değil Beyin'e yazılır: `bilgi` MCP ya da `PUT https://yetki.tarus.tr/bilgi/belgeler/<yol>/`; repoda yalnız kod ile README, CLAUDE.md, AGENTS.md, CHANGELOG kalır (kullanıcı 2026-11-14).
+- Göreve başlamadan önce Beyin dizinini oku: `/mnt/beyin/genel/tarus.md` (techstorm), `T:\Ortak\Beyin\genel\tarus.md` (Windows), `/Volumes/arkiv/Ortak/Beyin/genel/tarus.md` (Mac); sonra yalnız işle ilgili parçayı aç. Erişemeyen ajan aynı belgeleri yetki API'siyle okur. Beyin'de gizli değer tutulmaz, yalnız nerede durduğu yazılır.
+- Arayüz/tasarım taslağı HTML olarak Beyin'e `<uygulama>/taslak/<ad>.html` yazılır, kullanıcıya yerel dosya yolu verilmez. Kullanıcının kararını gerektiren her şey Sistem › Projeler'de onay olarak açılır.
