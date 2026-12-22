@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:saber/components/home/sentry_consent_dialog.dart';
+import 'package:saber/components/settings/settings_subtitle.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/data/sentry/sentry_init.dart';
 import 'package:saber/i18n/strings.g.dart';
@@ -27,23 +28,12 @@ class const SettingsSentryConsent({super.key}) extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: stows.sentryConsent,
       builder: (context, consent, child) {
-        final subtitle = _getSubtitle();
-        return ListTile(
-          contentPadding: const .symmetric(vertical: 4, horizontal: 16),
-          leading: const Icon(TarusIkon.hataBildir),
-          title: Text(
-            title,
-            style: TextStyle(
-              fontSize: 18,
-              fontStyle:
-                  stows.sentryConsent.value != stows.sentryConsent.defaultValue
-                  ? FontStyle.italic
-                  : null,
-            ),
-          ),
-          subtitle: Text(subtitle, style: const TextStyle(fontSize: 13)),
+        return AyarSatiri(
+          ikon: TarusIkon.hataBildir,
+          baslik: title,
+          aciklama: _getSubtitle(),
+          degisti: consent != stows.sentryConsent.defaultValue,
           onTap: () => SentryConsentDialog.show(context),
-          onLongPress: () => SentryConsentDialog.show(context),
         );
       },
     );

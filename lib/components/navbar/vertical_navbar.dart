@@ -3,12 +3,13 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:saber/components/files/file_tree.dart';
 import 'package:saber/components/home/new_note_button.dart';
 import 'package:saber/data/routes.dart';
+import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/tarus/tarus_bilesenler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
 import 'package:saber/tarus/tarus_olcu.dart';
 import 'package:saber/tarus/tarus_renkler.dart';
 
-/// Tablette kenar rayı: Not işareti, «+», dört sekme; alttaki düğme
+/// Tablette kenar rayı: Not işareti, «Ekle», dört sekme; alttaki düğme
 /// klasör ağacını açar (yüzen panel, `--surface` + 1 px kenarlık).
 class const VerticalNavbar({
   super.key,
@@ -31,8 +32,7 @@ class const VerticalNavbar({
         decoration: BoxDecoration(
           color: r.card,
           borderRadius: BorderRadius.circular(TarusOlcu.rKart),
-          border: Border.all(color: r.bdr2),
-          boxShadow: r.elev1,
+          border: Border.all(color: r.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: SafeArea(
@@ -47,8 +47,14 @@ class const VerticalNavbar({
                     const SizedBox(height: 14),
                     const TarusNotIsareti(boyut: 36),
                     const SizedBox(height: 16),
-                    YeniNotDugmesi(klasor: klasor, cap: 46),
-                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: SizedBox(
+                        height: 52,
+                        child: YeniNotDugmesi(klasor: klasor),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
                     for (var i = 0; i < routes.length; i++)
                       _RaySekmesi(
                         route: routes[i],
@@ -61,7 +67,7 @@ class const VerticalNavbar({
                           ? TarusIkon.klasorAcik
                           : TarusIkon.klasor,
                       secili: agacAcik.value,
-                      tooltip: 'Klasör ağacı',
+                      tooltip: t.tarus.klasorAgaci,
                       onPressed: () => agacAcik.value = !agacAcik.value,
                     ),
                     const SizedBox(height: 12),
@@ -100,7 +106,7 @@ class const _RaySekmesi({
   @override
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
-    final renk = secili ? r.accent : r.muted;
+    final renk = secili ? r.accentText : r.muted;
     final radius = BorderRadius.circular(TarusOlcu.rLg);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

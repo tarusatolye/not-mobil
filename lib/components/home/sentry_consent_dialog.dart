@@ -58,7 +58,10 @@ class const SentryConsentDialog({super.key}) extends StatelessWidget {
             t.sentry.consent.description.learnMoreInPrivacyPolicy(
               link: (text) => TextSpan(
                 text: text,
-                style: TextStyle(color: r.accent, fontWeight: FontWeight.w600),
+                style: TextStyle(
+                  color: r.accentText,
+                  fontWeight: FontWeight.w600,
+                ),
                 recognizer: TapGestureRecognizer()
                   ..onTap = () {
                     launchUrl(AppInfo.privacyPolicyUrl);

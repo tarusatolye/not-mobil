@@ -9,6 +9,7 @@ import 'package:saber/data/nextcloud/nextcloud_client_extension.dart';
 import 'package:saber/data/nextcloud/pusula_belirteci.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/data/tarus_baglantilar.dart';
+import 'package:saber/i18n/strings.g.dart';
 
 /// «Pusula ile giriş»: Pusula hesabıyla girip bu cihaz için Not eşitleme
 /// belirteci (`nes_…`) alır (kullanıcı kararı 2026-10-14).
@@ -90,16 +91,14 @@ abstract final class PusulaGiris {
         throw PusulaGirisHatasi(
           ayrinti(veri) ??
               (giris.statusCode == 400 || giris.statusCode == 401
-                  ? 'E-posta ya da parola hatalı.'
-                  : 'Pusula yanıt vermedi (${giris.statusCode}).'),
+                  ? t.tarus.pusula.hatali
+                  : t.tarus.pusula.yanitYok(kod: giris.statusCode)),
         );
       }
       final erisim = veri['access'];
       final yenileme = veri['refresh'];
       if (erisim is! String || erisim.isEmpty) {
-        throw const PusulaGirisHatasi(
-          'Pusula oturum anahtarı döndürmedi. Pusula sürümünü güncelleyin.',
-        );
+        throw PusulaGirisHatasi(t.tarus.pusula.anahtarYok);
       }
       try {
         final yanit = await client
@@ -117,7 +116,7 @@ abstract final class PusulaGiris {
         if (yanit.statusCode != 201 || belirtec is! String) {
           throw PusulaGirisHatasi(
             ayrinti(belirtecVerisi) ??
-                'Eşitleme erişimi alınamadı (${yanit.statusCode}).',
+                t.tarus.pusula.belirtecAlinamadi(kod: yanit.statusCode),
           );
         }
         return BelirtecAlindi(belirtec, cihazAdi: ad);
@@ -145,15 +144,11 @@ abstract final class PusulaGiris {
     } on PusulaGirisHatasi {
       rethrow;
     } on TimeoutException {
-      throw const PusulaGirisHatasi(
-        'Pusula zamanında yanıt vermedi. Bağlantınızı denetleyip yeniden deneyin.',
-      );
+      throw PusulaGirisHatasi(t.tarus.pusula.zamanAsimi);
     } on SocketException {
-      throw const PusulaGirisHatasi(
-        "Pusula'ya ulaşılamadı. İnternet bağlantınızı denetleyin.",
-      );
-    } on http.ClientException catch (e) {
-      throw PusulaGirisHatasi("Pusula'ya ulaşılamadı: ${e.message}");
+      throw PusulaGirisHatasi(t.tarus.pusula.ulasilamadi);
+    } on http.ClientException {
+      throw PusulaGirisHatasi(t.tarus.pusula.ulasilamadi);
     }
   }
 

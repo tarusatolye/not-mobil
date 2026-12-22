@@ -50,28 +50,26 @@ class _SettingsSwitchState extends State<SettingsSwitch> {
         widget.iconBuilder?.call(widget.pref.value) ??
         TarusIkon.ayarlar;
 
-    return GestureDetector(
-      onLongPress: () {
-        SettingsPage.showResetDialog(
+    void degistir(bool deger) => widget.pref.value = deger;
+    return MergeSemantics(
+      child: AyarSatiri(
+        ikon: icon,
+        baslik: widget.title,
+        aciklama: widget.subtitle,
+        degisti: widget.pref.value != widget.pref.defaultValue,
+        onTap: () => degistir(!widget.pref.value),
+        onLongPress: () => SettingsPage.showResetDialog(
           context: context,
           pref: widget.pref,
           prefTitle: widget.title,
-        );
-      },
-      child: SwitchListTile(
-        contentPadding: AyarSatiri.ic,
-        secondary: AyarSatiri.ikon(icon),
-        title: AyarSatiri.baslik(
-          widget.title,
-          degisti: widget.pref.value != widget.pref.defaultValue,
         ),
-        subtitle: widget.subtitle == null || widget.subtitle!.isEmpty
-            ? null
-            : Text(widget.subtitle!),
-        value: widget.pref.value,
-        onChanged: (bool value) {
-          widget.pref.value = value;
-        },
+        // Anahtar satırı uzatmaz; dokunma alanı bütün satırdır.
+        sag: SizedBox(
+          height: 32,
+          child: FittedBox(
+            child: Switch(value: widget.pref.value, onChanged: degistir),
+          ),
+        ),
       ),
     );
   }

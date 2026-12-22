@@ -51,23 +51,27 @@ class const LogsPage({super.key}) extends StatelessWidget {
         builder: (context, _) {
           return CustomScrollView(
             slivers: [
-              SliverAppBar(
-                pinned: true,
-                title: Text(t.logs.logs),
-                actions: [
+              TarusSayfaUstu(
+                baslik: t.logs.logs,
+                geriVar:
+                    ModalRoute.of(context)?.impliesAppBarDismissal ?? false,
+                eylemler: [
                   if (logsHistory.isFrozen)
-                    IconButton(
-                      icon: Icon(TarusIkon.oynat, color: r.accent),
+                    TarusUstCubukEylemi(
+                      etiket: t.logs.surdur,
+                      ikon: TarusIkon.oynat,
+                      renk: r.accentText,
                       onPressed: logsHistory.unfreeze,
                     )
                   else
-                    IconButton(
-                      icon: const Icon(TarusIkon.duraklat),
+                    TarusUstCubukEylemi(
+                      etiket: t.logs.duraklat,
+                      ikon: TarusIkon.duraklat,
                       onPressed: logsHistory.freeze,
                     ),
-                  IconButton(
-                    icon: const Icon(TarusIkon.kopyala),
-                    tooltip: MaterialLocalizations.of(context).copyButtonLabel,
+                  TarusUstCubukEylemi(
+                    ikon: TarusIkon.kopyala,
+                    etiket: MaterialLocalizations.of(context).copyButtonLabel,
                     onPressed: logsHistory.history.isEmpty
                         ? null
                         : () {
@@ -120,7 +124,7 @@ class const LogsPage({super.key}) extends StatelessWidget {
   }
 }
 
-/// Kayıt satırı: düzey rozeti ve saat, ileti; yığın izi `--card2` zeminde
+/// Kayıt satırı: düzey ve saat, ileti; yığın izi `--card2` zeminde
 /// eş aralıklı yazıyla (sabit siyah/beyaz yerine tema token'ları).
 class _LogsItem extends StatelessWidget {
   const new({required this.record});
@@ -164,7 +168,11 @@ class _LogsItem extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 record.error.toString(),
-                style: TextStyle(fontSize: 12, color: r.danger, height: 1.4),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: r.dangerText,
+                  height: 1.4,
+                ),
               ),
             ],
             if (record.stackTrace != null) ...[
@@ -199,8 +207,7 @@ class _LogsItem extends StatelessWidget {
   }
 }
 
-/// Düzey rozeti: hata `--danger`, uyarı `--warning`, diğerleri nötr
-/// (rengin %14 zemini, %45 kenarlığı).
+/// Kayıt düzeyi: kutusuz yazı; hata ve uyarı durum renginde, diğerleri nötr.
 class _LogLevel extends StatelessWidget {
   const new({required this.level});
 
@@ -210,27 +217,17 @@ class _LogLevel extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
     final Color? renk = switch (level) {
-      Level.SHOUT || Level.SEVERE => r.danger,
-      Level.WARNING => r.warning,
+      Level.SHOUT || Level.SEVERE => r.dangerText,
+      Level.WARNING => r.warningText,
       _ => null,
     };
-    return Container(
-      padding: const .symmetric(horizontal: 6, vertical: 1),
-      decoration: BoxDecoration(
-        color: renk?.withValues(alpha: TarusOlcu.seciliZeminAlfa) ?? r.ovl2,
-        borderRadius: const .all(.circular(6)),
-        border: Border.all(
-          color: renk?.withValues(alpha: TarusOlcu.seciliKenarAlfa) ?? r.bdr1,
-        ),
-      ),
-      child: Text(
-        level.name,
-        style: TextStyle(
-          fontSize: TarusOlcu.yaziMeta,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.2,
-          color: renk ?? r.muted2,
-        ),
+    return Text(
+      level.name,
+      style: TextStyle(
+        fontSize: TarusOlcu.yaziMeta,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.2,
+        color: renk ?? r.muted2,
       ),
     );
   }

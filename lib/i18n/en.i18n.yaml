@@ -51,11 +51,10 @@ home:
     numberRenamedTo: $n notes will be renamed to avoid conflicts
   deleteNote: Delete note
   deleteNoteDialog:
-    deleteNotes: Delete $n notes
-    deleteName: Delete $f
-    confirmDelete:
-      one: Permanently delete the selected note?
-      other: Permanently delete the selected notes?
+    titleOne: Delete note
+    titleMany: Delete selected
+    messageOne: “$f” will be permanently deleted.
+    messageMany: $n notes will be permanently deleted.
     delete: Delete
   renameFolder:
     renameFolder: Rename folder
@@ -66,7 +65,8 @@ home:
     folderNameExists: A folder with this name already exists
   deleteFolder:
     deleteFolder: Delete folder
-    deleteName: Delete $f
+    message: “$f” and its contents will be deleted.
+    messageEmpty: “$f” will be deleted.
     delete: Delete
     alsoDeleteContents: Also delete all notes inside this folder
   sort:
@@ -184,9 +184,10 @@ logs:
   viewLogs: View logs
   debuggingInfo: Logs contain information useful for debugging and development
   noLogs: No logs here!
+  duraklat: Pause
+  surdur: Resume
   useTheApp: Logs will appear here as you use the app
 login:
-  title: Login
   form:
     agreeToPrivacyPolicy(rich): By logging in, you agree to the ${linkToPrivacyPolicy(Privacy Policy)}.
   signup(rich): Don't have an account yet? ${linkToSignup(Sign up now)}!
@@ -348,8 +349,65 @@ editor:
   untitled: Untitled
   needsToSaveBeforeExiting: Saving your changes… You can safely exit the editor when it's done
 tarus:
+  vazgec: Cancel
+  webSitesi: tarus website
+  hataBildirSorusu: Is something wrong on this screen? The screen name is added to the report automatically.
+  kategori:
+    tumu: All
+    ozel: Private
+    sirket: Internal
+    proje: Project
+    belirle: Category and project
+    bagliProje: "Linked project: $proje. Continue to change it."
+    projeyeBagla: Continue to link this note to a Pusula project.
+    projeSec: Choose project
+    kaydet: Save
+    kaydediliyor: Saving…
+    notYok: "No notes in this category: $kategori"
+    notYokAciklama: Choose another category, or select a note and set its category.
+  pusula:
+    hatali: The email or password is incorrect.
+    yanitYok: Pusula did not respond ($kod).
+    anahtarYok: Pusula did not return a session key. Try again in a moment.
+    zamanAsimi: Pusula took too long to respond. Check your connection and try again.
+    ulasilamadi: Could not reach Pusula. Check your internet connection.
+    hesapBilgisiYok: Account details could not be loaded ($kod).
+    hesapSilinemedi: The account could not be deleted ($kod).
+    belirtecAlinamadi: Sync access could not be obtained ($kod).
+    notSunucusuReddetti: The Not server refused to sync ($kod). Try again in a moment.
+    baglanilamadi: "Could not connect: $hata"
+  hesapSil:
+    girisAciklama: tarus Not has no separate account; you sign in with your Pusula account. To delete it, enter your Pusula email and password. You will see what will be deleted before anything is removed.
+    alanlariDoldurun: Enter your email and password.
+    parola: Password
+    giremiyorMusunuz: Can't sign in?
+    giremiyorsaniz: If you have no password or can't sign in, send a deletion request from the web page or write to $eposta. Requests are completed within 30 days.
+    webTalebi: Deletion request (web)
+    epostaTalebi: Request by email
+    giriliyor: Signing in…
+    ikiAdim: Two-step verification
+    ikiAdimAciklama: Two-step verification is on for your account. Enter the code from your authenticator app or a recovery code.
+    kod: Verification code
+    koduYazin: Enter the verification code.
+    dogrulaniyor: Verifying…
+    kaliciBaslik: Permanently delete account
+    uyari: The account $hesap will be permanently deleted; you will not be able to sign in with it again.
+    geriAlinamaz: This cannot be undone.
+    silinecekler: To be deleted
+    notlar: All your notes on the Not server (not.tarus.tr) and on this device
+    kalanlar: Kept by the company
+    silinmisKullanici: These records will show “Deleted user” instead of your name.
+    dugme: Permanently delete my account
+    siliniyor: Deleting…
+    soru: Permanently delete your account?
+    sil: Delete
+    silindi: Your account has been deleted
+    silindiAciklama: Your Pusula account was deleted and the notes on this device were removed. You can no longer sign in with this account.
+    notlarSilinemedi: Your notes on the Not server could not be deleted. Write to $eposta to have them removed.
+    tamam: OK
   notMenusu: Note menu
   olustur: Create
+  ekle: Add
   sonNotlar: Recent notes
   ara: Search
   aramaYerTutucu: Search notes and folders
@@ -363,11 +421,41 @@ tarus:
   hakkindaAciklama: Version, release notes and license
   hataBildir: Report a problem
   hataBildirAciklama: Send the problem to tarus together with the screen name
+  hataBildirimi:
+    turHata: Bug
+    turFikir: Idea
+    turDiger: Other
+    baslik: Title
+    baslikHata: What happened, in short?
+    baslikFikir: Title of your suggestion
+    baslikGenel: Short title
+    aciklamaHata: "Description: which screen, what were you doing?"
+    aciklama: Description
+    ornekHata: Describe it step by step
+    ornekFikir: Describe your idea
+    ornekGenel: Describe what happened
+    goruntu: Screenshot (optional)
+    goruntuEkle: Add image
+    goruntuKaldir: Remove screenshot
+    goruntuEklenemedi: The image could not be added.
+    goruntuBuyuk: The screenshot is too large (2 MB at most).
+    kayda: "Included with the report: $bilgi"
+    ekran: "Screen: $ad"
+    ekranDuzenleyici: Note editor
+    ekranGiris: Sign in
+    gonder: Send
+    hataGonderildi: Your bug report was sent.
+    fikirGonderildi: Your suggestion was sent.
+    gonderildi: Your report was sent.
+    onceBaglan: Connect with your Pusula sync token before reporting a problem.
+    ulasilamadi: Could not reach the server. Check your connection.
+    gonderilemedi: The report could not be sent ($kod).
   surumNotlari: Release notes
   uygulama: App
   surum: Version
   ilkYayin: First release
   gelistirici: Developer
+  lisansNotu: tarus Not is built on the open source app Saber (© 2022-$yil Adil Hanney and contributors). Like Saber, tarus Not is licensed under the GNU General Public License version 3 (GPL-3.0); tarus changes © 2026-$yil tarus. The source code is at the link below.
   lisans: License
   kaynakKodu: tarus Not source code
   saberProjesi: Saber (the project it is based on)
@@ -404,25 +492,50 @@ tarus:
     gorunum: Appearance
     tema: Theme
     destek: Support
+  temalar:
+    modern:
+      ad: Modern Light
+      aciklama: Light slate background + white cards.
+    sage:
+      ad: Sage
+      aciklama: Calm sage-green light surfaces.
+    karanlik:
+      ad: Dark
+      aciklama: Neutral black background + tan accent.
+    ocean:
+      ad: Ocean
+      aciklama: Deep ocean navy + sky blue.
+    sand:
+      ad: Coffee
+      aciklama: Warm paper beige + terracotta.
+    sunset:
+      ad: Sunset
+      aciklama: Charcoal red + flame orange.
+    forest:
+      ad: Forest
+      aciklama: Deep forest green + emerald accent.
+    violet:
+      ad: Violet
+      aciklama: Night purple + fuchsia glow.
   giris:
     urunTanimi: Handwriting & Sketch Notes
     girisYapin: Sign In
     eposta: Email
     epostaOrnek: name@company.com
     parola: Password
-    parolaOrnek: your password
+    parolaOrnek: Enter your password
     beniHatirla: Remember me
     baglan: Sign In
     alanlariDoldurun: Please fill in all fields.
     ikiAdimBaslik: Two-Step Verification
-    ikiAdimAciklama: Enter the 6-digit code from your authenticator app. You can also use a recovery code.
+    ikiAdimAciklama: Enter the 6-digit code from your authenticator app, or a recovery code.
     koduGirin: Enter the verification code.
     dogrula: Verify
-    girisEkraninaDon: Back to sign in
+    girisEkraninaDon: Go back
   cikis:
     denetleniyor: Checking sync…
     baslik: Sign out
-    aciklama: The notes on this device will be deleted. Your notes stay on not.tarus.tr and are downloaded again when you sign in.
+    aciklama: Are you sure you want to sign out? The notes on this device are deleted and stay on not.tarus.tr.
     esitlenmemisBaslik: Unsynced changes
     esitlenmemisAciklama: '${n} notes have changes that are not synced to not.tarus.tr yet. If you log out now, these changes will be lost.'
     denetlenemediBaslik: Could not check sync

@@ -56,7 +56,7 @@ class _Translations$common$tr extends Translations$common$en {
 	// Translations
 	@override String get done => 'Tamamlandı';
 	@override String get continueBtn => 'Devam';
-	@override String get cancel => 'İptal';
+	@override String get cancel => 'Vazgeç';
 }
 
 // Path: home
@@ -137,6 +137,8 @@ class _Translations$logs$tr extends Translations$logs$en {
 	@override String get viewLogs => 'Kayıtları görüntüle';
 	@override String get debuggingInfo => 'Hata ayıklama için uygulama kayıtları';
 	@override String get noLogs => 'Henüz kayıt yok';
+	@override String get duraklat => 'Duraklat';
+	@override String get surdur => 'Sürdür';
 }
 
 // Path: login
@@ -146,7 +148,6 @@ class _Translations$login$tr extends Translations$login$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Giriş yap';
 	@override late final _Translations$login$form$tr form = _Translations$login$form$tr._(_root);
 	@override TextSpan signup({required InlineSpanBuilder linkToSignup}) => TextSpan(children: [
 		const TextSpan(text: 'Henüz hesabınız yok mu? '),
@@ -239,8 +240,15 @@ class _Translations$tarus$tr extends Translations$tarus$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
+	@override String get vazgec => 'Vazgeç';
+	@override String get webSitesi => 'tarus web sitesi';
+	@override String get hataBildirSorusu => 'Bu ekranda bir sorun mu var? Ekran adı bildirime otomatik eklenir.';
+	@override late final _Translations$tarus$kategori$tr kategori = _Translations$tarus$kategori$tr._(_root);
+	@override late final _Translations$tarus$pusula$tr pusula = _Translations$tarus$pusula$tr._(_root);
+	@override late final _Translations$tarus$hesapSil$tr hesapSil = _Translations$tarus$hesapSil$tr._(_root);
 	@override String get notMenusu => 'Not menüsü';
 	@override String get olustur => 'Oluştur';
+	@override String get ekle => 'Ekle';
 	@override String get sonNotlar => 'Son notlar';
 	@override String get ara => 'Ara';
 	@override String get aramaYerTutucu => 'Not ve klasör ara';
@@ -254,11 +262,13 @@ class _Translations$tarus$tr extends Translations$tarus$en {
 	@override String get hakkindaAciklama => 'Sürüm, sürüm notları ve lisans';
 	@override String get hataBildir => 'Hata bildir';
 	@override String get hataBildirAciklama => 'Sorunu ekran adıyla birlikte tarus\'a gönderin';
+	@override late final _Translations$tarus$hataBildirimi$tr hataBildirimi = _Translations$tarus$hataBildirimi$tr._(_root);
 	@override String get surumNotlari => 'Sürüm notları';
 	@override String get uygulama => 'Uygulama';
 	@override String get surum => 'Sürüm';
 	@override String get ilkYayin => 'İlk yayın';
 	@override String get gelistirici => 'Geliştirici';
+	@override String lisansNotu({required Object yil}) => 'tarus Not, açık kaynak Saber uygulaması (© 2022-${yil} Adil Hanney ve katkıda bulunanlar) üzerine geliştirilmiştir. tarus Not da Saber gibi GNU Genel Kamu Lisansı sürüm 3 (GPL-3.0) ile lisanslıdır; tarus değişiklikleri © 2026-${yil} tarus. Kaynak kodu aşağıdaki bağlantıdadır.';
 	@override String get lisans => 'Lisans';
 	@override String get kaynakKodu => 'tarus Not kaynak kodu';
 	@override String get saberProjesi => 'Saber (temel alınan proje)';
@@ -267,6 +277,7 @@ class _Translations$tarus$tr extends Translations$tarus$en {
 	@override late final _Translations$tarus$bos$tr bos = _Translations$tarus$bos$tr._(_root);
 	@override late final _Translations$tarus$hesap$tr hesap = _Translations$tarus$hesap$tr._(_root);
 	@override late final _Translations$tarus$ayar$tr ayar = _Translations$tarus$ayar$tr._(_root);
+	@override late final _Translations$tarus$temalar$tr temalar = _Translations$tarus$temalar$tr._(_root);
 	@override late final _Translations$tarus$giris$tr giris = _Translations$tarus$giris$tr._(_root);
 	@override late final _Translations$tarus$cikis$tr cikis = _Translations$tarus$cikis$tr._(_root);
 	@override late final _Translations$tarus$esitleme$tr esitleme = _Translations$tarus$esitleme$tr._(_root);
@@ -376,12 +387,10 @@ class _Translations$home$deleteNoteDialog$tr extends Translations$home$deleteNot
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String confirmDelete({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
-		one: 'Seçilen notu kalıcı olarak sil',
-		other: 'Seçilen notları kalıcı olarak sil',
-	);
-	@override String deleteNotes({required Object n}) => '${n} notu sil';
-	@override String deleteName({required Object f}) => '«${f}» notunu sil';
+	@override String get titleOne => 'Notu sil';
+	@override String get titleMany => 'Seçilenleri sil';
+	@override String messageOne({required Object f}) => '“${f}” kalıcı olarak silinecek.';
+	@override String messageMany({required Object n}) => '${n} not kalıcı olarak silinecek.';
 	@override String get delete => 'Sil';
 }
 
@@ -408,7 +417,8 @@ class _Translations$home$deleteFolder$tr extends Translations$home$deleteFolder$
 
 	// Translations
 	@override String get deleteFolder => 'Klasörü sil';
-	@override String deleteName({required Object f}) => '${f} silinecek';
+	@override String message({required Object f}) => '“${f}” ve içindekiler silinecek.';
+	@override String messageEmpty({required Object f}) => '“${f}” silinecek.';
 	@override String get delete => 'Sil';
 	@override String get alsoDeleteContents => 'Bu klasördeki tüm notları da sil';
 }
@@ -577,7 +587,7 @@ class _Translations$settings$customDataDir$tr extends Translations$settings$cust
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get cancel => 'İptal';
+	@override String get cancel => 'Vazgeç';
 	@override String get select => 'Seç';
 	@override String get mustBeEmpty => 'Seçilen klasör boş olmalı';
 	@override String get mustBeDoneSyncing => 'Klasörü değiştirmeden önce senkronizasyonun tamamlandığından emin olun';
@@ -656,8 +666,8 @@ class _Translations$profile$faq$1$tr extends Translations$profile$faq$1$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get q => 'Hesap parolamı nasıl değiştirebilirim?';
-	@override String get a => 'Sunucu websitesine gidin ve hesabınıza giriş yapın. Arayüzde Ayarlar > Güvenlik > Parola değiştir yolunu takip edin. Parolanızı değiştirdikten sonra tarus Not\'tan çıkış yapıp tekrardan giriş yapmanız gerekecek.';
+	@override String get q => 'Hesap şifremi nasıl değiştirebilirim?';
+	@override String get a => 'Sunucu websitesine gidin ve hesabınıza giriş yapın. Arayüzde Ayarlar > Güvenlik > Şifre değiştir yolunu takip edin. Şifrenizi değiştirdikten sonra tarus Not\'tan çıkış yapıp tekrardan giriş yapmanız gerekecek.';
 }
 
 // Path: profile.faq.2
@@ -668,7 +678,7 @@ class _Translations$profile$faq$2$tr extends Translations$profile$faq$2$en {
 
 	// Translations
 	@override String get q => 'Hesabımı nasıl silebilirim?';
-	@override String get a => 'Üstte yer alan "${_root.profile.quickLinks.deleteAccount}" butonuna tıklayın, gerekirse giriş yapın.\ntarus Not\'un ayrı bir hesabı yoktur; kimliğiniz Pusula hesabınızdır. Açılan pencerede Pusula e-postanızı ve parolanızı yazın; nelerin silineceği gösterilir ve onayınızla Pusula hesabınız, Not sunucusundaki notlarınız ve bu cihazdaki notlar kalıcı olarak silinir. Giremiyorsanız pencerede silme talebi sayfası ve e-posta yolu da bulunur.\nEğer üçüncü parti bir sunucu kullanıyorsanız hesabınızı silme seçeneği sunulmuyor olabilir: daha fazla bilgi için ilgili sunucunun gizlilik politikasını inceleyin.';
+	@override String get a => 'Üstte yer alan "${_root.profile.quickLinks.deleteAccount}" butonuna tıklayın, gerekirse giriş yapın.\ntarus Not\'un ayrı bir hesabı yoktur; kimliğiniz Pusula hesabınızdır. Açılan pencerede Pusula e-postanızı ve şifrenizi yazın; nelerin silineceği gösterilir ve onayınızla Pusula hesabınız, Not sunucusundaki notlarınız ve bu cihazdaki notlar kalıcı olarak silinir. Giremiyorsanız pencerede silme talebi sayfası ve e-posta yolu da bulunur.\nEğer üçüncü parti bir sunucu kullanıyorsanız hesabınızı silme seçeneği sunulmuyor olabilir: daha fazla bilgi için ilgili sunucunun gizlilik politikasını inceleyin.';
 }
 
 // Path: editor.toolbar
@@ -851,6 +861,120 @@ class _Translations$editor$hud$tr extends Translations$editor$hud$en {
 	@override String get lockAxisAlignedPan => 'Yatay ve dikey hareketi kilitle';
 }
 
+// Path: tarus.kategori
+class _Translations$tarus$kategori$tr extends Translations$tarus$kategori$en {
+	_Translations$tarus$kategori$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get tumu => 'Tümü';
+	@override String get ozel => 'Özel';
+	@override String get sirket => 'Şirket İçi';
+	@override String get proje => 'Proje';
+	@override String get belirle => 'Kategori ve proje';
+	@override String bagliProje({required Object proje}) => 'Bağlı proje: ${proje}. Devam ederek değiştirebilirsiniz.';
+	@override String get projeyeBagla => 'Devam ederek notu bir Pusula projesine bağlayın.';
+	@override String get projeSec => 'Proje seç';
+	@override String get kaydet => 'Kaydet';
+	@override String get kaydediliyor => 'Kaydediliyor…';
+	@override String notYok({required Object kategori}) => '${kategori} kategorisinde not yok';
+	@override String get notYokAciklama => 'Başka bir kategori seçin ya da bir notu seçip kategorisini belirleyin.';
+}
+
+// Path: tarus.pusula
+class _Translations$tarus$pusula$tr extends Translations$tarus$pusula$en {
+	_Translations$tarus$pusula$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get hatali => 'E-posta ya da şifre hatalı.';
+	@override String yanitYok({required Object kod}) => 'Pusula yanıt vermedi (${kod}).';
+	@override String get anahtarYok => 'Pusula oturum anahtarı döndürmedi. Birazdan yeniden deneyin.';
+	@override String get zamanAsimi => 'Pusula zamanında yanıt vermedi. Bağlantınızı denetleyip yeniden deneyin.';
+	@override String get ulasilamadi => 'Pusula\'ya ulaşılamadı. İnternet bağlantınızı denetleyin.';
+	@override String hesapBilgisiYok({required Object kod}) => 'Hesap bilgisi alınamadı (${kod}).';
+	@override String hesapSilinemedi({required Object kod}) => 'Hesap silinemedi (${kod}).';
+	@override String belirtecAlinamadi({required Object kod}) => 'Eşitleme erişimi alınamadı (${kod}).';
+	@override String notSunucusuReddetti({required Object kod}) => 'Not sunucusu eşitlemeyi kabul etmedi (${kod}). Birazdan yeniden deneyin.';
+	@override String baglanilamadi({required Object hata}) => 'Bağlanılamadı: ${hata}';
+}
+
+// Path: tarus.hesapSil
+class _Translations$tarus$hesapSil$tr extends Translations$tarus$hesapSil$en {
+	_Translations$tarus$hesapSil$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get girisAciklama => 'tarus Not\'un ayrı bir hesabı yoktur; kimliğiniz Pusula hesabınızdır. Hesabı silmek için Pusula e-postanızı ve şifrenizi yazın. Silmeden önce nelerin silineceğini göreceksiniz.';
+	@override String get alanlariDoldurun => 'E-posta ve şifrenizi yazın.';
+	@override String get parola => 'Şifre';
+	@override String get giremiyorMusunuz => 'Giremiyor musunuz?';
+	@override String giremiyorsaniz({required Object eposta}) => 'Şifreniz yoksa ya da giremiyorsanız silme talebini web sayfasından ya da ${eposta} adresine yazarak iletebilirsiniz. Talepler en geç 30 gün içinde sonuçlanır.';
+	@override String get webTalebi => 'Silme talebi (web)';
+	@override String get epostaTalebi => 'E-postayla iste';
+	@override String get giriliyor => 'Giriliyor…';
+	@override String get ikiAdim => 'İki adımlı doğrulama';
+	@override String get ikiAdimAciklama => 'Hesabınızda iki adımlı doğrulama açık. Authenticator uygulamanızdaki kodu ya da bir kurtarma kodunu yazın.';
+	@override String get kod => 'Doğrulama kodu';
+	@override String get koduYazin => 'Doğrulama kodunu yazın.';
+	@override String get dogrulaniyor => 'Doğrulanıyor…';
+	@override String get kaliciBaslik => 'Hesabı kalıcı olarak sil';
+	@override String uyari({required Object hesap}) => '${hesap} hesabı kalıcı olarak silinir; bu hesapla bir daha giriş yapamazsınız.';
+	@override String get geriAlinamaz => 'Bu işlem geri alınamaz.';
+	@override String get silinecekler => 'Silinecekler';
+	@override String get notlar => 'Not sunucusundaki (not.tarus.tr) tüm notlarınız ve bu cihazdaki notlar';
+	@override String get kalanlar => 'Şirkette kalanlar';
+	@override String get silinmisKullanici => 'Bu kayıtlarda adınız yerine «Silinmiş kullanıcı» görünür.';
+	@override String get dugme => 'Hesabımı kalıcı olarak sil';
+	@override String get siliniyor => 'Siliniyor…';
+	@override String get soru => 'Hesabınız kalıcı olarak silinsin mi?';
+	@override String get sil => 'Sil';
+	@override String get silindi => 'Hesabınız silindi';
+	@override String get silindiAciklama => 'Pusula hesabınız silindi ve bu cihazdaki notlar kaldırıldı. Bu hesapla bir daha giriş yapılamaz.';
+	@override String notlarSilinemedi({required Object eposta}) => 'Not sunucusundaki notlarınız silinemedi. Silinmesi için ${eposta} adresine yazın.';
+	@override String get tamam => 'Tamam';
+}
+
+// Path: tarus.hataBildirimi
+class _Translations$tarus$hataBildirimi$tr extends Translations$tarus$hataBildirimi$en {
+	_Translations$tarus$hataBildirimi$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get turHata => 'Hata';
+	@override String get turFikir => 'Fikir';
+	@override String get turDiger => 'Diğer';
+	@override String get baslik => 'Başlık';
+	@override String get baslikHata => 'Kısaca ne oldu?';
+	@override String get baslikFikir => 'Önerinizin başlığı';
+	@override String get baslikGenel => 'Kısa başlık';
+	@override String get aciklamaHata => 'Açıklama: hangi ekranda, ne yaparken?';
+	@override String get aciklama => 'Açıklama';
+	@override String get ornekHata => 'Adım adım anlatın';
+	@override String get ornekFikir => 'Fikrinizi anlatın';
+	@override String get ornekGenel => 'Ne olduğunu anlatın';
+	@override String get goruntu => 'Ekran görüntüsü (isteğe bağlı)';
+	@override String get goruntuEkle => 'Görüntü ekle';
+	@override String get goruntuKaldir => 'Ekran görüntüsünü kaldır';
+	@override String get goruntuEklenemedi => 'Görüntü eklenemedi.';
+	@override String get goruntuBuyuk => 'Ekran görüntüsü çok büyük (en çok 2 MB).';
+	@override String kayda({required Object bilgi}) => 'Kayda eklenir: ${bilgi}';
+	@override String ekran({required Object ad}) => 'Ekran: ${ad}';
+	@override String get ekranDuzenleyici => 'Not düzenleyici';
+	@override String get ekranGiris => 'Giriş';
+	@override String get gonder => 'Gönder';
+	@override String get hataGonderildi => 'Hata bildirimi gönderildi.';
+	@override String get fikirGonderildi => 'Öneriniz gönderildi.';
+	@override String get gonderildi => 'Bildiriminiz gönderildi.';
+	@override String get onceBaglan => 'Hata bildirmek için önce Pusula eşitleme belirteciyle bağlanın.';
+	@override String get ulasilamadi => 'Sunucuya ulaşılamadı. Bağlantınızı denetleyin.';
+	@override String gonderilemedi({required Object kod}) => 'Bildirim gönderilemedi (${kod}).';
+}
+
 // Path: tarus.yetenek
 class _Translations$tarus$yetenek$tr extends Translations$tarus$yetenek$en {
 	_Translations$tarus$yetenek$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -915,6 +1039,23 @@ class _Translations$tarus$ayar$tr extends Translations$tarus$ayar$en {
 	@override String get destek => 'Destek';
 }
 
+// Path: tarus.temalar
+class _Translations$tarus$temalar$tr extends Translations$tarus$temalar$en {
+	_Translations$tarus$temalar$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$tarus$temalar$modern$tr modern = _Translations$tarus$temalar$modern$tr._(_root);
+	@override late final _Translations$tarus$temalar$sage$tr sage = _Translations$tarus$temalar$sage$tr._(_root);
+	@override late final _Translations$tarus$temalar$karanlik$tr karanlik = _Translations$tarus$temalar$karanlik$tr._(_root);
+	@override late final _Translations$tarus$temalar$ocean$tr ocean = _Translations$tarus$temalar$ocean$tr._(_root);
+	@override late final _Translations$tarus$temalar$sand$tr sand = _Translations$tarus$temalar$sand$tr._(_root);
+	@override late final _Translations$tarus$temalar$sunset$tr sunset = _Translations$tarus$temalar$sunset$tr._(_root);
+	@override late final _Translations$tarus$temalar$forest$tr forest = _Translations$tarus$temalar$forest$tr._(_root);
+	@override late final _Translations$tarus$temalar$violet$tr violet = _Translations$tarus$temalar$violet$tr._(_root);
+}
+
 // Path: tarus.giris
 class _Translations$tarus$giris$tr extends Translations$tarus$giris$en {
 	_Translations$tarus$giris$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -927,15 +1068,15 @@ class _Translations$tarus$giris$tr extends Translations$tarus$giris$en {
 	@override String get eposta => 'E-posta';
 	@override String get epostaOrnek => 'ornek@sirketiniz.com';
 	@override String get parola => 'Şifre';
-	@override String get parolaOrnek => 'şifreniz';
+	@override String get parolaOrnek => 'Şifrenizi girin';
 	@override String get beniHatirla => 'Beni Hatırla';
 	@override String get baglan => 'Giriş Yap';
 	@override String get alanlariDoldurun => 'Lütfen tüm alanları doldurun.';
 	@override String get ikiAdimBaslik => 'İki Adımlı Doğrulama';
-	@override String get ikiAdimAciklama => 'Doğrulayıcı uygulamanızdaki 6 haneli kodu girin. Kurtarma kodu da kullanabilirsiniz.';
+	@override String get ikiAdimAciklama => 'Doğrulama uygulamanızdaki 6 haneli kodu ya da kurtarma kodunuzu girin.';
 	@override String get koduGirin => 'Doğrulama kodunu girin.';
 	@override String get dogrula => 'Doğrula';
-	@override String get girisEkraninaDon => 'Giriş ekranına dön';
+	@override String get girisEkraninaDon => 'Geri dön';
 }
 
 // Path: tarus.cikis
@@ -947,7 +1088,7 @@ class _Translations$tarus$cikis$tr extends Translations$tarus$cikis$en {
 	// Translations
 	@override String get denetleniyor => 'Eşitleme denetleniyor…';
 	@override String get baslik => 'Oturumu kapat';
-	@override String get aciklama => 'Bu cihazdaki notlar silinecek. Notlarınız not.tarus.tr\'de kalır; yeniden giriş yaptığınızda cihaza iner.';
+	@override String get aciklama => 'Hesabınızdan çıkmak istediğinize emin misiniz? Bu cihazdaki notlar silinir, not.tarus.tr\'de kalır.';
 	@override String get esitlenmemisBaslik => 'Eşitlenmemiş değişiklik var';
 	@override String esitlenmemisAciklama({required Object n}) => '${n} notta henüz not.tarus.tr\'ye eşitlenmemiş değişiklik var. Şimdi çıkarsanız bu değişiklikler kaybolur.';
 	@override String get denetlenemediBaslik => 'Eşitleme denetlenemedi';
@@ -1082,4 +1223,92 @@ class _Translations$editor$menu$bgPatterns$tr extends Translations$editor$menu$b
 	@override String get staffs => 'Porte (müzik)';
 	@override String get tablature => 'Nota kağıdı';
 	@override String get cornell => 'Cornell not şablonu';
+}
+
+// Path: tarus.temalar.modern
+class _Translations$tarus$temalar$modern$tr extends Translations$tarus$temalar$modern$en {
+	_Translations$tarus$temalar$modern$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ad => 'Modern Işık';
+	@override String get aciklama => 'Açık slate zemin + beyaz kart.';
+}
+
+// Path: tarus.temalar.sage
+class _Translations$tarus$temalar$sage$tr extends Translations$tarus$temalar$sage$en {
+	_Translations$tarus$temalar$sage$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ad => 'Adaçayı';
+	@override String get aciklama => 'Sakin adaçayı yeşili açık yüzeyler.';
+}
+
+// Path: tarus.temalar.karanlik
+class _Translations$tarus$temalar$karanlik$tr extends Translations$tarus$temalar$karanlik$en {
+	_Translations$tarus$temalar$karanlik$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ad => 'Karanlık';
+	@override String get aciklama => 'Nötr siyah zemin + taba vurgu.';
+}
+
+// Path: tarus.temalar.ocean
+class _Translations$tarus$temalar$ocean$tr extends Translations$tarus$temalar$ocean$en {
+	_Translations$tarus$temalar$ocean$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ad => 'Okyanus';
+	@override String get aciklama => 'Derin okyanus laciverti + gök mavisi.';
+}
+
+// Path: tarus.temalar.sand
+class _Translations$tarus$temalar$sand$tr extends Translations$tarus$temalar$sand$en {
+	_Translations$tarus$temalar$sand$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ad => 'Kahve';
+	@override String get aciklama => 'Sıcak kağıt beji + terracotta.';
+}
+
+// Path: tarus.temalar.sunset
+class _Translations$tarus$temalar$sunset$tr extends Translations$tarus$temalar$sunset$en {
+	_Translations$tarus$temalar$sunset$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ad => 'Günbatımı';
+	@override String get aciklama => 'Kömür kızılı + alev turuncusu.';
+}
+
+// Path: tarus.temalar.forest
+class _Translations$tarus$temalar$forest$tr extends Translations$tarus$temalar$forest$en {
+	_Translations$tarus$temalar$forest$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ad => 'Orman';
+	@override String get aciklama => 'Derin orman yeşili + zümrüt vurgu.';
+}
+
+// Path: tarus.temalar.violet
+class _Translations$tarus$temalar$violet$tr extends Translations$tarus$temalar$violet$en {
+	_Translations$tarus$temalar$violet$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ad => 'Menekşe';
+	@override String get aciklama => 'Gece moru + fuşya ışıltısı.';
 }

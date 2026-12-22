@@ -41,10 +41,11 @@ class const SettingsPage({super.key}) extends StatefulWidget {
     if (pref.value == pref.defaultValue) return null;
     return await showDialog(
       context: context,
-      builder: (context) => TarusDialog(
-        title: Text(t.settings.reset.title),
-        content: Text(prefTitle),
-        actions: [
+      builder: (context) => TarusOnay(
+        baslik: t.settings.reset.title,
+        mesaj: prefTitle,
+        ikon: TarusIkon.geriAl,
+        dugmeler: [
           TarusDialogDugmesi(
             onPressed: () {
               Navigator.of(context).pop(false);
@@ -110,9 +111,9 @@ class _SettingsPageState extends State<SettingsPage> {
             baslik: t.home.titles.settings,
             eylemler: [
               if (UpdateManager.status.value != .upToDate)
-                IconButton(
-                  tooltip: t.home.tooltips.showUpdateDialog,
-                  icon: const Icon(TarusIkon.guncelleme),
+                TarusUstCubukEylemi(
+                  etiket: t.home.tooltips.showUpdateDialog,
+                  ikon: TarusIkon.guncelleme,
                   onPressed: () {
                     UpdateManager.showUpdateDialog(
                       context,
@@ -135,7 +136,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 children: [
                   TarusBolumEtiketi(
                     t.tarus.ayar.esitleme,
-                    padding: const .fromLTRB(4, 12, 4, 8),
+                    padding: const .fromLTRB(2, 12, 2, 8),
                   ),
                   const NextcloudProfile(),
 
@@ -205,12 +206,9 @@ class _SettingsPageState extends State<SettingsPage> {
                         icon: TarusIkon.yaziTipi,
                         pref: stows.hyperlegibleFont,
                       ),
+                      const TarusTemaSatiri(),
                     ],
                   ),
-
-                  // Tema, Pusula'daki gibi Görünüm bölümünün parçasıdır.
-                  const SizedBox(height: 10),
-                  const TarusTemaSecici(),
 
                   TarusBolumEtiketi(t.settings.prefCategories.writing),
                   AyarGrubu(

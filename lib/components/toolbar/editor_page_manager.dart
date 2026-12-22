@@ -75,7 +75,6 @@ class _EditorPageManagerState extends State<EditorPageManager> {
             child: TarusKart(
               secili: pageIndex == widget.currentPageIndex,
               icerigiBoya: false,
-              golge: false,
               onTap: () => scrollToPage(pageIndex),
               padding: const .fromLTRB(12, 10, 4, 6),
               child: Column(
@@ -183,7 +182,7 @@ class _EditorPageManagerState extends State<EditorPageManager> {
                         ikon: TarusIkon.sil,
                         boyut: 36,
                         ikonBoyutu: 18,
-                        renk: r.danger,
+                        renk: r.dangerText,
                         onPressed: isEmptyLastPage
                             ? null
                             : () => setState(() {

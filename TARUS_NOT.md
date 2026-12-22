@@ -277,7 +277,7 @@ lisanslıdır (`LICENSE.md`). APK dağıtılırken kaynak kodu da sunulmalıdır
 ## Arayüz katmanı (`lib/tarus/`, 1.1.5)
 - `tarus_renkler.dart` + `tarus_renkler_veri.dart`: kabuk token'ları (`--card-2` → `card2`,
   `--ovl-3` → `ovl3`, `--elev-1` → `elev1` …) `ThemeExtension` olarak; veri dosyası
-  `python scripts/tarus_renkler_uret.py ../ozluk/tarus-kabuk/css/tarus.css lib/tarus/tarus_renkler_veri.dart`
+  `python scripts/tarus_renkler_uret.py ../kabuk/mobil/context/paletler.ts ../kabuk/web/css/tarus.css lib/tarus/tarus_renkler_veri.dart`
   ile üretilir (ardından `dart format`), elle düzenlenmez. Widget'lar renkleri
   `TarusRenkler.of(context)` ile okur.
 - `tarus_olcu.dart`: Pusula Mobil `app/theme/ui.ts` ölçüleri (kart 14, pencere 22, alan 8,
@@ -295,10 +295,12 @@ lisanslıdır (`LICENSE.md`). APK dağıtılırken kaynak kodu da sunulmalıdır
 - Saber'den güncelleme alınmaz (karar 2026-10-07); Saber dosyaları doğrudan düzenlenir.
 
 ## Tema
-Ayarlar → Tema: tarus 8 kanonik tema (`lib/data/tarus_tema.dart`). Kimlik, ad ve
-sıra `ozluk/tarus-kabuk/components/TemaSecici.tsx`, renkler `tarus-kabuk/css/tarus.css`
-ile birebir; değişiklik önce kabukta yapılır, sonra buraya taşınır
-(`test/tarus_tema_test.dart` ozluk yanındaysa sırayı karşılaştırır). Kayıt
+Ayarlar → Görünüm → Tema (ortada pencere, sekiz satır): tarus 8 kanonik tema
+(`lib/data/tarus_tema.dart`). Kimlik, ad ve sıra kabuk `mobil/context/ThemeContext.tsx`,
+renkler `mobil/context/paletler.ts` ile birebir (Pusula, Sistem, Posta, Arkiv Mobil ile aynı);
+değişiklik önce kabukta yapılır, sonra buraya taşınır (`test/tarus_tema_test.dart` kabuk
+yanındaysa sırayı, `test/kabuk_gorunum_test.dart` palet, kontrast, alt çubuk ve giriş
+ölçülerini denetler). Kayıt
 yokken (ya da kimlik bilinmiyorsa) **Modern** (kullanıcı kararı 2026-10-04; web
 ve `tarus-kabuk/mobil` `VARSAYILAN_TEMA` ile aynı); web'de olmadığı için "Sistem"
 seçeneği yok (1.1.1'de kaldırıldı). Saber'in tema modu, vurgu rengi

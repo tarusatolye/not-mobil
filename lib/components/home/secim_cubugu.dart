@@ -4,6 +4,7 @@ import 'package:saber/components/home/export_note_button.dart';
 import 'package:saber/components/home/kategori_degistir_button.dart';
 import 'package:saber/components/home/move_note_button.dart';
 import 'package:saber/components/home/rename_note_button.dart';
+import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
 import 'package:saber/tarus/tarus_olcu.dart';
 import 'package:saber/tarus/tarus_renkler.dart';
@@ -34,9 +35,7 @@ class const SecimCubugu({
           decoration: BoxDecoration(
             color: r.modalBg,
             borderRadius: BorderRadius.circular(TarusOlcu.rHero),
-            border: Border.all(
-              color: r.accent.withValues(alpha: TarusOlcu.seciliKenarAlfa),
-            ),
+            border: Border.all(color: r.border),
             boxShadow: r.elev2,
           ),
           child: Row(
@@ -49,7 +48,7 @@ class const SecimCubugu({
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
-                  '${secili.length} seçili',
+                  t.tarus.seciliSayisi(n: secili.length),
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,

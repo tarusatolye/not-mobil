@@ -10,6 +10,7 @@ import 'package:saber/data/nextcloud/nextcloud_client_extension.dart';
 import 'package:saber/data/nextcloud/pusula_giris.dart';
 import 'package:saber/data/nextcloud/saber_syncer.dart';
 import 'package:saber/data/tarus_baglantilar.dart';
+import 'package:saber/i18n/strings.g.dart';
 
 /// Uygulama içi hesap silme (App Store 5.1.1(v)).
 ///
@@ -78,13 +79,13 @@ abstract final class PusulaHesapSilme {
         throw HesapSilmeHatasi(
           PusulaGiris.ayrinti(veri) ??
               (yanit.statusCode == 400 || yanit.statusCode == 401
-                  ? 'E-posta ya da parola hatalı.'
-                  : 'Pusula yanıt vermedi (${yanit.statusCode}).'),
+                  ? t.tarus.pusula.hatali
+                  : t.tarus.pusula.yanitYok(kod: yanit.statusCode)),
         );
       }
       final erisim = veri['access'];
       if (erisim is! String || erisim.isEmpty) {
-        throw const HesapSilmeHatasi('Pusula oturum anahtarı döndürmedi.');
+        throw HesapSilmeHatasi(t.tarus.pusula.anahtarYok);
       }
       final yenileme = veri['refresh'];
       return HesapSilmeOturumu(
@@ -94,15 +95,11 @@ abstract final class PusulaHesapSilme {
     } on HesapSilmeHatasi {
       rethrow;
     } on TimeoutException {
-      throw const HesapSilmeHatasi(
-        'Pusula zamanında yanıt vermedi. Bağlantınızı denetleyip yeniden deneyin.',
-      );
+      throw HesapSilmeHatasi(t.tarus.pusula.zamanAsimi);
     } on SocketException {
-      throw const HesapSilmeHatasi(
-        "Pusula'ya ulaşılamadı. İnternet bağlantınızı denetleyin.",
-      );
-    } on http.ClientException catch (e) {
-      throw HesapSilmeHatasi("Pusula'ya ulaşılamadı: ${e.message}");
+      throw HesapSilmeHatasi(t.tarus.pusula.ulasilamadi);
+    } on http.ClientException {
+      throw HesapSilmeHatasi(t.tarus.pusula.ulasilamadi);
     }
   }
 
@@ -116,8 +113,10 @@ abstract final class PusulaHesapSilme {
     try {
       final yanit = await client
           .get(
-            PusulaGiris.adres(pusula ?? TarusBaglantilar.pusulaApi,
-                'auth/me/hesabi-sil/'),
+            PusulaGiris.adres(
+              pusula ?? TarusBaglantilar.pusulaApi,
+              'auth/me/hesabi-sil/',
+            ),
             headers: {
               ...PusulaGiris.basliklar(),
               'Authorization': 'Bearer ${oturum.erisim}',
@@ -128,18 +127,18 @@ abstract final class PusulaHesapSilme {
       if (yanit.statusCode != 200) {
         throw HesapSilmeHatasi(
           PusulaGiris.ayrinti(veri) ??
-              'Hesap bilgisi alınamadı (${yanit.statusCode}).',
+              t.tarus.pusula.hesapBilgisiYok(kod: yanit.statusCode),
         );
       }
       return HesapSilmePlani.fromJson(veri);
     } on HesapSilmeHatasi {
       rethrow;
     } on TimeoutException {
-      throw const HesapSilmeHatasi('Pusula zamanında yanıt vermedi.');
+      throw HesapSilmeHatasi(t.tarus.pusula.zamanAsimi);
     } on SocketException {
-      throw const HesapSilmeHatasi("Pusula'ya ulaşılamadı.");
-    } on http.ClientException catch (e) {
-      throw HesapSilmeHatasi("Pusula'ya ulaşılamadı: ${e.message}");
+      throw HesapSilmeHatasi(t.tarus.pusula.ulasilamadi);
+    } on http.ClientException {
+      throw HesapSilmeHatasi(t.tarus.pusula.ulasilamadi);
     }
   }
 
@@ -155,8 +154,10 @@ abstract final class PusulaHesapSilme {
     try {
       final yanit = await client
           .post(
-            PusulaGiris.adres(pusula ?? TarusBaglantilar.pusulaApi,
-                'auth/me/hesabi-sil/'),
+            PusulaGiris.adres(
+              pusula ?? TarusBaglantilar.pusulaApi,
+              'auth/me/hesabi-sil/',
+            ),
             headers: {
               ...PusulaGiris.basliklar(),
               'Authorization': 'Bearer ${oturum.erisim}',
@@ -167,17 +168,17 @@ abstract final class PusulaHesapSilme {
       if (yanit.statusCode != 200) {
         throw HesapSilmeHatasi(
           PusulaGiris.ayrinti(PusulaGiris.json(yanit)) ??
-              'Hesap silinemedi (${yanit.statusCode}).',
+              t.tarus.pusula.hesapSilinemedi(kod: yanit.statusCode),
         );
       }
     } on HesapSilmeHatasi {
       rethrow;
     } on TimeoutException {
-      throw const HesapSilmeHatasi('Pusula zamanında yanıt vermedi.');
+      throw HesapSilmeHatasi(t.tarus.pusula.zamanAsimi);
     } on SocketException {
-      throw const HesapSilmeHatasi("Pusula'ya ulaşılamadı.");
-    } on http.ClientException catch (e) {
-      throw HesapSilmeHatasi("Pusula'ya ulaşılamadı: ${e.message}");
+      throw HesapSilmeHatasi(t.tarus.pusula.ulasilamadi);
+    } on http.ClientException {
+      throw HesapSilmeHatasi(t.tarus.pusula.ulasilamadi);
     }
   }
 
@@ -194,8 +195,10 @@ abstract final class PusulaHesapSilme {
     try {
       await client
           .post(
-            PusulaGiris.adres(pusula ?? TarusBaglantilar.pusulaApi,
-                'auth/cikis/'),
+            PusulaGiris.adres(
+              pusula ?? TarusBaglantilar.pusulaApi,
+              'auth/cikis/',
+            ),
             headers: PusulaGiris.basliklar(),
             body: jsonEncode({'refresh_token': yenileme}),
           )

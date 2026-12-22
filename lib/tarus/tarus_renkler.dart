@@ -1,13 +1,22 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 part 'tarus_renkler_veri.dart';
 
-/// tarus kabuk renk token'ları (`ozluk/tarus-kabuk/css/tarus.css`).
+/// tarus kabuk renk token'ları: kabuk mobil `context/paletler.ts` ile aynı
+/// palet (Pusula, Sistem, Posta, Arkiv Mobil); katman, kademeli kenarlık ve
+/// gölge token'ları (`ovl`, `bdr`, `elev`) web `tarus.css`'ten. Değerler
+/// `tarus_renkler_veri.dart`'ta üretilir, elle seçilmez.
 ///
-/// Alan adları kabuktaki CSS değişkenlerinin Dart karşılığıdır:
-/// `--card-2` → [card2], `--accent-lt` → [accentLt], `--ovl-3` → [ovl3],
-/// `--bdr-2` → [bdr2], `--elev-1` → [elev1]. Değerler
-/// `tarus_renkler_veri.dart`'ta CSS'ten üretilir, elle seçilmez.
+/// Hangi renk nerede (`paletler.ts` başındaki kural):
+/// - [accent]: kenarlık, seçim işareti, soluk dolgu (saydam)
+/// - [accentText]: vurgulu YAZI ve İKON (kart, zemin ve %14 vurgu üstünde ≥ 4,5)
+/// - [actionPrimary]: üstünde BEYAZ yazı/ikon olan dolgu (≥ 4,5)
+/// - [successText], [warningText], [dangerText], [infoText]: durum YAZISI ve İKONU
+/// - [success], [warning], [danger], [info]: nokta, çubuk, kenarlık, soluk dolgu
+/// - [dangerFill]: üstünde beyaz yazı olan yıkıcı düğme ve sayı rozeti
+/// - [successFill]: üstünde beyaz ikon olan olumlu dolgu
 ///
 /// Widget'lar renkleri `TarusRenkler.of(context)` ile okur; Material
 /// `ColorScheme` yalnız hazır Material bileşenleri içindir.
@@ -20,14 +29,23 @@ class TarusRenkler extends ThemeExtension<TarusRenkler> {
     required this.card2,
     required this.border,
     required this.border2,
+    required this.barBg,
     required this.text,
     required this.muted2,
     required this.muted,
     required this.accent,
-    required this.accentLt,
+    required this.accentText,
+    required this.actionPrimary,
     required this.success,
     required this.warning,
     required this.danger,
+    required this.info,
+    required this.successText,
+    required this.warningText,
+    required this.dangerText,
+    required this.infoText,
+    required this.dangerFill,
+    required this.successFill,
     required this.modalBg,
     required this.inputBg,
     required this.ovl1,
@@ -57,6 +75,9 @@ class TarusRenkler extends ThemeExtension<TarusRenkler> {
   /// `--border`, `--border-2`: kart ve ayırıcı kenarlığı.
   final Color border, border2;
 
+  /// Üst çubuk ve yüzen alt çubuğun zemini (kart rengi, %97 opak).
+  final Color barBg;
+
   /// `--text`: ana metin.
   final Color text;
 
@@ -66,14 +87,23 @@ class TarusRenkler extends ThemeExtension<TarusRenkler> {
   /// `--muted`: soluk metin (meta, ipucu).
   final Color muted;
 
-  /// `--accent`: temanın vurgu rengi.
+  /// Temanın vurgu rengi: kenarlık, seçim işareti, soluk dolgu.
   final Color accent;
 
-  /// `--accent-lt`: açık vurgu (bağlantı, koyu zeminde vurgu metni).
-  final Color accentLt;
+  /// Vurgulu yazı ve ikon.
+  final Color accentText;
 
-  /// `--success`, `--warning`, `--danger`.
-  final Color success, warning, danger;
+  /// Üstünde beyaz yazı ya da ikon olan vurgu dolgusu (birincil düğme).
+  final Color actionPrimary;
+
+  /// Durum renkleri: nokta, çubuk, kenarlık, soluk dolgu.
+  final Color success, warning, danger, info;
+
+  /// Durum yazısı ve ikonu.
+  final Color successText, warningText, dangerText, infoText;
+
+  /// Üstünde beyaz yazı ya da ikon olan durum dolgusu.
+  final Color dangerFill, successFill;
 
   /// `--modal-bg`: pencere ve alt sayfa yüzeyi.
   final Color modalBg;
@@ -90,8 +120,41 @@ class TarusRenkler extends ThemeExtension<TarusRenkler> {
   /// `--elev-1`, `--elev-2`: yükselti gölgeleri.
   final List<BoxShadow> elev1, elev2;
 
-  /// Pusula Mobil `barBg`: yüzen alt çubuğun zemini (kart rengi, %97 opak).
-  Color get barBg => card.withValues(alpha: 0.97);
+  /// Üst çubuğun opak zemini: kabuk `AppHeader` gibi [barBg], altından kayan
+  /// liste görünmesin diye sayfa zeminiyle birleştirilmiş.
+  Color get ustCubukZemini => Color.alphaBlend(barBg, bg);
+
+  /// Soluk vurgu zemini (kabuk `accentSoft`): boş durum ikonu, seçili seçenek.
+  Color get accentSoft =>
+      accent.withValues(alpha: card.computeLuminance() > 0.5 ? 0.12 : 0.18);
+
+  /// Marka adının («tarus **Not**») sayfa zemininde okunur tonu; tema
+  /// vurgusundan bağımsız (kabuk `markaAdRengi`).
+  static Color markaAdi(Brightness parlaklik) =>
+      tema(parlaklik == Brightness.light ? 'modern' : 'karanlik').accentText;
+
+  /// Kategori rengini temanın kartında okunur yapar: tonu korur, açık temada
+  /// koyulaştırır, koyu temada açar (kabuk `okunurRenk`). Durum renkleri için
+  /// değil; onların `successText` gibi kendi alanı var.
+  Color okunur(Color renk) {
+    final hedef = card.computeLuminance() > 0.5 ? Colors.black : Colors.white;
+    // Kendi renginin %16'sı üstündeki etiket en zor zemindir.
+    final zeminler = [
+      for (final z in [card, bg])
+        Color.alphaBlend(renk.withValues(alpha: 0.16), z),
+    ];
+    for (var k = 0; k < 20; k++) {
+      final aday = Color.lerp(renk, hedef, k / 20)!;
+      if (zeminler.every((z) => kontrast(aday, z) >= 4.5)) return aday;
+    }
+    return hedef;
+  }
+
+  /// WCAG kontrast oranı (opak renkler için).
+  static double kontrast(Color a, Color b) {
+    final x = a.computeLuminance(), y = b.computeLuminance();
+    return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05);
+  }
 
   /// Kimliği bilinen temanın token'ları; bilinmiyorsa Modern.
   static TarusRenkler tema(String id) =>
@@ -113,14 +176,23 @@ class TarusRenkler extends ThemeExtension<TarusRenkler> {
     card2: card2,
     border: border,
     border2: border2,
+    barBg: barBg,
     text: text,
     muted2: muted2,
     muted: muted,
     accent: accent ?? this.accent,
-    accentLt: accentLt,
+    accentText: accentText,
+    actionPrimary: actionPrimary,
     success: success,
     warning: warning,
     danger: danger,
+    info: info,
+    successText: successText,
+    warningText: warningText,
+    dangerText: dangerText,
+    infoText: infoText,
+    dangerFill: dangerFill,
+    successFill: successFill,
     modalBg: modalBg,
     inputBg: inputBg,
     ovl1: ovl1,
@@ -146,14 +218,23 @@ class TarusRenkler extends ThemeExtension<TarusRenkler> {
       card2: l(card2, other.card2),
       border: l(border, other.border),
       border2: l(border2, other.border2),
+      barBg: l(barBg, other.barBg),
       text: l(text, other.text),
       muted2: l(muted2, other.muted2),
       muted: l(muted, other.muted),
       accent: l(accent, other.accent),
-      accentLt: l(accentLt, other.accentLt),
+      accentText: l(accentText, other.accentText),
+      actionPrimary: l(actionPrimary, other.actionPrimary),
       success: l(success, other.success),
       warning: l(warning, other.warning),
       danger: l(danger, other.danger),
+      info: l(info, other.info),
+      successText: l(successText, other.successText),
+      warningText: l(warningText, other.warningText),
+      dangerText: l(dangerText, other.dangerText),
+      infoText: l(infoText, other.infoText),
+      dangerFill: l(dangerFill, other.dangerFill),
+      successFill: l(successFill, other.successFill),
       modalBg: l(modalBg, other.modalBg),
       inputBg: l(inputBg, other.inputBg),
       ovl1: l(ovl1, other.ovl1),

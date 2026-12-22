@@ -79,7 +79,11 @@ class const _Serit({
               padding: const .fromLTRB(TarusOlcu.sayfaYatay + 4, 10, 8, 10),
               child: Row(
                 children: [
-                  Icon(TarusIkon.duzenlemeKapali, size: 18, color: r.warning),
+                  Icon(
+                    TarusIkon.duzenlemeKapali,
+                    size: 18,
+                    color: r.warningText,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

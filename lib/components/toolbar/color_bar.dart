@@ -312,7 +312,6 @@ class _ColorBarState extends State<ColorBar> {
   /// rengidir, not içeriğindeki renkler değişmez.
   Widget _colorPickerDialog(BuildContext context) => TarusDialog(
     title: Text(t.settings.accentColorPicker.pickAColor),
-    genislik: 380,
     content: ColorPicker(
       color: pickedColor,
       // Yalnız çark: tek seçici olunca üstteki (çevrilmemiş) seçici

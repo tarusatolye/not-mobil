@@ -9,9 +9,6 @@ import 'package:saber/tarus/tarus_olcu.dart';
 import 'package:saber/tarus/tarus_renkler.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Not marka rengi (`marka.json` → not.renk).
-const _notRengi = Color(0xFFAC865A);
-
 /// Hakkında ve sürüm notları (STANDARTLAR §19, §19e; kabuk
 /// `HakkindaSayfasi` düzeni): kimlik kartı, yetenekler ve geliştirici,
 /// lisans, sürüm notları. Geniş ekranda iki sütun, telefonda tek sütun.
@@ -30,7 +27,7 @@ class HakkindaSayfasi extends StatelessWidget {
     ];
     const sag = _SurumNotlariKarti();
     return Scaffold(
-      appBar: AppBar(title: Text(t.tarus.hakkinda)),
+      appBar: TarusUstCubuk(baslik: t.tarus.hakkinda),
       body: SafeArea(
         top: false,
         child: genis
@@ -65,6 +62,7 @@ class const _KimlikKarti() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
+    final notRengi = TarusRenkler.markaAdi(Theme.brightnessOf(context));
     Widget alan(String etiket, Widget deger) => Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,22 +87,16 @@ class const _KimlikKarti() extends StatelessWidget {
         children: [
           Row(
             children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: r.elev1,
-                ),
-                child: const TarusNotIsareti(boyut: 64),
-              ),
+              const TarusNotIsareti(boyut: 64),
               const SizedBox(width: 14),
               Expanded(
                 child: Text.rich(
-                  const TextSpan(
+                  TextSpan(
                     children: [
-                      TextSpan(text: 'tarus '),
+                      const TextSpan(text: 'tarus '),
                       TextSpan(
                         text: 'Not',
-                        style: TextStyle(color: _notRengi),
+                        style: TextStyle(color: notRengi),
                       ),
                     ],
                   ),
@@ -133,13 +125,13 @@ class const _KimlikKarti() extends StatelessWidget {
               children: [
                 alan(
                   t.tarus.uygulama,
-                  const Text.rich(
+                  Text.rich(
                     TextSpan(
                       children: [
-                        TextSpan(text: 'tarus '),
+                        const TextSpan(text: 'tarus '),
                         TextSpan(
                           text: 'Not',
-                          style: TextStyle(color: _notRengi),
+                          style: TextStyle(color: notRengi),
                         ),
                       ],
                     ),
@@ -147,7 +139,7 @@ class const _KimlikKarti() extends StatelessWidget {
                 ),
                 alan(
                   t.tarus.surum,
-                  Text(buildName, style: TextStyle(color: r.accent)),
+                  Text(buildName, style: TextStyle(color: r.accentText)),
                 ),
                 alan(t.tarus.ilkYayin, const Text(ilkYayin)),
               ],
@@ -201,16 +193,13 @@ class const _YeteneklerKarti() extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      width: 32,
-                      height: 32,
+                      width: 34,
+                      height: 34,
                       decoration: BoxDecoration(
-                        color: r.accent.withValues(alpha: 0.10),
+                        color: r.accent.withValues(alpha: 0x12 / 0xFF),
                         borderRadius: BorderRadius.circular(TarusOlcu.rMd),
-                        border: Border.all(
-                          color: r.accent.withValues(alpha: 0.20),
-                        ),
                       ),
-                      child: Icon(ikon, size: 16, color: r.accent),
+                      child: Icon(ikon, size: 16, color: r.accentText),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -255,7 +244,7 @@ class const _YeteneklerKarti() extends StatelessWidget {
                 ),
                 const Spacer(),
                 Tooltip(
-                  message: 'tarus web sitesi',
+                  message: t.tarus.webSitesi,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(6),
                     onTap: () => launchUrl(Uri.parse('https://tarus.tr')),
@@ -292,12 +281,15 @@ class const _LisansKarti() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
-    Widget baglanti(String metin, Uri adres) => ListTile(
+    Widget baglanti(String metin, Uri adres, {InlineSpan? alt}) => ListTile(
       dense: true,
       contentPadding: EdgeInsets.zero,
       minLeadingWidth: 20,
       leading: const Icon(TarusIkon.disBaglanti, size: 16),
-      title: Text(metin, style: TextStyle(fontSize: 13, color: r.accent)),
+      title: Text(metin, style: TextStyle(fontSize: 13, color: r.accentText)),
+      subtitle: alt == null
+          ? null
+          : Text.rich(alt, style: TextStyle(fontSize: 12, color: r.muted2)),
       onTap: () => launchUrl(adres),
     );
     return TarusKart(
@@ -327,7 +319,14 @@ class const _LisansKarti() extends StatelessWidget {
           baglanti(t.tarus.kaynakKodu, AppInfo.kaynakKoduUrl),
           baglanti(t.tarus.saberProjesi, AppInfo.saberKaynakUrl),
           baglanti(t.appInfo.licenseButton, AppInfo.licenseUrl),
-          baglanti(t.appInfo.privacyPolicyButton, AppInfo.privacyPolicyUrl),
+          // Giriş ekranından taşındı: kartın altında açıklama durmaz.
+          baglanti(
+            t.appInfo.privacyPolicyButton,
+            AppInfo.privacyPolicyUrl,
+            alt: t.login.form.agreeToPrivacyPolicy(
+              linkToPrivacyPolicy: (metin) => TextSpan(text: metin),
+            ),
+          ),
         ],
       ),
     );
@@ -373,7 +372,7 @@ class const _SurumNotlariKarti() extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
-                            color: r.accent,
+                            color: r.accentText,
                           ),
                         ),
                         const SizedBox(height: 2),

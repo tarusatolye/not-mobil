@@ -21,7 +21,7 @@ class const Whiteboard({super.key}) extends StatelessWidget {
     if (editorState == null) return;
     assert(editorState.savingState.value == .waitingToSave);
     editorState.saveToFile();
-    editorState.snackBarNeedsToSaveBeforeExiting();
+    editorState.kaydedilmediBildir();
   }
 
   @override

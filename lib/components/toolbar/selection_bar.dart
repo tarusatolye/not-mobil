@@ -39,7 +39,7 @@ class SelectionBar extends StatelessWidget {
           child: TarusIkonDugmesi(
             ikon: TarusIkon.sil,
             tooltip: t.editor.selectionBar.delete,
-            renk: r.danger,
+            renk: r.dangerText,
             onPressed: deleteSelection,
           ),
         ),

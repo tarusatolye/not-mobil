@@ -5,20 +5,25 @@ import 'package:saber/data/file_manager/file_manager.dart';
 import 'package:saber/data/routes.dart';
 import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/pages/editor/editor.dart';
+import 'package:saber/tarus/tarus_bildirim.dart';
 import 'package:saber/tarus/tarus_bilesenler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
+import 'package:saber/tarus/tarus_olcu.dart';
 import 'package:saber/tarus/tarus_renkler.dart';
 
-/// Ortadaki «+» (Pusula Mobil hızlı ekle): dokununca «Yeni not» ve
-/// «Not içeri aktar» seçeneklerini ortalı pencerede açar. Saber'in açılır
-/// SpeedDial düğmesinin yerine.
+/// «Ekle» (kabuk mobil `AltCubuk` `hizliEkle`): sekmelerle aynı boyda; simge
+/// yerine birincil renkte küçük kutu içinde beyaz artı, altında etiketi.
+/// Çubuğun (kenar rayında rayın) içinde durur, dışına taşmaz. Dokununca
+/// «Yeni not» ve «Not içeri aktar» seçeneklerini ortalı pencerede açar.
 class const YeniNotDugmesi({
   super.key,
 
   /// Yeni notun oluşturulacağı klasör; null ise kök.
   final String? klasor,
-  final double cap = 52,
 }) extends StatelessWidget {
+  /// Artının kutusu (sekme simgesiyle aynı yükseklik).
+  static const kutu = Size(32, 21);
+
   @override
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
@@ -28,17 +33,42 @@ class const YeniNotDugmesi({
       child: Semantics(
         button: true,
         label: t.home.tooltips.newNote,
+        excludeSemantics: true,
         child: Material(
-          color: r.accent,
-          shape: CircleBorder(side: BorderSide(color: r.bg, width: 4)),
-          elevation: 6,
-          shadowColor: r.accent.withValues(alpha: 0.6),
+          type: MaterialType.transparency,
           child: InkWell(
-            customBorder: const CircleBorder(),
+            borderRadius: BorderRadius.circular(22),
             onTap: () => menuyuAc(context, klasor),
-            child: SizedBox.square(
-              dimension: cap,
-              child: const Icon(TarusIkon.ekle, color: Colors.white, size: 24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: kutu.width,
+                  height: kutu.height,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: r.actionPrimary,
+                    borderRadius: BorderRadius.circular(TarusOlcu.rSm),
+                  ),
+                  child: const Icon(
+                    TarusIkon.ekleKalin,
+                    color: Colors.white,
+                    size: 16,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  t.tarus.ekle,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 10,
+                    height: 1.2,
+                    fontWeight: FontWeight.w700,
+                    color: r.accentText,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -55,7 +85,6 @@ class const YeniNotDugmesi({
         final r = TarusRenkler.of(pencere);
         return TarusDialog(
           title: Text(t.tarus.olustur),
-          genislik: 420,
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -133,8 +162,7 @@ class const YeniNotDugmesi({
       await context.push(RoutePaths.editImportPdf(sbnFilePath, filePath));
     } else {
       if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(t.home.invalidFormat)));
+        TarusBildirim.goster(context, t.home.invalidFormat, .hata);
       }
       throw 'Invalid file type';
     }

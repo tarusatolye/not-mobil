@@ -181,6 +181,12 @@ class Translations$logs$en {
 	/// en: 'No logs here!'
 	String get noLogs => 'No logs here!';
 
+	/// en: 'Pause'
+	String get duraklat => 'Pause';
+
+	/// en: 'Resume'
+	String get surdur => 'Resume';
+
 	/// en: 'Logs will appear here as you use the app'
 	String get useTheApp => 'Logs will appear here as you use the app';
 }
@@ -192,10 +198,6 @@ class Translations$login$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-
-	/// en: 'Login'
-	String get title => 'Login';
-
 	late final Translations$login$form$en form = Translations$login$form$en.internal(_root);
 
 	/// en: 'Don't have an account yet? ${linkToSignup(Sign up now)}!'
@@ -330,11 +332,27 @@ class Translations$tarus$en {
 
 	// Translations
 
+	/// en: 'Cancel'
+	String get vazgec => 'Cancel';
+
+	/// en: 'tarus website'
+	String get webSitesi => 'tarus website';
+
+	/// en: 'Is something wrong on this screen? The screen name is added to the report automatically.'
+	String get hataBildirSorusu => 'Is something wrong on this screen? The screen name is added to the report automatically.';
+
+	late final Translations$tarus$kategori$en kategori = Translations$tarus$kategori$en.internal(_root);
+	late final Translations$tarus$pusula$en pusula = Translations$tarus$pusula$en.internal(_root);
+	late final Translations$tarus$hesapSil$en hesapSil = Translations$tarus$hesapSil$en.internal(_root);
+
 	/// en: 'Note menu'
 	String get notMenusu => 'Note menu';
 
 	/// en: 'Create'
 	String get olustur => 'Create';
+
+	/// en: 'Add'
+	String get ekle => 'Add';
 
 	/// en: 'Recent notes'
 	String get sonNotlar => 'Recent notes';
@@ -375,6 +393,8 @@ class Translations$tarus$en {
 	/// en: 'Send the problem to tarus together with the screen name'
 	String get hataBildirAciklama => 'Send the problem to tarus together with the screen name';
 
+	late final Translations$tarus$hataBildirimi$en hataBildirimi = Translations$tarus$hataBildirimi$en.internal(_root);
+
 	/// en: 'Release notes'
 	String get surumNotlari => 'Release notes';
 
@@ -389,6 +409,9 @@ class Translations$tarus$en {
 
 	/// en: 'Developer'
 	String get gelistirici => 'Developer';
+
+	/// en: 'tarus Not is built on the open source app Saber (© 2022-$yil Adil Hanney and contributors). Like Saber, tarus Not is licensed under the GNU General Public License version 3 (GPL-3.0); tarus changes © 2026-$yil tarus. The source code is at the link below.'
+	String lisansNotu({required Object yil}) => 'tarus Not is built on the open source app Saber (© 2022-${yil} Adil Hanney and contributors). Like Saber, tarus Not is licensed under the GNU General Public License version 3 (GPL-3.0); tarus changes © 2026-${yil} tarus. The source code is at the link below.';
 
 	/// en: 'License'
 	String get lisans => 'License';
@@ -406,6 +429,7 @@ class Translations$tarus$en {
 	late final Translations$tarus$bos$en bos = Translations$tarus$bos$en.internal(_root);
 	late final Translations$tarus$hesap$en hesap = Translations$tarus$hesap$en.internal(_root);
 	late final Translations$tarus$ayar$en ayar = Translations$tarus$ayar$en.internal(_root);
+	late final Translations$tarus$temalar$en temalar = Translations$tarus$temalar$en.internal(_root);
 	late final Translations$tarus$giris$en giris = Translations$tarus$giris$en.internal(_root);
 	late final Translations$tarus$cikis$en cikis = Translations$tarus$cikis$en.internal(_root);
 	late final Translations$tarus$esitleme$en esitleme = Translations$tarus$esitleme$en.internal(_root);
@@ -582,17 +606,17 @@ class Translations$home$deleteNoteDialog$en {
 
 	// Translations
 
-	/// en: 'Delete $n notes'
-	String deleteNotes({required Object n}) => 'Delete ${n} notes';
+	/// en: 'Delete note'
+	String get titleOne => 'Delete note';
 
-	/// en: 'Delete $f'
-	String deleteName({required Object f}) => 'Delete ${f}';
+	/// en: 'Delete selected'
+	String get titleMany => 'Delete selected';
 
-	/// en: '(one) {Permanently delete the selected note?} (other) {Permanently delete the selected notes?}'
-	String confirmDelete({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: 'Permanently delete the selected note?',
-		other: 'Permanently delete the selected notes?',
-	);
+	/// en: '“$f” will be permanently deleted.'
+	String messageOne({required Object f}) => '“${f}” will be permanently deleted.';
+
+	/// en: '$n notes will be permanently deleted.'
+	String messageMany({required Object n}) => '${n} notes will be permanently deleted.';
 
 	/// en: 'Delete'
 	String get delete => 'Delete';
@@ -636,8 +660,11 @@ class Translations$home$deleteFolder$en {
 	/// en: 'Delete folder'
 	String get deleteFolder => 'Delete folder';
 
-	/// en: 'Delete $f'
-	String deleteName({required Object f}) => 'Delete ${f}';
+	/// en: '“$f” and its contents will be deleted.'
+	String message({required Object f}) => '“${f}” and its contents will be deleted.';
+
+	/// en: '“$f” will be deleted.'
+	String messageEmpty({required Object f}) => '“${f}” will be deleted.';
 
 	/// en: 'Delete'
 	String get delete => 'Delete';
@@ -1421,6 +1448,276 @@ class Translations$editor$hud$en {
 	String get lockAxisAlignedPan => 'Lock panning to horizontal or vertical';
 }
 
+// Path: tarus.kategori
+class Translations$tarus$kategori$en {
+	Translations$tarus$kategori$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'All'
+	String get tumu => 'All';
+
+	/// en: 'Private'
+	String get ozel => 'Private';
+
+	/// en: 'Internal'
+	String get sirket => 'Internal';
+
+	/// en: 'Project'
+	String get proje => 'Project';
+
+	/// en: 'Category and project'
+	String get belirle => 'Category and project';
+
+	/// en: 'Linked project: $proje. Continue to change it.'
+	String bagliProje({required Object proje}) => 'Linked project: ${proje}. Continue to change it.';
+
+	/// en: 'Continue to link this note to a Pusula project.'
+	String get projeyeBagla => 'Continue to link this note to a Pusula project.';
+
+	/// en: 'Choose project'
+	String get projeSec => 'Choose project';
+
+	/// en: 'Save'
+	String get kaydet => 'Save';
+
+	/// en: 'Saving…'
+	String get kaydediliyor => 'Saving…';
+
+	/// en: 'No notes in this category: $kategori'
+	String notYok({required Object kategori}) => 'No notes in this category: ${kategori}';
+
+	/// en: 'Choose another category, or select a note and set its category.'
+	String get notYokAciklama => 'Choose another category, or select a note and set its category.';
+}
+
+// Path: tarus.pusula
+class Translations$tarus$pusula$en {
+	Translations$tarus$pusula$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The email or password is incorrect.'
+	String get hatali => 'The email or password is incorrect.';
+
+	/// en: 'Pusula did not respond ($kod).'
+	String yanitYok({required Object kod}) => 'Pusula did not respond (${kod}).';
+
+	/// en: 'Pusula did not return a session key. Try again in a moment.'
+	String get anahtarYok => 'Pusula did not return a session key. Try again in a moment.';
+
+	/// en: 'Pusula took too long to respond. Check your connection and try again.'
+	String get zamanAsimi => 'Pusula took too long to respond. Check your connection and try again.';
+
+	/// en: 'Could not reach Pusula. Check your internet connection.'
+	String get ulasilamadi => 'Could not reach Pusula. Check your internet connection.';
+
+	/// en: 'Account details could not be loaded ($kod).'
+	String hesapBilgisiYok({required Object kod}) => 'Account details could not be loaded (${kod}).';
+
+	/// en: 'The account could not be deleted ($kod).'
+	String hesapSilinemedi({required Object kod}) => 'The account could not be deleted (${kod}).';
+
+	/// en: 'Sync access could not be obtained ($kod).'
+	String belirtecAlinamadi({required Object kod}) => 'Sync access could not be obtained (${kod}).';
+
+	/// en: 'The Not server refused to sync ($kod). Try again in a moment.'
+	String notSunucusuReddetti({required Object kod}) => 'The Not server refused to sync (${kod}). Try again in a moment.';
+
+	/// en: 'Could not connect: $hata'
+	String baglanilamadi({required Object hata}) => 'Could not connect: ${hata}';
+}
+
+// Path: tarus.hesapSil
+class Translations$tarus$hesapSil$en {
+	Translations$tarus$hesapSil$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'tarus Not has no separate account; you sign in with your Pusula account. To delete it, enter your Pusula email and password. You will see what will be deleted before anything is removed.'
+	String get girisAciklama => 'tarus Not has no separate account; you sign in with your Pusula account. To delete it, enter your Pusula email and password. You will see what will be deleted before anything is removed.';
+
+	/// en: 'Enter your email and password.'
+	String get alanlariDoldurun => 'Enter your email and password.';
+
+	/// en: 'Password'
+	String get parola => 'Password';
+
+	/// en: 'Can't sign in?'
+	String get giremiyorMusunuz => 'Can\'t sign in?';
+
+	/// en: 'If you have no password or can't sign in, send a deletion request from the web page or write to $eposta. Requests are completed within 30 days.'
+	String giremiyorsaniz({required Object eposta}) => 'If you have no password or can\'t sign in, send a deletion request from the web page or write to ${eposta}. Requests are completed within 30 days.';
+
+	/// en: 'Deletion request (web)'
+	String get webTalebi => 'Deletion request (web)';
+
+	/// en: 'Request by email'
+	String get epostaTalebi => 'Request by email';
+
+	/// en: 'Signing in…'
+	String get giriliyor => 'Signing in…';
+
+	/// en: 'Two-step verification'
+	String get ikiAdim => 'Two-step verification';
+
+	/// en: 'Two-step verification is on for your account. Enter the code from your authenticator app or a recovery code.'
+	String get ikiAdimAciklama => 'Two-step verification is on for your account. Enter the code from your authenticator app or a recovery code.';
+
+	/// en: 'Verification code'
+	String get kod => 'Verification code';
+
+	/// en: 'Enter the verification code.'
+	String get koduYazin => 'Enter the verification code.';
+
+	/// en: 'Verifying…'
+	String get dogrulaniyor => 'Verifying…';
+
+	/// en: 'Permanently delete account'
+	String get kaliciBaslik => 'Permanently delete account';
+
+	/// en: 'The account $hesap will be permanently deleted; you will not be able to sign in with it again.'
+	String uyari({required Object hesap}) => 'The account ${hesap} will be permanently deleted; you will not be able to sign in with it again.';
+
+	/// en: 'This cannot be undone.'
+	String get geriAlinamaz => 'This cannot be undone.';
+
+	/// en: 'To be deleted'
+	String get silinecekler => 'To be deleted';
+
+	/// en: 'All your notes on the Not server (not.tarus.tr) and on this device'
+	String get notlar => 'All your notes on the Not server (not.tarus.tr) and on this device';
+
+	/// en: 'Kept by the company'
+	String get kalanlar => 'Kept by the company';
+
+	/// en: 'These records will show “Deleted user” instead of your name.'
+	String get silinmisKullanici => 'These records will show “Deleted user” instead of your name.';
+
+	/// en: 'Permanently delete my account'
+	String get dugme => 'Permanently delete my account';
+
+	/// en: 'Deleting…'
+	String get siliniyor => 'Deleting…';
+
+	/// en: 'Permanently delete your account?'
+	String get soru => 'Permanently delete your account?';
+
+	/// en: 'Delete'
+	String get sil => 'Delete';
+
+	/// en: 'Your account has been deleted'
+	String get silindi => 'Your account has been deleted';
+
+	/// en: 'Your Pusula account was deleted and the notes on this device were removed. You can no longer sign in with this account.'
+	String get silindiAciklama => 'Your Pusula account was deleted and the notes on this device were removed. You can no longer sign in with this account.';
+
+	/// en: 'Your notes on the Not server could not be deleted. Write to $eposta to have them removed.'
+	String notlarSilinemedi({required Object eposta}) => 'Your notes on the Not server could not be deleted. Write to ${eposta} to have them removed.';
+
+	/// en: 'OK'
+	String get tamam => 'OK';
+}
+
+// Path: tarus.hataBildirimi
+class Translations$tarus$hataBildirimi$en {
+	Translations$tarus$hataBildirimi$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Bug'
+	String get turHata => 'Bug';
+
+	/// en: 'Idea'
+	String get turFikir => 'Idea';
+
+	/// en: 'Other'
+	String get turDiger => 'Other';
+
+	/// en: 'Title'
+	String get baslik => 'Title';
+
+	/// en: 'What happened, in short?'
+	String get baslikHata => 'What happened, in short?';
+
+	/// en: 'Title of your suggestion'
+	String get baslikFikir => 'Title of your suggestion';
+
+	/// en: 'Short title'
+	String get baslikGenel => 'Short title';
+
+	/// en: 'Description: which screen, what were you doing?'
+	String get aciklamaHata => 'Description: which screen, what were you doing?';
+
+	/// en: 'Description'
+	String get aciklama => 'Description';
+
+	/// en: 'Describe it step by step'
+	String get ornekHata => 'Describe it step by step';
+
+	/// en: 'Describe your idea'
+	String get ornekFikir => 'Describe your idea';
+
+	/// en: 'Describe what happened'
+	String get ornekGenel => 'Describe what happened';
+
+	/// en: 'Screenshot (optional)'
+	String get goruntu => 'Screenshot (optional)';
+
+	/// en: 'Add image'
+	String get goruntuEkle => 'Add image';
+
+	/// en: 'Remove screenshot'
+	String get goruntuKaldir => 'Remove screenshot';
+
+	/// en: 'The image could not be added.'
+	String get goruntuEklenemedi => 'The image could not be added.';
+
+	/// en: 'The screenshot is too large (2 MB at most).'
+	String get goruntuBuyuk => 'The screenshot is too large (2 MB at most).';
+
+	/// en: 'Included with the report: $bilgi'
+	String kayda({required Object bilgi}) => 'Included with the report: ${bilgi}';
+
+	/// en: 'Screen: $ad'
+	String ekran({required Object ad}) => 'Screen: ${ad}';
+
+	/// en: 'Note editor'
+	String get ekranDuzenleyici => 'Note editor';
+
+	/// en: 'Sign in'
+	String get ekranGiris => 'Sign in';
+
+	/// en: 'Send'
+	String get gonder => 'Send';
+
+	/// en: 'Your bug report was sent.'
+	String get hataGonderildi => 'Your bug report was sent.';
+
+	/// en: 'Your suggestion was sent.'
+	String get fikirGonderildi => 'Your suggestion was sent.';
+
+	/// en: 'Your report was sent.'
+	String get gonderildi => 'Your report was sent.';
+
+	/// en: 'Connect with your Pusula sync token before reporting a problem.'
+	String get onceBaglan => 'Connect with your Pusula sync token before reporting a problem.';
+
+	/// en: 'Could not reach the server. Check your connection.'
+	String get ulasilamadi => 'Could not reach the server. Check your connection.';
+
+	/// en: 'The report could not be sent ($kod).'
+	String gonderilemedi({required Object kod}) => 'The report could not be sent (${kod}).';
+}
+
 // Path: tarus.yetenek
 class Translations$tarus$yetenek$en {
 	Translations$tarus$yetenek$en.internal(this._root);
@@ -1541,6 +1838,23 @@ class Translations$tarus$ayar$en {
 	String get destek => 'Support';
 }
 
+// Path: tarus.temalar
+class Translations$tarus$temalar$en {
+	Translations$tarus$temalar$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$tarus$temalar$modern$en modern = Translations$tarus$temalar$modern$en.internal(_root);
+	late final Translations$tarus$temalar$sage$en sage = Translations$tarus$temalar$sage$en.internal(_root);
+	late final Translations$tarus$temalar$karanlik$en karanlik = Translations$tarus$temalar$karanlik$en.internal(_root);
+	late final Translations$tarus$temalar$ocean$en ocean = Translations$tarus$temalar$ocean$en.internal(_root);
+	late final Translations$tarus$temalar$sand$en sand = Translations$tarus$temalar$sand$en.internal(_root);
+	late final Translations$tarus$temalar$sunset$en sunset = Translations$tarus$temalar$sunset$en.internal(_root);
+	late final Translations$tarus$temalar$forest$en forest = Translations$tarus$temalar$forest$en.internal(_root);
+	late final Translations$tarus$temalar$violet$en violet = Translations$tarus$temalar$violet$en.internal(_root);
+}
+
 // Path: tarus.giris
 class Translations$tarus$giris$en {
 	Translations$tarus$giris$en.internal(this._root);
@@ -1564,8 +1878,8 @@ class Translations$tarus$giris$en {
 	/// en: 'Password'
 	String get parola => 'Password';
 
-	/// en: 'your password'
-	String get parolaOrnek => 'your password';
+	/// en: 'Enter your password'
+	String get parolaOrnek => 'Enter your password';
 
 	/// en: 'Remember me'
 	String get beniHatirla => 'Remember me';
@@ -1579,8 +1893,8 @@ class Translations$tarus$giris$en {
 	/// en: 'Two-Step Verification'
 	String get ikiAdimBaslik => 'Two-Step Verification';
 
-	/// en: 'Enter the 6-digit code from your authenticator app. You can also use a recovery code.'
-	String get ikiAdimAciklama => 'Enter the 6-digit code from your authenticator app. You can also use a recovery code.';
+	/// en: 'Enter the 6-digit code from your authenticator app, or a recovery code.'
+	String get ikiAdimAciklama => 'Enter the 6-digit code from your authenticator app, or a recovery code.';
 
 	/// en: 'Enter the verification code.'
 	String get koduGirin => 'Enter the verification code.';
@@ -1588,8 +1902,8 @@ class Translations$tarus$giris$en {
 	/// en: 'Verify'
 	String get dogrula => 'Verify';
 
-	/// en: 'Back to sign in'
-	String get girisEkraninaDon => 'Back to sign in';
+	/// en: 'Go back'
+	String get girisEkraninaDon => 'Go back';
 }
 
 // Path: tarus.cikis
@@ -1606,8 +1920,8 @@ class Translations$tarus$cikis$en {
 	/// en: 'Sign out'
 	String get baslik => 'Sign out';
 
-	/// en: 'The notes on this device will be deleted. Your notes stay on not.tarus.tr and are downloaded again when you sign in.'
-	String get aciklama => 'The notes on this device will be deleted. Your notes stay on not.tarus.tr and are downloaded again when you sign in.';
+	/// en: 'Are you sure you want to sign out? The notes on this device are deleted and stay on not.tarus.tr.'
+	String get aciklama => 'Are you sure you want to sign out? The notes on this device are deleted and stay on not.tarus.tr.';
 
 	/// en: 'Unsynced changes'
 	String get esitlenmemisBaslik => 'Unsynced changes';
@@ -1840,4 +2154,124 @@ class Translations$editor$menu$bgPatterns$en {
 
 	/// en: 'Cornell'
 	String get cornell => 'Cornell';
+}
+
+// Path: tarus.temalar.modern
+class Translations$tarus$temalar$modern$en {
+	Translations$tarus$temalar$modern$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Modern Light'
+	String get ad => 'Modern Light';
+
+	/// en: 'Light slate background + white cards.'
+	String get aciklama => 'Light slate background + white cards.';
+}
+
+// Path: tarus.temalar.sage
+class Translations$tarus$temalar$sage$en {
+	Translations$tarus$temalar$sage$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Sage'
+	String get ad => 'Sage';
+
+	/// en: 'Calm sage-green light surfaces.'
+	String get aciklama => 'Calm sage-green light surfaces.';
+}
+
+// Path: tarus.temalar.karanlik
+class Translations$tarus$temalar$karanlik$en {
+	Translations$tarus$temalar$karanlik$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dark'
+	String get ad => 'Dark';
+
+	/// en: 'Neutral black background + tan accent.'
+	String get aciklama => 'Neutral black background + tan accent.';
+}
+
+// Path: tarus.temalar.ocean
+class Translations$tarus$temalar$ocean$en {
+	Translations$tarus$temalar$ocean$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Ocean'
+	String get ad => 'Ocean';
+
+	/// en: 'Deep ocean navy + sky blue.'
+	String get aciklama => 'Deep ocean navy + sky blue.';
+}
+
+// Path: tarus.temalar.sand
+class Translations$tarus$temalar$sand$en {
+	Translations$tarus$temalar$sand$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Coffee'
+	String get ad => 'Coffee';
+
+	/// en: 'Warm paper beige + terracotta.'
+	String get aciklama => 'Warm paper beige + terracotta.';
+}
+
+// Path: tarus.temalar.sunset
+class Translations$tarus$temalar$sunset$en {
+	Translations$tarus$temalar$sunset$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Sunset'
+	String get ad => 'Sunset';
+
+	/// en: 'Charcoal red + flame orange.'
+	String get aciklama => 'Charcoal red + flame orange.';
+}
+
+// Path: tarus.temalar.forest
+class Translations$tarus$temalar$forest$en {
+	Translations$tarus$temalar$forest$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Forest'
+	String get ad => 'Forest';
+
+	/// en: 'Deep forest green + emerald accent.'
+	String get aciklama => 'Deep forest green + emerald accent.';
+}
+
+// Path: tarus.temalar.violet
+class Translations$tarus$temalar$violet$en {
+	Translations$tarus$temalar$violet$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Violet'
+	String get ad => 'Violet';
+
+	/// en: 'Night purple + fuchsia glow.'
+	String get aciklama => 'Night purple + fuchsia glow.';
 }

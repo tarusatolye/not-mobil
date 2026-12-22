@@ -5,8 +5,6 @@ import 'package:saber/data/prefs.dart';
 import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/tarus/tarus_bilesenler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
-import 'package:saber/tarus/tarus_olcu.dart';
-import 'package:saber/tarus/tarus_renkler.dart';
 import 'package:stow_codecs/stow_codecs.dart';
 
 class const BrowseSortButton({super.key}) extends HookWidget {
@@ -22,14 +20,10 @@ class const BrowseSortButton({super.key}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final sortMetric = useValueListenable(stows.browseSortMetric);
-    return IconButton(
-      padding: const .all(4),
-      constraints: const BoxConstraints(
-        minWidth: kMinInteractiveDimension,
-        minHeight: kMinInteractiveDimension,
-      ),
+    return TarusUstCubukEylemi(
+      etiket: t.home.sort.sortBy,
       onPressed: () => _openDialog(context),
-      icon: sortMetric.icon,
+      ikon: sortMetric.ikon,
     );
   }
 }
@@ -43,71 +37,22 @@ class _SortDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return TarusDialog(
       title: Text(t.home.sort.sortBy),
-      genislik: 340,
       content: Column(
         mainAxisSize: .min,
         children: [
           for (final option in SortMetric.values)
-            _SortDialogOption(sortMetric: option, selected: option == selected),
-        ],
-      ),
-    );
-  }
-}
-
-class _SortDialogOption extends StatelessWidget {
-  const new({required this.sortMetric, required this.selected});
-
-  final SortMetric sortMetric;
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) {
-    final r = TarusRenkler.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Material(
-        color: selected
-            ? r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa)
-            : Colors.transparent,
-        borderRadius: BorderRadius.circular(TarusOlcu.rMd),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(TarusOlcu.rMd),
-          onTap: () {
-            context.pop(sortMetric);
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-            child: Row(
-              children: [
-                IconTheme(
-                  data: IconThemeData(
-                    color: selected ? r.accent : r.muted2,
-                    size: 20,
-                  ),
-                  child: sortMetric.icon,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    switch (sortMetric) {
-                      .nameAToZ => t.home.sort.nameAToZ,
-                      .nameZToA => t.home.sort.nameZToA,
-                      .lastModifiedNewToOld => t.home.sort.lastModifiedNewToOld,
-                      .lastModifiedOldToNew => t.home.sort.lastModifiedOldToNew,
-                    },
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                      color: selected ? r.accent : r.text,
-                    ),
-                  ),
-                ),
-                if (selected) Icon(TarusIkon.tamam, size: 18, color: r.accent),
-              ],
+            TarusListeSatiri(
+              ad: switch (option) {
+                .nameAToZ => t.home.sort.nameAToZ,
+                .nameZToA => t.home.sort.nameZToA,
+                .lastModifiedNewToOld => t.home.sort.lastModifiedNewToOld,
+                .lastModifiedOldToNew => t.home.sort.lastModifiedOldToNew,
+              },
+              ikon: option.ikon,
+              secili: option == selected,
+              onTap: () => context.pop(option),
             ),
-          ),
-        ),
+        ],
       ),
     );
   }
@@ -121,10 +66,10 @@ enum SortMetric {
 
   static const codec = EnumCodec(values);
 
-  Widget get icon => switch (this) {
-    .nameAToZ => const Icon(TarusIkon.siralaAZ),
-    .nameZToA => const Icon(TarusIkon.siralaZA),
-    .lastModifiedNewToOld => const Icon(TarusIkon.siralaYeni),
-    .lastModifiedOldToNew => const Icon(TarusIkon.siralaEski),
+  IconData get ikon => switch (this) {
+    .nameAToZ => TarusIkon.siralaAZ,
+    .nameZToA => TarusIkon.siralaZA,
+    .lastModifiedNewToOld => TarusIkon.siralaYeni,
+    .lastModifiedOldToNew => TarusIkon.siralaEski,
   };
 }

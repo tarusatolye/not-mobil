@@ -8,7 +8,7 @@ import 'package:saber/tarus/tarus_ikon.dart';
 import 'package:stow/stow.dart';
 
 /// Ayarlar satırı: birkaç seçenekten biri (sağda bölümlü seçici; yer
-/// yetmezse açılır liste).
+/// yetmezse seçim penceresi).
 class SettingsSelection<T extends num> extends StatefulWidget {
   const new({
     super.key,
@@ -20,7 +20,7 @@ class SettingsSelection<T extends num> extends StatefulWidget {
     required this.options,
     this.afterChange,
     this.optionsWidth = 48,
-    this.optionsHeight = 32,
+    this.optionsHeight = 30,
   }) : assert(
          icon == null || iconBuilder == null,
          'Cannot set both icon and iconBuilder',
@@ -70,7 +70,7 @@ class _SettingsSelectionState<T extends num>
     final useDropdownInstead =
         MediaQuery.sizeOf(context).width * 0.48 < expSelectionWidth;
     if (useDropdownInstead) {
-      // Yer yetmiyorsa açılır liste
+      // Yer yetmiyorsa seçim penceresi
       return SettingsDropdown<T>(
         pref: widget.pref,
         options: widget.options,
@@ -87,7 +87,11 @@ class _SettingsSelectionState<T extends num>
         widget.iconBuilder?.call(widget.pref.value) ??
         TarusIkon.ayarlar;
 
-    return ListTile(
+    return AyarSatiri(
+      ikon: icon,
+      baslik: widget.title,
+      aciklama: widget.subtitle,
+      degisti: widget.pref.value != widget.pref.defaultValue,
       onLongPress: () {
         SettingsPage.showResetDialog(
           context: context,
@@ -95,16 +99,7 @@ class _SettingsSelectionState<T extends num>
           prefTitle: widget.title,
         );
       },
-      contentPadding: AyarSatiri.ic,
-      leading: AyarSatiri.ikon(icon),
-      title: AyarSatiri.baslik(
-        widget.title,
-        degisti: widget.pref.value != widget.pref.defaultValue,
-      ),
-      subtitle: widget.subtitle == null || widget.subtitle!.isEmpty
-          ? null
-          : Text(widget.subtitle!),
-      trailing: TarusSecmeli<T>(
+      sag: TarusSecmeli<T>(
         value: widget.pref.value,
         options: widget.options,
         onChange: (T? value) {

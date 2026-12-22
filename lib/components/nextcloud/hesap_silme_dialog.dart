@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:saber/data/nextcloud/pusula_hesap_silme.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/data/tarus_baglantilar.dart';
+import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/tarus/tarus_bilesenler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
 import 'package:saber/tarus/tarus_olcu.dart';
@@ -95,7 +96,7 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
     final eposta = _epostaDenetleyici.text.trim();
     final parola = _parolaDenetleyici.text;
     if (eposta.isEmpty || parola.isEmpty) {
-      throw const HesapSilmeHatasi('E-posta ve parolanızı yazın.');
+      throw HesapSilmeHatasi(t.tarus.hesapSil.alanlariDoldurun);
     }
     final sonuc = await PusulaHesapSilme.girisYap(
       eposta: eposta,
@@ -106,7 +107,7 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
 
   Future<void> _koduGonder() => _calistir(() async {
     final kod = _kodDenetleyici.text.trim();
-    if (kod.isEmpty) throw const HesapSilmeHatasi('Doğrulama kodunu yazın.');
+    if (kod.isEmpty) throw HesapSilmeHatasi(t.tarus.hesapSil.koduYazin);
     final sonuc = await PusulaHesapSilme.ikiAdimiTamamla(
       challenge: _challenge!,
       kod: kod,
@@ -139,19 +140,19 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
     final onay = await showDialog<bool>(
       context: context,
       builder: (context) => TarusOnay(
-        baslik: 'Hesabınız kalıcı olarak silinsin mi?',
-        mesaj: 'Bu işlem geri alınamaz.',
+        baslik: t.tarus.hesapSil.soru,
+        mesaj: t.tarus.hesapSil.geriAlinamaz,
         ikon: TarusIkon.uyari,
-        renk: TarusRenkler.of(context).danger,
+        renk: TarusRenkler.of(context).dangerText,
         dugmeler: [
           TarusDialogDugmesi(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Vazgeç'),
+            child: Text(t.tarus.vazgec),
           ),
           TarusDialogDugmesi(
             isDestructiveAction: true,
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Sil'),
+            child: Text(t.tarus.hesapSil.sil),
           ),
         ],
       ),
@@ -174,6 +175,7 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
   @override
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
+    final h = t.tarus.hesapSil;
     Widget baslik(String metin) => Padding(
       padding: const .only(top: 14, bottom: 4),
       child: Text(
@@ -185,10 +187,8 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
         ),
       ),
     );
-    Widget madde(String metin) => Padding(
-      padding: const .only(bottom: 2),
-      child: Text('• $metin'),
-    );
+    Widget madde(String metin) =>
+        Padding(padding: const .only(bottom: 2), child: Text('• $metin'));
     Widget baglanti(String metin, Uri adres) => Align(
       alignment: .centerLeft,
       child: TextButton(
@@ -201,23 +201,18 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
         ? const SizedBox.shrink()
         : Padding(
             padding: const .only(top: 10),
-            child: Text(hata, style: TextStyle(color: r.danger)),
+            child: Text(hata, style: TextStyle(color: r.dangerText)),
           );
 
     switch (_adim) {
       case _Adim.giris:
         return TarusDialog(
-          title: const Text('Hesabı sil'),
+          title: Text(t.profile.quickLinks.deleteAccount),
           content: Column(
             crossAxisAlignment: .start,
             mainAxisSize: .min,
             children: [
-              const Text(
-                "tarus Not'un ayrı bir hesabı yoktur; kimliğiniz Pusula "
-                'hesabınızdır. Hesabı silmek için Pusula e-postanızı ve '
-                'parolanızı yazın. Silmeden önce nelerin silineceğini '
-                'göreceksiniz.',
-              ),
+              Text(h.girisAciklama),
               const SizedBox(height: 12),
               TarusMetinAlani(
                 controller: _epostaDenetleyici,
@@ -225,8 +220,7 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
                 focusOrder: const NumericFocusOrder(1),
-                placeholder: 'E-posta',
-                prefixIcon: const Icon(TarusIkon.kullanici),
+                etiket: t.tarus.giris.eposta,
                 autofocus: _epostaDenetleyici.text.isEmpty,
               ),
               const SizedBox(height: 8),
@@ -236,54 +230,44 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.password],
                 focusOrder: const NumericFocusOrder(2),
-                placeholder: 'Parola',
-                prefixIcon: const Icon(TarusIkon.kilit),
+                etiket: h.parola,
                 autofocus: _epostaDenetleyici.text.isNotEmpty,
               ),
               hataMetni,
-              baslik('Giremiyor musunuz?'),
-              const Text(
-                'Parolanız yoksa ya da giremiyorsanız silme talebini web '
-                'sayfasından ya da ${TarusBaglantilar.iletisimEposta} '
-                'adresine yazarak iletebilirsiniz. Talepler en geç 30 gün '
-                'içinde sonuçlanır.',
-              ),
-              baglanti('Silme talebi (web)', TarusBaglantilar.hesapSilme),
-              baglanti('E-postayla iste', _eposta),
+              baslik(h.giremiyorMusunuz),
+              Text(h.giremiyorsaniz(eposta: TarusBaglantilar.iletisimEposta)),
+              baglanti(h.webTalebi, TarusBaglantilar.hesapSilme),
+              baglanti(h.epostaTalebi, _eposta),
             ],
           ),
           actions: [
             TarusDialogDugmesi(
               onPressed: _mesgul ? null : () => Navigator.of(context).pop(),
-              child: const Text('Vazgeç'),
+              child: Text(t.tarus.vazgec),
             ),
             TarusDialogDugmesi(
               isDefaultAction: true,
               onPressed: _mesgul ? null : _girisYap,
-              child: Text(_mesgul ? 'Giriliyor…' : 'Devam'),
+              child: Text(_mesgul ? h.giriliyor : t.common.continueBtn),
             ),
           ],
         );
 
       case _Adim.ikiAdim:
         return TarusDialog(
-          title: const Text('İki adımlı doğrulama'),
+          title: Text(h.ikiAdim),
           content: Column(
             crossAxisAlignment: .start,
             mainAxisSize: .min,
             children: [
-              const Text(
-                'Hesabınızda iki adımlı doğrulama açık. Authenticator '
-                'uygulamanızdaki kodu ya da bir kurtarma kodunu yazın.',
-              ),
+              Text(h.ikiAdimAciklama),
               const SizedBox(height: 12),
               TarusMetinAlani(
                 controller: _kodDenetleyici,
                 keyboardType: TextInputType.text,
                 textInputAction: TextInputAction.done,
                 focusOrder: const NumericFocusOrder(1),
-                placeholder: 'Doğrulama kodu',
-                prefixIcon: const Icon(TarusIkon.kilit),
+                etiket: h.kod,
               ),
               hataMetni,
             ],
@@ -291,12 +275,12 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
           actions: [
             TarusDialogDugmesi(
               onPressed: _mesgul ? null : () => Navigator.of(context).pop(),
-              child: const Text('Vazgeç'),
+              child: Text(t.tarus.vazgec),
             ),
             TarusDialogDugmesi(
               isDefaultAction: true,
               onPressed: _mesgul ? null : _koduGonder,
-              child: Text(_mesgul ? 'Doğrulanıyor…' : 'Devam'),
+              child: Text(_mesgul ? h.dogrulaniyor : t.common.continueBtn),
             ),
           ],
         );
@@ -304,30 +288,28 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
       case _Adim.ozet:
         final plan = _plan!;
         return TarusDialog(
-          title: const Text('Hesabı kalıcı olarak sil'),
+          title: Text(h.kaliciBaslik),
           content: Column(
             crossAxisAlignment: .start,
             mainAxisSize: .min,
             children: [
               Text(
-                plan.engel ??
-                    '${plan.hesap} hesabı kalıcı olarak silinir; bu hesapla '
-                        'bir daha giriş yapamazsınız. Bu işlem geri alınamaz.',
-                style: TextStyle(color: r.danger, fontWeight: FontWeight.w600),
+                plan.engel ?? '${h.uyari(hesap: plan.hesap)} ${h.geriAlinamaz}',
+                style: TextStyle(
+                  color: r.dangerText,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-              baslik('Silinecekler'),
-              madde(
-                'Not sunucusundaki (not.tarus.tr) tüm notlarınız ve bu '
-                'cihazdaki notlar',
-              ),
+              baslik(h.silinecekler),
+              madde(h.notlar),
               for (final s in plan.silinecek) madde(s),
-              baslik('Şirkette kalanlar'),
+              baslik(h.kalanlar),
               for (final s in plan.korunan) madde(s),
               const SizedBox(height: 4),
-              const Text('Bu kayıtlarda adınız yerine «Silinmiş kullanıcı» görünür.'),
+              Text(h.silinmisKullanici),
               if (plan.uyari.isNotEmpty) ...[
                 const SizedBox(height: 6),
-                Text(plan.uyari, style: TextStyle(color: r.warning)),
+                Text(plan.uyari, style: TextStyle(color: r.warningText)),
               ],
               hataMetni,
             ],
@@ -335,34 +317,30 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
           actions: [
             TarusDialogDugmesi(
               onPressed: _mesgul ? null : () => Navigator.of(context).pop(),
-              child: const Text('Vazgeç'),
+              child: Text(t.tarus.vazgec),
             ),
             if (plan.engel == null)
               TarusDialogDugmesi(
                 isDestructiveAction: true,
                 onPressed: _mesgul ? null : _sil,
-                child: Text(_mesgul ? 'Siliniyor…' : 'Hesabımı kalıcı olarak sil'),
+                child: Text(_mesgul ? h.siliniyor : h.dugme),
               ),
           ],
         );
 
       case _Adim.bitti:
         return TarusDialog(
-          title: const Text('Hesabınız silindi'),
+          title: Text(h.silindi),
           content: Column(
             crossAxisAlignment: .start,
             mainAxisSize: .min,
             children: [
-              const Text(
-                'Pusula hesabınız silindi ve bu cihazdaki notlar kaldırıldı. '
-                'Bu hesapla bir daha giriş yapılamaz.',
-              ),
+              Text(h.silindiAciklama),
               if (!_sunucuNotlariSilindi) ...[
                 const SizedBox(height: 8),
                 Text(
-                  'Not sunucusundaki notlarınız silinemedi. Silinmesi için '
-                  '${TarusBaglantilar.iletisimEposta} adresine yazın.',
-                  style: TextStyle(color: r.warning),
+                  h.notlarSilinemedi(eposta: TarusBaglantilar.iletisimEposta),
+                  style: TextStyle(color: r.warningText),
                 ),
               ],
             ],
@@ -371,7 +349,7 @@ class _HesapSilmeDialogState extends State<HesapSilmeDialog> {
             TarusDialogDugmesi(
               isDefaultAction: true,
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Tamam'),
+              child: Text(h.tamam),
             ),
           ],
         );

@@ -42,7 +42,7 @@ class CanvasGestureLockBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
-    final on = lock ? r.accent : r.muted2;
+    final on = lock ? r.accentText : r.muted2;
     return Tooltip(
       message: tooltip,
       excludeFromSemantics: true,

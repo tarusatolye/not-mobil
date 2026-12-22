@@ -29,12 +29,7 @@ class const AppInfo({super.key}) extends StatelessWidget {
   static Uri get kaynakKoduUrl => TarusBaglantilar.kaynakKodu;
 
   /// GPL-3.0 kaynak bildirimi (Hakkında penceresinde; TARUS_NOT.md → Lisans).
-  static String get tarusLisansNotu =>
-      'tarus Not, açık kaynak Saber uygulaması '
-      '(© 2022-$buildYear Adil Hanney ve katkıda bulunanlar) üzerine '
-      'geliştirilmiştir. tarus Not da Saber gibi GNU Genel Kamu Lisansı '
-      'sürüm 3 (GPL-3.0) ile lisanslıdır; tarus değişiklikleri '
-      '© 2026-$buildYear tarus. Kaynak kodu aşağıdaki bağlantıdadır.';
+  static String get tarusLisansNotu => t.tarus.lisansNotu(yil: buildYear);
 
   static String get info => [
     // Tests use static values to improve reducibility

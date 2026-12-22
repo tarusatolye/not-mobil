@@ -1,28 +1,27 @@
 import 'dart:async';
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nextcloud/nextcloud.dart' show DynamiteStatusCodeException;
-import 'package:saber/components/settings/app_info.dart';
 import 'package:saber/data/nextcloud/pusula_giris.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/tarus/tarus_bilesenler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
+import 'package:saber/tarus/tarus_olcu.dart';
 import 'package:saber/tarus/tarus_renkler.dart';
-import 'package:url_launcher/url_launcher.dart';
-
-/// Not marka plakası (`marka.json`). Giriş düğmesi ve «Beni Hatırla» bu
-/// rengi taşır (Pusula Mobil bordo, Sistem Mobil zümrüt gibi).
-const _marka = Color(0xFFAC865A);
 
 const _genislik = 420.0;
 
-/// tarus Not giriş ekranı — Pusula Mobil / Sistem Mobil `LoginScreen`
-/// kalıbı: ortalanmış 64 px marka plakası, «tarus **Not**» ve ürün tanımı,
-/// altında «Giriş Yapın» kartı (alan üstü etiketler, Beni Hatırla, marka
-/// renkli düğme); iki adımlı doğrulamada aynı kart kod adımına geçer.
+/// React Native'in varsayılan satır yüksekliği (Inter): kardeş uygulamalarla
+/// aynı boy çıksın diye temanın 1,45'i yerine.
+const _satir = 1.2;
+
+/// tarus Not giriş ekranı: ölçü, düzen ve metin kabuk mobil `GirisEkrani`
+/// ile aynı. Ortalanmış 64 px marka plakası, «tarus **Not**» ve ürün tanımı,
+/// altında «Giriş Yapın» kartı; iki adımlı doğrulamada aynı kart kod adımına
+/// geçer. İşaret ve ad markanın, kutu ve düğme temanın rengindedir. Kartın
+/// altına açıklama konmaz (gizlilik satırı Hakkında'da).
 /// Sunucu seçimi yok: kimlik Pusula, notlar not.tarus.tr.
 class NcLoginStep extends StatelessWidget {
   const new({super.key, required this.recheckCurrentStep});
@@ -31,7 +30,6 @@ class NcLoginStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final r = TarusRenkler.of(context);
     return LayoutBuilder(
       builder: (context, kisit) => SingleChildScrollView(
         keyboardDismissBehavior: .onDrag,
@@ -57,24 +55,8 @@ class NcLoginStep extends StatelessWidget {
                   mainAxisSize: .min,
                   children: [
                     const _Marka(),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 32),
                     _GirisKarti(onBaglandi: recheckCurrentStep),
-                    const SizedBox(height: 18),
-                    Text.rich(
-                      t.login.form.agreeToPrivacyPolicy(
-                        linkToPrivacyPolicy: (text) => TextSpan(
-                          text: text,
-                          style: TextStyle(
-                            color: r.accentLt,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () => launchUrl(AppInfo.privacyPolicyUrl),
-                        ),
-                      ),
-                      textAlign: .center,
-                      style: TextStyle(fontSize: 11.5, color: r.muted),
-                    ),
                   ],
                 ),
               ),
@@ -86,39 +68,31 @@ class NcLoginStep extends StatelessWidget {
   }
 }
 
-/// 64 px marka plakası (gölgeli) + «tarus **Not**» + ürün tanımı.
+/// 64 px marka plakası + «tarus **Not**» + ürün tanımı.
 class const _Marka() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
     return Column(
       children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: _marka.withValues(alpha: 0.38),
-                blurRadius: 22,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: const TarusNotIsareti(boyut: 64),
-        ),
-        const SizedBox(height: 10),
+        const TarusNotIsareti(boyut: 64),
+        const SizedBox(height: 8),
         Text.rich(
-          const TextSpan(
+          TextSpan(
             text: 'tarus ',
             children: [
               TextSpan(
                 text: 'Not',
-                style: TextStyle(fontWeight: FontWeight.w800, color: _marka),
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: TarusRenkler.markaAdi(Theme.brightnessOf(context)),
+                ),
               ),
             ],
           ),
           style: TextStyle(
             fontSize: 30,
+            height: _satir,
             fontWeight: FontWeight.w400,
             color: r.text,
             letterSpacing: -0.8,
@@ -127,8 +101,10 @@ class const _Marka() extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           t.tarus.giris.urunTanimi,
+          textAlign: .center,
           style: TextStyle(
             fontSize: 14,
+            height: _satir,
             fontWeight: FontWeight.w700,
             color: r.muted2,
             letterSpacing: 0.6,
@@ -195,11 +171,9 @@ class const _GirisKarti({required final VoidCallback onBaglandi})
       } on PusulaGirisHatasi catch (e) {
         hata.value = e.mesaj;
       } on DynamiteStatusCodeException catch (e) {
-        hata.value =
-            'Not sunucusu eşitlemeyi kabul etmedi (${e.statusCode}). '
-            'Birazdan yeniden deneyin.';
+        hata.value = t.tarus.pusula.notSunucusuReddetti(kod: e.statusCode);
       } catch (e) {
-        hata.value = 'Bağlanılamadı: $e';
+        hata.value = t.tarus.pusula.baglanilamadi(hata: '$e');
       } finally {
         if (belirtec != null && hata.value != null) {
           unawaited(PusulaGiris.birak(belirtec));
@@ -217,11 +191,31 @@ class const _GirisKarti({required final VoidCallback onBaglandi})
         metin,
         style: TextStyle(
           fontSize: 12,
+          height: _satir,
           fontWeight: FontWeight.w700,
           color: r.muted2,
         ),
       ),
     );
+
+    // Kabuk alanı: 44 yükseklik, köşe 12, kenarlık 1, yazı 15.
+    OutlineInputBorder kenar(Color renk, [double kalinlik = 1]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: renk, width: kalinlik),
+        );
+    InputDecoration alan(String ornek) => InputDecoration(
+      hintText: ornek,
+      hintStyle: TextStyle(fontSize: 15, height: _satir, color: r.muted),
+      isDense: true,
+      constraints: const BoxConstraints(minHeight: 44),
+      // Çizilen kutu 44 olsun: 18 satır + 2 × 13.
+      contentPadding: const .symmetric(horizontal: 14, vertical: 13),
+      border: kenar(r.border),
+      enabledBorder: kenar(r.border),
+      focusedBorder: kenar(r.accent, 1.5),
+    );
+    final alanYazisi = TextStyle(fontSize: 15, height: _satir, color: r.text);
 
     return Container(
       width: double.infinity,
@@ -241,6 +235,7 @@ class const _GirisKarti({required final VoidCallback onBaglandi})
                 textAlign: .center,
                 style: TextStyle(
                   fontSize: 14,
+                  height: _satir,
                   fontWeight: FontWeight.w800,
                   color: r.text,
                 ),
@@ -257,7 +252,8 @@ class const _GirisKarti({required final VoidCallback onBaglandi})
                   AutofillHints.email,
                   AutofillHints.username,
                 ],
-                decoration: InputDecoration(hintText: g.epostaOrnek),
+                style: alanYazisi,
+                decoration: alan(g.epostaOrnek),
               ),
               etiket(g.parola, ust: 16),
               TextField(
@@ -270,73 +266,66 @@ class const _GirisKarti({required final VoidCallback onBaglandi})
                 onSubmitted: (_) {
                   if (!bekliyor.value) girisYap();
                 },
-                decoration: InputDecoration(hintText: g.parolaOrnek),
+                style: alanYazisi,
+                decoration: alan(g.parolaOrnek),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 6),
               Align(
                 alignment: .centerLeft,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(6),
-                  onTap: () => beniHatirla.value = !beniHatirla.value,
-                  child: Padding(
-                    padding: const .symmetric(vertical: 4),
-                    child: Row(
-                      mainAxisSize: .min,
-                      children: [
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 120),
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(
-                            color: beniHatirla.value
-                                ? _marka
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              width: 1.5,
-                              color: beniHatirla.value ? _marka : r.border,
+                child: Semantics(
+                  checked: beniHatirla.value,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(6),
+                    onTap: () => beniHatirla.value = !beniHatirla.value,
+                    child: SizedBox(
+                      height: 44,
+                      child: Row(
+                        mainAxisSize: .min,
+                        children: [
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 120),
+                            width: 20,
+                            height: 20,
+                            decoration: BoxDecoration(
+                              color: beniHatirla.value
+                                  ? r.actionPrimary
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                width: 1.5,
+                                color: beniHatirla.value
+                                    ? r.actionPrimary
+                                    : r.muted,
+                              ),
                             ),
+                            child: beniHatirla.value
+                                ? const Icon(
+                                    TarusIkon.tamam,
+                                    size: 13,
+                                    color: Colors.white,
+                                  )
+                                : null,
                           ),
-                          child: beniHatirla.value
-                              ? const Icon(
-                                  TarusIkon.tamam,
-                                  size: 13,
-                                  color: Colors.white,
-                                )
-                              : null,
-                        ),
-                        const SizedBox(width: 9),
-                        Text(
-                          g.beniHatirla,
-                          style: TextStyle(fontSize: 12.5, color: r.muted2),
-                        ),
-                      ],
+                          const SizedBox(width: 9),
+                          Text(
+                            g.beniHatirla,
+                            style: TextStyle(fontSize: 12.5, color: r.muted2),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ] else ...[
-              Center(
-                child: Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: _marka.withValues(alpha: 0x18 / 0xFF),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    TarusIkon.guvenlik,
-                    size: 24,
-                    color: _marka,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
+              Icon(TarusIkon.guvenlik, size: 28, color: r.accentText),
+              const SizedBox(height: 10),
               Text(
                 g.ikiAdimBaslik,
                 textAlign: .center,
                 style: TextStyle(
                   fontSize: 16,
+                  height: _satir,
                   fontWeight: FontWeight.w800,
                   color: r.text,
                 ),
@@ -345,7 +334,7 @@ class const _GirisKarti({required final VoidCallback onBaglandi})
               Text(
                 g.ikiAdimAciklama,
                 textAlign: .center,
-                style: TextStyle(fontSize: 12.5, color: r.muted2, height: 1.4),
+                style: TextStyle(fontSize: 12.5, color: r.muted2, height: 1.44),
               ),
               const SizedBox(height: 22),
               TextField(
@@ -359,6 +348,7 @@ class const _GirisKarti({required final VoidCallback onBaglandi})
                 autofillHints: const [AutofillHints.oneTimeCode],
                 style: TextStyle(
                   fontSize: 22,
+                  height: _satir,
                   letterSpacing: 6,
                   fontWeight: FontWeight.w700,
                   color: r.text,
@@ -366,38 +356,33 @@ class const _GirisKarti({required final VoidCallback onBaglandi})
                 onSubmitted: (_) {
                   if (!bekliyor.value) girisYap();
                 },
-                decoration: const InputDecoration(hintText: '000000'),
+                decoration: alan('000000'),
               ),
             ],
             if (hata.value != null) ...[
               const SizedBox(height: 14),
               Text(
                 hata.value!,
-                style: TextStyle(fontSize: 12.5, color: r.danger, height: 1.4),
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: r.dangerText,
+                  height: 1.4,
+                ),
               ),
             ],
-            SizedBox(height: ikiAdim ? 22 : 26),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [
-                  BoxShadow(
-                    color: _marka.withValues(alpha: 0.32),
-                    blurRadius: 14,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
+            SizedBox(height: ikiAdim ? 22 : 14),
+            // Kabuk `Dugme` (büyük, birincil): 48, köşe 14, yazı 14/700.
+            Opacity(
+              opacity: bekliyor.value ? TarusOlcu.pasifOpaklik : 1,
               child: FilledButton(
                 onPressed: bekliyor.value ? null : girisYap,
                 style: FilledButton.styleFrom(
-                  backgroundColor: _marka,
-                  disabledBackgroundColor: _marka.withValues(alpha: 0.7),
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size.fromHeight(46),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
+                  disabledBackgroundColor: r.actionPrimary,
+                  disabledForegroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(TarusOlcu.birincilDugme),
+                  tapTargetSize: .shrinkWrap,
+                  textStyle: TextTheme.of(context).labelLarge!
+                      .copyWith(fontSize: 14, fontWeight: FontWeight.w700),
                 ),
                 child: bekliyor.value
                     ? const SizedBox.square(
@@ -407,19 +392,13 @@ class const _GirisKarti({required final VoidCallback onBaglandi})
                           color: Colors.white,
                         ),
                       )
-                    : Text(
-                        ikiAdim ? g.dogrula : g.baglan,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.3,
-                        ),
-                      ),
+                    : Text(ikiAdim ? g.dogrula : g.baglan),
               ),
             ),
             if (ikiAdim) ...[
-              const SizedBox(height: 14),
+              const SizedBox(height: 8),
               TextButton.icon(
+                style: TextButton.styleFrom(minimumSize: const Size(48, 44)),
                 onPressed: bekliyor.value
                     ? null
                     : () {

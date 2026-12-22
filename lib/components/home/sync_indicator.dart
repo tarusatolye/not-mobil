@@ -85,7 +85,7 @@ class SyncIndicator extends HookWidget {
                               _ => TarusIkon.esitle,
                             },
                             size: 14,
-                            color: TarusRenkler.of(context).accent,
+                            color: TarusRenkler.of(context).accentText,
                           ),
                         ),
                       ),

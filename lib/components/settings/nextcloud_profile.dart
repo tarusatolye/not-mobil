@@ -46,7 +46,6 @@ class const NextcloudProfile({super.key}) extends HookWidget {
       .nc => t.login.status.tapToLogin,
       .done => eposta.isNotEmpty ? eposta : t.login.status.loggedIn,
     };
-    const pfpSize = 44.0;
     final r = TarusRenkler.of(context);
 
     return TarusKart(
@@ -56,11 +55,12 @@ class const NextcloudProfile({super.key}) extends HookWidget {
       padding: const .fromLTRB(TarusOlcu.kart, 12, 8, 12),
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: const .all(.circular(TarusOlcu.rLg)),
-            child: pfp == null
-                ? const _UnknownPfp(size: pfpSize)
-                : Image.memory(pfp, width: pfpSize, height: pfpSize),
+          TarusKisiResmi(
+            ad: loginStep == .done
+                ? (gorunenAd.isNotEmpty ? gorunenAd : username)
+                : null,
+            resim: pfp,
+            boyut: 44,
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -109,7 +109,7 @@ class const NextcloudProfile({super.key}) extends HookWidget {
               },
             )
           else
-            Icon(TarusIkon.ileri, size: 18, color: r.muted2),
+            Icon(TarusIkon.ileri, size: 15, color: r.muted),
         ],
       ),
     );
@@ -127,25 +127,6 @@ class const NextcloudProfile({super.key}) extends HookWidget {
     stows.eposta.value = veri.email ?? '';
     final quotaRaw = veri.quota;
     return stows.lastStorageQuota.value = Quota(quotaRaw);
-  }
-}
-
-class _UnknownPfp extends StatelessWidget {
-  const new({required this.size});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    final r = TarusRenkler.of(context);
-    return SizedBox(
-      width: size,
-      height: size,
-      child: ColoredBox(
-        color: r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa),
-        child: Icon(TarusIkon.kullanici, color: r.accent, size: size * 0.5),
-      ),
-    );
   }
 }
 
@@ -192,7 +173,7 @@ class EsitlemeUyariSatiri extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
     final gecici = uyari.tur == .gecici;
-    final renk = gecici ? r.warning : r.danger;
+    final renk = gecici ? r.warningText : r.dangerText;
     final metin = gecici
         ? t.tarus.esitleme.gecici
         : (uyari.mesaj ?? t.tarus.esitleme.reddedildi);

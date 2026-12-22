@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:saber/components/home/new_note_button.dart';
 import 'package:saber/components/navbar/responsive_navbar.dart';
@@ -5,28 +7,44 @@ import 'package:saber/data/routes.dart';
 import 'package:saber/tarus/tarus_olcu.dart';
 import 'package:saber/tarus/tarus_renkler.dart';
 
-/// Telefonda yüzen alt çubuk (Pusula Mobil `AppNavigator` alt çubuğu):
-/// Hızlı Bakış, Notlar, ortada «+» (yeni not), Beyaz tahta, Ayarlar.
+/// Telefonda yüzen alt çubuk; ölçü ve düzen kabuk mobil `AltCubuk` ile aynı:
+/// Hızlı Bakış, Notlar, ortada «Ekle» (yeni not), Beyaz tahta, Ayarlar.
+/// Çubuğun dışına taşan düğme yok (STANDARTLAR-MOBIL §14).
 class const HorizontalNavbar({
   super.key,
   final int selectedIndex = 0,
   final ValueChanged<int>? onDestinationSelected,
 
-  /// «+» ile oluşturulan notun klasörü (Notlar sekmesindeki konum).
+  /// «Ekle» ile oluşturulan notun klasörü (Notlar sekmesindeki konum).
   final String? klasor,
 }) extends StatelessWidget {
-  /// Çubuğun kendi yüksekliği (iç boşluk dahil, dış boşluk hariç).
-  static const yukseklik = 62.0;
+  /// Çubuğun kendi yüksekliği (dış boşluk hariç): kenarlık 2, çubuk dolgusu
+  /// 12, sekme dolgusu 16, simge 21, ara 3, etiket 12.
+  static const yukseklik = 66.0;
 
-  /// Ortadaki «+» düğmesinin çapı.
-  static const ekleCapi = 52.0;
+  /// Seçili zeminin en çok genişliği: sekme sayısı değişse de aynı kalır.
+  static const hucreGenisligi = 68.0;
+
+  /// Çubuğun altındaki boşluk (kabuk `altCubukAltBosluk`): çubuk, ev çubuğu
+  /// alanına biner; Android'de üç düğmeli gezinme (inset > 32) örtülmez.
+  static double altBosluk(double inset, TargetPlatform platform) {
+    if (platform == TargetPlatform.android) {
+      return inset > 32 ? inset : math.max(inset - 12, 8);
+    }
+    return math.max(inset - 18, 8);
+  }
 
   /// İçeriğin alt çubuğun altında kalmaması için ekranın altında
   /// (güvenli alan hariç) bırakılacak yükseklik.
   static double clearanceHeightOf(BuildContext context) {
     if (ResponsiveNavbar.isLargeScreen) return 0;
     MediaQuery.sizeOf(context); // boyut değişince yeniden hesapla
-    return yukseklik + TarusOlcu.altCubukAralik + 10;
+    final inset = MediaQuery.paddingOf(context).bottom;
+    return TarusOlcu.altCubukAralik +
+        yukseklik +
+        altBosluk(inset, Theme.of(context).platform) -
+        inset +
+        TarusOlcu.aralik;
   }
 
   @override
@@ -34,10 +52,17 @@ class const HorizontalNavbar({
     final r = TarusRenkler.of(context);
     final routes = HomeRoutes.routes;
     final acik = Theme.brightnessOf(context) == Brightness.light;
-    final altBosluk = MediaQuery.paddingOf(context).bottom;
 
-    Widget sekme(int i) => Expanded(
-      child: _Sekme(
+    Widget hucre(Widget cocuk) => Expanded(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: hucreGenisligi),
+          child: SizedBox.expand(child: cocuk),
+        ),
+      ),
+    );
+    Widget sekme(int i) => hucre(
+      _Sekme(
         route: routes[i],
         secili: i == selectedIndex,
         onTap: () => onDestinationSelected?.call(i),
@@ -49,7 +74,10 @@ class const HorizontalNavbar({
         TarusOlcu.sayfaYatay,
         TarusOlcu.altCubukAralik,
         TarusOlcu.sayfaYatay,
-        (altBosluk > 0 ? altBosluk : 10) + 4,
+        altBosluk(
+          MediaQuery.paddingOf(context).bottom,
+          Theme.of(context).platform,
+        ),
       ),
       child: Container(
         height: yukseklik,
@@ -70,20 +98,10 @@ class const HorizontalNavbar({
           explicitChildNodes: true,
           container: true,
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               sekme(0),
               sekme(1),
-              Expanded(
-                child: OverflowBox(
-                  maxHeight: yukseklik + 40,
-                  alignment: Alignment.center,
-                  child: Transform.translate(
-                    offset: const Offset(0, -14),
-                    child: YeniNotDugmesi(klasor: klasor),
-                  ),
-                ),
-              ),
+              hucre(YeniNotDugmesi(klasor: klasor)),
               sekme(2),
               sekme(3),
             ],
@@ -102,7 +120,7 @@ class const _Sekme({
   @override
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
-    final renk = secili ? r.accent : r.muted;
+    final renk = secili ? r.accentText : r.muted;
     final radius = BorderRadius.circular(22);
     return MergeSemantics(
       child: Semantics(
@@ -134,7 +152,7 @@ class const _Sekme({
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 10,
-                      height: 1.1,
+                      height: 1.2,
                       fontWeight: secili ? FontWeight.w700 : FontWeight.w500,
                       color: renk,
                     ),

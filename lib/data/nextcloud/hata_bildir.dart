@@ -2,10 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:http/http.dart' as http;
 import 'package:saber/data/nextcloud/nextcloud_client_extension.dart';
+import 'package:saber/data/nextcloud/pusula_giris.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/data/version.dart';
+import 'package:saber/i18n/strings.g.dart';
 
 /// tarus Hata bildir (web'deki "Hata bildir"in mobil karşılığı).
 ///
@@ -38,6 +41,20 @@ abstract final class HataBildir {
     return _ekranAdlari[a.toLowerCase()] ?? a;
   }
 
+  /// Kullanıcıya gösterilen ekran adı: kayda Türkçe ad ([ekranAdi]) gider,
+  /// ekranda uygulamanın dilinde görünür.
+  static String gorunenEkranAdi(String modul) => switch (ekranAdi(modul)) {
+    'Hızlı Bakış' => t.home.titles.home,
+    'Notlar' => t.home.titles.browse,
+    'Beyaz tahta' => t.home.titles.whiteboard,
+    'Ayarlar' => t.home.titles.settings,
+    'Giriş' => t.tarus.hataBildirimi.ekranGiris,
+    'Hesap' => t.profile.title,
+    'Kayıtlar' => t.logs.logs,
+    'Not düzenleyici' => t.tarus.hataBildirimi.ekranDuzenleyici,
+    final ad => ad,
+  };
+
   /// Bildirimdeki sürüm: «1.3.2+103020» (pusula-mobil `hataSurumu.ts`; Hata
   /// Panosu `+` sonrasını sürüm karşılaştırmasında yok sayar).
   static String get surum => '$buildName+$buildNumber';
@@ -52,14 +69,16 @@ abstract final class HataBildir {
   static Future<void> gonder({
     required String baslik,
     required String aciklama,
+    HataBildirTuru tur = .hata,
     String modul = 'Not Mobil',
+    HataBildirCihazi cihaz = const HataBildirCihazi(),
     Uint8List? goruntu,
     String goruntuTuru = 'image/png',
     http.Client? httpClient,
   }) async {
-    if (!bagliMi) throw const HataBildirHatasi('Önce Pusula ile bağlanın.');
+    if (!bagliMi) throw HataBildirHatasi(t.tarus.hataBildirimi.onceBaglan);
     if (goruntu != null && goruntu.length > enBuyukGoruntu) {
-      throw const HataBildirHatasi('Ekran görüntüsü çok büyük (en çok 2 MB).');
+      throw HataBildirHatasi(t.tarus.hataBildirimi.goruntuBuyuk);
     }
     final kimlik = base64Encode(
       utf8.encode('${stows.username.value}:${stows.ncPassword.value}'),
@@ -76,23 +95,22 @@ abstract final class HataBildir {
         },
         body: jsonEncode({
           'title': baslik.trim(),
-          'description': aciklama.trim(),
+          'description': tur.aciklamaya(aciklama.trim()),
           'module': ekranAdi(modul),
           'screenshot': goruntu == null
               ? ''
               : 'data:$goruntuTuru;base64,${base64Encode(goruntu)}',
           'meta': {
             'platform': Platform.operatingSystem,
-            'platformVersion': Platform.operatingSystemVersion,
+            'platformVersion': cihaz.surum ?? Platform.operatingSystemVersion,
+            'cihaz': ?cihaz.ad,
             'client': 'not-mobil',
             'appVersion': surum,
           },
         }),
       );
     } on Exception {
-      throw const HataBildirHatasi(
-        'Sunucuya ulaşılamadı. Bağlantınızı denetleyin.',
-      );
+      throw HataBildirHatasi(t.tarus.hataBildirimi.ulasilamadi);
     } finally {
       if (httpClient == null) client.close();
     }
@@ -105,8 +123,65 @@ abstract final class HataBildir {
       detay = null;
     }
     throw HataBildirHatasi(
-      detay ?? 'Bildirim gönderilemedi (${yanit.statusCode}).',
+      detay ?? t.tarus.hataBildirimi.gonderilemedi(kod: yanit.statusCode),
     );
+  }
+}
+
+/// Türe göre form metinleri değişir. Sunucuda tür alanı yok: Not sunucusu
+/// (`/mobil/hata-bildir`) bilmediği alanı atar, Pusula (`/not/hata-bildir/`)
+/// her kaydı «Hata» türünde açar. Seçim kaybolmasın diye hata dışındaki tür
+/// açıklamanın ilk satırına yazılır; pano Türkçe olduğundan çevrilmez.
+enum HataBildirTuru {
+  hata,
+  fikir,
+  diger;
+
+  String aciklamaya(String aciklama) => switch (this) {
+    hata => aciklama,
+    fikir => 'Tür: Fikir\n$aciklama',
+    diger => 'Tür: Diğer\n$aciklama',
+  };
+}
+
+/// Kayda eklenen cihaz bilgisi (kabuk `HataBildirMeta`).
+class const HataBildirCihazi({
+  /// İşletim sistemi sürümü («15»); bilinmiyorsa null.
+  final String? surum,
+
+  /// Cihaz adı («Samsung SM-X200»); bilinmiyorsa null.
+  final String? ad,
+}) {
+  static Future<HataBildirCihazi> oku() async {
+    if (!Platform.isAndroid && !Platform.isIOS) return const .new();
+    try {
+      final bilgi = DeviceInfoPlugin();
+      return HataBildirCihazi(
+        surum: Platform.isAndroid
+            ? (await bilgi.androidInfo).version.release
+            : (await bilgi.iosInfo).systemVersion,
+        ad: await PusulaGiris.buCihazinAdi(),
+      );
+    } on Object {
+      return const .new();
+    }
+  }
+
+  /// «Not Mobil 1.3.2+103020 · Android 15 · Samsung SM-X200 · Ekran: Hesap»:
+  /// kabuk `metaSatiri` biçimi, sonda bildirimin açıldığı ekran.
+  String satir(String modul) {
+    final platform = switch (Platform.operatingSystem) {
+      'android' => 'Android',
+      'ios' => 'iOS',
+      final p => p,
+    };
+    return [
+      'Not Mobil ${HataBildir.surum}',
+      [platform, ?surum].join(' '),
+      ?ad,
+      if (modul != 'Not Mobil')
+        t.tarus.hataBildirimi.ekran(ad: HataBildir.gorunenEkranAdi(modul)),
+    ].join(' · ');
   }
 }
 

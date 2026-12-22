@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/tarus/tarus_bilesenler.dart';
-import 'package:saber/tarus/tarus_ikon.dart';
 
 class NewFolderDialog extends StatefulWidget {
   const new({
@@ -50,8 +49,7 @@ class _NewFolderDialogState extends State<NewFolderDialog> {
           keyboardType: TextInputType.text,
           textInputAction: TextInputAction.done,
           focusOrder: const NumericFocusOrder(1),
-          placeholder: t.home.newFolder.folderName,
-          prefixIcon: const Icon(TarusIkon.yeniKlasor),
+          etiket: t.home.newFolder.folderName,
           validator: validateFolderName,
         ),
       ),

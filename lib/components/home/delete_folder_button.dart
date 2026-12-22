@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/tarus/tarus_bilesenler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
+import 'package:saber/tarus/tarus_renkler.dart';
 
 class DeleteFolderButton extends StatelessWidget {
   const new({
@@ -80,10 +81,16 @@ class _DeleteFolderDialogState extends State<_DeleteFolderDialog> {
   @override
   Widget build(BuildContext context) {
     final deleteAllowed = isFolderEmpty || alsoDeleteContents;
-    return TarusDialog(
-      title: Text(t.home.deleteFolder.deleteName(f: widget.folderName)),
-      content: isFolderEmpty
-          ? const SizedBox.shrink()
+    final metin = t.home.deleteFolder;
+    final ad = widget.folderName.split('/').last;
+    return TarusOnay(
+      baslik: metin.deleteFolder,
+      mesaj: isFolderEmpty ? metin.messageEmpty(f: ad) : metin.message(f: ad),
+      ikon: TarusIkon.sil,
+      renk: TarusRenkler.of(context).dangerText,
+      // Dolu klasör, içindekilerin de silineceği işaretlenmeden silinmez.
+      icerik: isFolderEmpty
+          ? null
           : CheckboxListTile(
               value: alsoDeleteContents,
               onChanged: (value) {
@@ -91,9 +98,9 @@ class _DeleteFolderDialogState extends State<_DeleteFolderDialog> {
               },
               controlAffinity: .leading,
               contentPadding: .zero,
-              title: Text(t.home.deleteFolder.alsoDeleteContents),
+              title: Text(metin.alsoDeleteContents),
             ),
-      actions: [
+      dugmeler: [
         TarusDialogDugmesi(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(t.common.cancel),
@@ -106,7 +113,7 @@ class _DeleteFolderDialogState extends State<_DeleteFolderDialog> {
                 }
               : null,
           isDestructiveAction: true,
-          child: Text(t.home.deleteFolder.delete),
+          child: Text(metin.delete),
         ),
       ],
     );

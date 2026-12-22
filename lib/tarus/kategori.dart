@@ -4,20 +4,26 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:saber/data/nextcloud/nextcloud_client_extension.dart';
 import 'package:saber/data/prefs.dart';
+import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/tarus/projeler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
 
 /// tarus Not kategorileri: Web (`not-web`) ile birebir aynı üç kategori
 /// (STANDARTLAR §9 «Kategorik renkler», `not-web/src/components/KategoriRozeti.tsx`).
 enum NotKategorisi {
-  ozel('private', 'Özel'),
-  sirket('internal', 'Şirket İçi'),
-  proje('project', 'Proje');
+  ozel('private'),
+  sirket('internal'),
+  proje('project');
 
-  const NotKategorisi(this.kod, this.etiket);
+  const NotKategorisi(this.kod);
 
   final String kod;
-  final String etiket;
+
+  String get etiket => switch (this) {
+    ozel => t.tarus.kategori.ozel,
+    sirket => t.tarus.kategori.sirket,
+    proje => t.tarus.kategori.proje,
+  };
 
   static NotKategorisi fromKod(String? kod) {
     return switch (kod) {
@@ -71,11 +77,7 @@ IconData kategoriIkonu(NotKategorisi kategori) {
 /// Not kategori bilgisi: Kategori türü ve varsa proje adı/etiketi.
 @immutable
 class NotKategoriBilgisi {
-  const new({
-    required this.kategori,
-    this.projeAdi,
-    this.projeId,
-  });
+  const new({required this.kategori, this.projeAdi, this.projeId});
 
   final NotKategorisi kategori;
   final String? projeAdi;
@@ -98,17 +100,14 @@ class NotKategoriBilgisi {
   String toJsonString() => jsonEncode(toMap());
 
   factory NotKategoriBilgisi.fromValue(dynamic val) {
-    if (val == null) return const NotKategoriBilgisi(kategori: NotKategorisi.ozel);
+    if (val == null)
+      return const NotKategoriBilgisi(kategori: NotKategorisi.ozel);
 
     if (val is Map) {
       final kat = NotKategorisi.fromKod(val['category']?.toString());
       final proje = val['projectName']?.toString() ?? val['proje']?.toString();
       final id = val['projeId']?.toString();
-      return NotKategoriBilgisi(
-        kategori: kat,
-        projeAdi: proje,
-        projeId: id,
-      );
+      return NotKategoriBilgisi(kategori: kat, projeAdi: proje, projeId: id);
     }
 
     final str = val.toString().trim();

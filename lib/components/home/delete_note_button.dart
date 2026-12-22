@@ -4,6 +4,7 @@ import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/pages/editor/editor.dart';
 import 'package:saber/tarus/tarus_bilesenler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
+import 'package:saber/tarus/tarus_renkler.dart';
 
 class DeleteNoteButton extends StatelessWidget {
   const new({
@@ -34,76 +35,47 @@ class DeleteNoteButton extends StatelessWidget {
   }
 }
 
-class _DeleteNoteDialog extends StatefulWidget {
-  const new({required this.filesToDelete, required this.unselectNotes});
-
-  final List<String> filesToDelete;
-  final void Function() unselectNotes;
-
-  @override
-  State<_DeleteNoteDialog> createState() => _DeleteNoteDialogState();
-}
-
-class _DeleteNoteDialogState extends State<_DeleteNoteDialog> {
-  var deleteAllowed = false;
-
-  @override
-  void initState() {
-    super.initState();
+/// Kabuk onayı: tek notta adı, çoklu seçimde sayısı yazılır.
+class const _DeleteNoteDialog({
+  required final List<String> filesToDelete,
+  required final void Function() unselectNotes,
+}) extends StatelessWidget {
+  Future<void> _sil(BuildContext context) async {
+    await Future.wait([
+      for (final String filePath in filesToDelete)
+        Future.value(
+          FileManager.doesFileExist(filePath + Editor.extensionOldJson),
+        ).then(
+          (oldExtension) => FileManager.deleteFile(
+            filePath +
+                (oldExtension ? Editor.extensionOldJson : Editor.extension),
+          ),
+        ),
+    ]);
+    if (context.mounted) Navigator.of(context).pop();
+    unselectNotes();
   }
 
   @override
   Widget build(BuildContext context) {
-    return TarusDialog(
-      title: widget.filesToDelete.length < 5
-          ? Text(
-              t.home.deleteNoteDialog.deleteName(
-                f: widget.filesToDelete.join(', '),
-              ),
-            )
-          : Text(
-              t.home.deleteNoteDialog.deleteNotes(
-                n: widget.filesToDelete.length,
-              ),
-            ),
-      content: CheckboxListTile(
-        value: deleteAllowed,
-        onChanged: (value) => setState(() => deleteAllowed = value!),
-        controlAffinity: .leading,
-        contentPadding: .zero,
-        title: Text(
-          t.home.deleteNoteDialog.confirmDelete(n: widget.filesToDelete.length),
-        ),
-      ),
-      actions: [
+    final metin = t.home.deleteNoteDialog;
+    final tek = filesToDelete.length == 1;
+    return TarusOnay(
+      baslik: tek ? metin.titleOne : metin.titleMany,
+      mesaj: tek
+          ? metin.messageOne(f: filesToDelete.single.split('/').last)
+          : metin.messageMany(n: filesToDelete.length),
+      ikon: TarusIkon.sil,
+      renk: TarusRenkler.of(context).dangerText,
+      dugmeler: [
         TarusDialogDugmesi(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(t.common.cancel),
         ),
         TarusDialogDugmesi(
-          onPressed: deleteAllowed
-              ? () async {
-                  await Future.wait([
-                    for (final String filePath in widget.filesToDelete)
-                      Future.value(
-                        FileManager.doesFileExist(
-                          filePath + Editor.extensionOldJson,
-                        ),
-                      ).then(
-                        (oldExtension) => FileManager.deleteFile(
-                          filePath +
-                              (oldExtension
-                                  ? Editor.extensionOldJson
-                                  : Editor.extension),
-                        ),
-                      ),
-                  ]);
-                  if (context.mounted) Navigator.of(context).pop();
-                  widget.unselectNotes();
-                }
-              : null,
+          onPressed: () => _sil(context),
           isDestructiveAction: true,
-          child: Text(t.home.deleteNoteDialog.delete),
+          child: Text(metin.delete),
         ),
       ],
     );

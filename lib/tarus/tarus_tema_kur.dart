@@ -16,18 +16,18 @@ abstract final class TarusTemaKur {
   static ThemeData kur(TarusTema tema, {bool okunakli = false}) {
     final r = TarusRenkler.tema(tema.id);
     final renk = tema.renkSemasi.copyWith(
-      secondary: r.accent,
-      onSecondary: Colors.white,
+      secondary: tema.renkSemasi.primary,
+      onSecondary: tema.renkSemasi.onPrimary,
       primaryContainer: Color.alphaBlend(
         r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa),
         r.card,
       ),
-      onPrimaryContainer: r.accent,
+      onPrimaryContainer: r.accentText,
       secondaryContainer: Color.alphaBlend(
         r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa),
         r.card,
       ),
-      onSecondaryContainer: r.accent,
+      onSecondaryContainer: r.accentText,
       surfaceContainer: r.card,
       shadow: Colors.black,
     );
@@ -72,27 +72,27 @@ abstract final class TarusTemaKur {
       extensions: [r],
       iconTheme: IconThemeData(color: r.muted2, size: TarusOlcu.ikon),
       appBarTheme: AppBarTheme(
-        backgroundColor: r.bg,
+        backgroundColor: r.ustCubukZemini,
         foregroundColor: r.text,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleSpacing: TarusOlcu.sayfaYatay,
+        titleSpacing: TarusOlcu.ustCubukYatay,
         toolbarHeight: TarusOlcu.ustCubuk,
-        iconTheme: IconThemeData(color: r.muted2, size: TarusOlcu.ikon),
-        actionsIconTheme: IconThemeData(color: r.muted2, size: TarusOlcu.ikon),
+        iconTheme: IconThemeData(color: r.text, size: TarusOlcu.ikon),
+        actionsIconTheme: IconThemeData(color: r.text, size: TarusOlcu.ikon),
         titleTextStyle: yazi.titleMedium!.copyWith(
           fontSize: 17,
           fontWeight: FontWeight.w700,
         ),
-        shape: Border(bottom: BorderSide(color: r.bdr1)),
+        shape: Border(bottom: BorderSide(color: r.border)),
       ),
       cardTheme: CardThemeData(
         color: r.card,
         surfaceTintColor: Colors.transparent,
-        shadowColor: Colors.black.withValues(alpha: acik ? 0.10 : 0.45),
-        elevation: 1,
+        // Kart gölgesiz (kabuk `Kart`): ayrım 1 px kenarlıkla.
+        elevation: 0,
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
@@ -105,21 +105,23 @@ abstract final class TarusTemaKur {
       dialogTheme: DialogThemeData(
         backgroundColor: r.modalBg,
         surfaceTintColor: Colors.transparent,
-        elevation: 8,
-        shadowColor: Colors.black.withValues(alpha: acik ? 0.18 : 0.6),
-        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        // Kabuk `AppModal`: kenardan 20/16, köşe 24, perde %70 siyah.
+        elevation: 24,
+        shadowColor: Colors.black.withValues(alpha: acik ? 0.16 : 0.5),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         shape: RoundedRectangleBorder(
           borderRadius: const BorderRadius.all(
             Radius.circular(TarusOlcu.rModal),
           ),
-          side: BorderSide(color: r.bdr2),
+          side: BorderSide(color: r.border),
         ),
         titleTextStyle: yazi.titleMedium!.copyWith(
-          fontSize: 16,
+          fontSize: 17,
           fontWeight: FontWeight.w700,
+          height: 22 / 17,
         ),
-        contentTextStyle: yazi.bodyMedium!.copyWith(color: r.muted2),
-        barrierColor: Colors.black.withValues(alpha: 0.6),
+        contentTextStyle: yazi.bodyLarge!.copyWith(height: 20 / 14),
+        barrierColor: Colors.black.withValues(alpha: 0.7),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: r.modalBg,
@@ -147,22 +149,22 @@ abstract final class TarusTemaKur {
           vertical: 12,
         ),
         labelStyle: yazi.bodyMedium!.copyWith(color: r.muted2),
-        floatingLabelStyle: yazi.bodySmall!.copyWith(color: r.accent),
+        floatingLabelStyle: yazi.bodySmall!.copyWith(color: r.accentText),
         hintStyle: yazi.bodyMedium!.copyWith(color: r.muted),
         helperStyle: yazi.bodySmall,
-        errorStyle: yazi.bodySmall!.copyWith(color: r.danger),
+        errorStyle: yazi.bodySmall!.copyWith(color: r.dangerText),
         prefixIconColor: r.muted2,
         suffixIconColor: r.muted2,
-        border: alanKenari(r.bdr2),
-        enabledBorder: alanKenari(r.bdr2),
-        disabledBorder: alanKenari(r.bdr1),
+        border: alanKenari(r.border),
+        enabledBorder: alanKenari(r.border),
+        disabledBorder: alanKenari(r.border2),
         focusedBorder: alanKenari(r.accent, 1.5),
         errorBorder: alanKenari(r.danger),
         focusedErrorBorder: alanKenari(r.danger, 1.5),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: r.accent,
+          backgroundColor: r.actionPrimary,
           foregroundColor: Colors.white,
           disabledBackgroundColor: r.ovl4,
           disabledForegroundColor: r.muted,
@@ -175,7 +177,7 @@ abstract final class TarusTemaKur {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: r.accent,
+          backgroundColor: r.actionPrimary,
           foregroundColor: Colors.white,
           disabledBackgroundColor: r.ovl4,
           disabledForegroundColor: r.muted,
@@ -201,7 +203,7 @@ abstract final class TarusTemaKur {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: r.accent,
+          foregroundColor: r.accentText,
           disabledForegroundColor: r.muted,
           minimumSize: const Size(48, 36),
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -225,22 +227,10 @@ abstract final class TarusTemaKur {
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: r.accent,
+        backgroundColor: r.actionPrimary,
         foregroundColor: Colors.white,
         elevation: 4,
         shape: const CircleBorder(),
-      ),
-      snackBarTheme: SnackBarThemeData(
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: r.modalBg,
-        contentTextStyle: yazi.bodyMedium,
-        actionTextColor: r.accent,
-        elevation: 6,
-        insetPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(TarusOlcu.rLg)),
-          side: BorderSide(color: r.bdr2),
-        ),
       ),
       popupMenuTheme: PopupMenuThemeData(
         color: r.modalBg,
@@ -289,7 +279,7 @@ abstract final class TarusTemaKur {
         contentPadding: const EdgeInsets.symmetric(horizontal: TarusOlcu.kart),
         minLeadingWidth: 24,
         horizontalTitleGap: 12,
-        selectedColor: r.accent,
+        selectedColor: r.accentText,
         selectedTileColor: r.accent.withValues(
           alpha: TarusOlcu.seciliZeminAlfa,
         ),
@@ -306,8 +296,9 @@ abstract final class TarusTemaKur {
       ),
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith(
-          (s) =>
-              s.contains(WidgetState.selected) ? r.accent : Colors.transparent,
+          (s) => s.contains(WidgetState.selected)
+              ? r.actionPrimary
+              : Colors.transparent,
         ),
         checkColor: const WidgetStatePropertyAll(Colors.white),
         side: BorderSide(color: r.bdr3, width: 1.5),
@@ -347,7 +338,7 @@ abstract final class TarusTemaKur {
       navigationRailTheme: NavigationRailThemeData(
         backgroundColor: r.bg,
         indicatorColor: r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa),
-        selectedIconTheme: IconThemeData(color: r.accent),
+        selectedIconTheme: IconThemeData(color: r.accentText),
         unselectedIconTheme: IconThemeData(color: r.muted),
       ),
       expansionTileTheme: ExpansionTileThemeData(
@@ -367,7 +358,10 @@ abstract final class TarusTemaKur {
           borderRadius: BorderRadius.all(Radius.circular(TarusOlcu.rSm)),
         ),
       ),
-      badgeTheme: BadgeThemeData(backgroundColor: r.danger),
+      badgeTheme: BadgeThemeData(
+        backgroundColor: r.dangerFill,
+        textColor: Colors.white,
+      ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
           side: WidgetStatePropertyAll(BorderSide(color: r.bdr2)),

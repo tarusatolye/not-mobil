@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons_600.dart';
 
 /// tarus Not'un tek ikon ailesi: Lucide (web `lucide-react` ile aynı çizim).
 ///
@@ -13,8 +14,14 @@ abstract final class TarusIkon {
   static const IconData beyazTahta = LucideIcons.penLine;
   static const IconData ayarlar = LucideIcons.settings;
   static const IconData ekle = LucideIcons.plus;
+
+  /// Küçük dolu kutu içindeki artı: kalın çizgi (kabuk `AltCubuk`).
+  static const IconData ekleKalin = LucideIcons600.plus;
   static const IconData kapat = LucideIcons.x;
   static const IconData geri = LucideIcons.arrowLeft;
+
+  /// Üst çubuktaki geri oku (kabuk `AppHeader`).
+  static const IconData ustGeri = LucideIcons.chevronLeft;
   static const IconData ileri = LucideIcons.chevronRight;
   static const IconData asagi = LucideIcons.chevronDown;
   static const IconData dahaFazla = LucideIcons.ellipsisVertical;
@@ -97,6 +104,10 @@ abstract final class TarusIkon {
   static const IconData kaydir = LucideIcons.handGrab;
   static const IconData dosya = LucideIcons.file;
 
+  // Hata bildir türleri
+  static const IconData fikir = LucideIcons.lightbulb;
+  static const IconData mesaj = LucideIcons.messageSquare;
+
   // Ayarlar
   static const IconData dil = LucideIcons.languages;
   static const IconData tema = LucideIcons.sunMoon;
@@ -128,6 +139,7 @@ abstract final class TarusIkon {
   static const IconData hakkinda = LucideIcons.info;
   static const IconData guncelleme = LucideIcons.download;
   static const IconData uyari = LucideIcons.triangleAlert;
+  static const IconData hata = LucideIcons.circleAlert;
   static const IconData gonder = LucideIcons.send;
   static const IconData oynat = LucideIcons.play;
   static const IconData duraklat = LucideIcons.pause;

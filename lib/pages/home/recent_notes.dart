@@ -121,7 +121,6 @@ class _RecentPageState extends State<RecentPage> {
               sliver: SliverFillRemaining(
                 hasScrollBody: false,
                 child: TarusBosDurum(
-                  isaret: true,
                   baslik: t.tarus.bos.hicNotYok,
                   aciklama: t.tarus.bos.yeniNotIcinArti,
                 ),
@@ -133,7 +132,7 @@ class _RecentPageState extends State<RecentPage> {
               sliver: SliverToBoxAdapter(
                 child: TarusBolumEtiketi(
                   t.tarus.sonNotlar,
-                  padding: const .fromLTRB(4, 4, 4, 4),
+                  padding: const .fromLTRB(2, 4, 2, 4),
                 ),
               ),
             ),

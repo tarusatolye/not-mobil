@@ -24,8 +24,11 @@ abstract final class TarusOlcu {
   /// Hero / büyük kart (ui.radius.hero).
   static const rHero = 16.0;
 
-  /// Pencere ve alt sayfa (ui.radius.modal).
-  static const rModal = 22.0;
+  /// Pencere ve onay (kabuk `AppModal`, `Notice.confirm`).
+  static const rModal = 24.0;
+
+  /// Pencere içindeki giriş alanı (kabuk `GirisAlani`).
+  static const rAlan = 12.0;
 
   /// Yüzen alt çubuk (Pusula Mobil AppNavigator).
   static const rAltCubuk = 28.0;
@@ -33,6 +36,12 @@ abstract final class TarusOlcu {
   // Boşluk (ui.spacing).
   /// Standart üst çubuk yüksekliği (STANDARTLAR-MOBIL §6: 54 pt).
   static const ustCubuk = 54.0;
+
+  /// Üst çubuk iç yatay boşluğu, eylem dokunma alanı, eylemler arası
+  /// (kabuk `AppHeader`).
+  static const ustCubukYatay = 14.0;
+  static const ustCubukEylem = 44.0;
+  static const ustCubukAralik = 8.0;
 
   /// Ana ekranların dış yatay boşluğu.
   static const sayfaYatay = 12.0;
@@ -50,7 +59,7 @@ abstract final class TarusOlcu {
   static const aralik = 8.0;
 
   /// İçerik ile alt çubuk yüzeyi arası.
-  static const altCubukAralik = 6.0;
+  static const altCubukAralik = 4.0;
 
   /// Alt çubuk içeriğin üstüne bindiğinde ayrılan alan.
   static const altCubukPayi = 104.0;
@@ -76,6 +85,10 @@ abstract final class TarusOlcu {
   // `#RRGGBB14` zemin, `#RRGGBB45` kenarlık.
   static const seciliZeminAlfa = 0x14 / 0xFF;
   static const seciliKenarAlfa = 0x45 / 0xFF;
+
+  /// Seçili süzgeç/sekme (kabuk `Cip`): vurgu `24` zemin, `55` kenarlık.
+  static const suzgecZeminAlfa = 0x24 / 0xFF;
+  static const suzgecKenarAlfa = 0x55 / 0xFF;
   static const basiliOpaklik = 0.72;
   static const pasifOpaklik = 0.55;
 
@@ -86,17 +99,10 @@ abstract final class TarusOlcu {
 /// Filtre, sekme ve seçeneklerde tek görsel seçili durum
 /// (Pusula Mobil `selectionStyle`).
 abstract final class TarusSecim {
-  static Color zemin(TarusRenkler r, bool secili, {bool dolu = false}) {
-    if (!secili) return Colors.transparent;
-    return dolu
-        ? r.accent
-        : r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa);
-  }
+  static Color zemin(TarusRenkler r, bool secili) => secili
+      ? r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa)
+      : Colors.transparent;
 
-  static Color kenar(TarusRenkler r, bool secili, {bool dolu = false}) {
-    if (!secili) return r.border;
-    return dolu
-        ? r.accent
-        : r.accent.withValues(alpha: TarusOlcu.seciliKenarAlfa);
-  }
+  static Color kenar(TarusRenkler r, bool secili) =>
+      secili ? r.accent.withValues(alpha: TarusOlcu.seciliKenarAlfa) : r.border;
 }

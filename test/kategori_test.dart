@@ -6,12 +6,14 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:saber/data/flavor_config.dart';
 import 'package:saber/data/prefs.dart';
+import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/tarus/kategori.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   FlavorConfig.setup();
+  setUpAll(() => LocaleSettings.setLocaleRaw('tr'));
 
   setUp(() {
     stows.ncPassword.value = 'nes_test_token_123';
@@ -37,16 +39,19 @@ void main() {
       expect(NotKategorisi.proje.etiket, 'Proje');
     });
 
-    test('fromKod: kodları doğru kategoriye dönüştürür, bilinmeyende özele döner', () {
-      expect(NotKategorisi.fromKod('private'), NotKategorisi.ozel);
-      expect(NotKategorisi.fromKod('ozel'), NotKategorisi.ozel);
-      expect(NotKategorisi.fromKod('internal'), NotKategorisi.sirket);
-      expect(NotKategorisi.fromKod('sirket'), NotKategorisi.sirket);
-      expect(NotKategorisi.fromKod('project'), NotKategorisi.proje);
-      expect(NotKategorisi.fromKod('proje'), NotKategorisi.proje);
-      expect(NotKategorisi.fromKod(null), NotKategorisi.ozel);
-      expect(NotKategorisi.fromKod('gecersiz'), NotKategorisi.ozel);
-    });
+    test(
+      'fromKod: kodları doğru kategoriye dönüştürür, bilinmeyende özele döner',
+      () {
+        expect(NotKategorisi.fromKod('private'), NotKategorisi.ozel);
+        expect(NotKategorisi.fromKod('ozel'), NotKategorisi.ozel);
+        expect(NotKategorisi.fromKod('internal'), NotKategorisi.sirket);
+        expect(NotKategorisi.fromKod('sirket'), NotKategorisi.sirket);
+        expect(NotKategorisi.fromKod('project'), NotKategorisi.proje);
+        expect(NotKategorisi.fromKod('proje'), NotKategorisi.proje);
+        expect(NotKategorisi.fromKod(null), NotKategorisi.ozel);
+        expect(NotKategorisi.fromKod('gecersiz'), NotKategorisi.ozel);
+      },
+    );
   });
 
   group('KategoriRenkleri (STANDARTLAR §9 --kat-1..6)', () {
@@ -121,8 +126,14 @@ void main() {
 
     test('fromValue: geriye dönük düz dizgi ve null desteği', () {
       expect(NotKategoriBilgisi.fromValue(null).kategori, NotKategorisi.ozel);
-      expect(NotKategoriBilgisi.fromValue('internal').kategori, NotKategorisi.sirket);
-      expect(NotKategoriBilgisi.fromValue('private').kategori, NotKategorisi.ozel);
+      expect(
+        NotKategoriBilgisi.fromValue('internal').kategori,
+        NotKategorisi.sirket,
+      );
+      expect(
+        NotKategoriBilgisi.fromValue('private').kategori,
+        NotKategorisi.ozel,
+      );
 
       final projeDizgi = NotKategoriBilgisi.fromValue('project:PRJ-99 · Liman');
       expect(projeDizgi.kategori, NotKategorisi.proje);
@@ -145,7 +156,10 @@ void main() {
       notKategoriAta(yol, bilgi);
 
       expect(notKategorisiAl(yol).kategori, NotKategorisi.sirket);
-      expect(notKategorisiAl('Saha/Gözlem.sbn2').kategori, NotKategorisi.sirket);
+      expect(
+        notKategorisiAl('Saha/Gözlem.sbn2').kategori,
+        NotKategorisi.sirket,
+      );
     });
   });
 
@@ -206,29 +220,32 @@ void main() {
       expect(govde.containsKey('projeId'), isFalse);
     });
 
-    test('Pusula proje bağı kategoriyi Proje yapar, başka kategori bağı kaldırır', () async {
-      stows.notProjeleri.value = {'/Saha/Kesit': 'PRJ-7 · Liman'};
-      final bagli = notKategorisiAl('/Saha/Kesit');
-      expect(bagli.kategori, NotKategorisi.proje);
-      expect(bagli.projeAdi, 'PRJ-7 · Liman');
+    test(
+      'Pusula proje bağı kategoriyi Proje yapar, başka kategori bağı kaldırır',
+      () async {
+        stows.notProjeleri.value = {'/Saha/Kesit': 'PRJ-7 · Liman'};
+        final bagli = notKategorisiAl('/Saha/Kesit');
+        expect(bagli.kategori, NotKategorisi.proje);
+        expect(bagli.projeAdi, 'PRJ-7 · Liman');
 
-      late http.Request gidenIstek;
-      final client = MockClient((req) async {
-        gidenIstek = req;
-        return http.Response('{"success":true}', 200);
-      });
-      final sonuc = await kategoriDegistir(
-        notYolu: '/Saha/Kesit',
-        kategori: NotKategorisi.sirket,
-        notSunucusu: Uri.parse('https://not.tarus.tr'),
-        belirtec: 'nes_test_token_123',
-        httpClient: client,
-      );
+        late http.Request gidenIstek;
+        final client = MockClient((req) async {
+          gidenIstek = req;
+          return http.Response('{"success":true}', 200);
+        });
+        final sonuc = await kategoriDegistir(
+          notYolu: '/Saha/Kesit',
+          kategori: NotKategorisi.sirket,
+          notSunucusu: Uri.parse('https://not.tarus.tr'),
+          belirtec: 'nes_test_token_123',
+          httpClient: client,
+        );
 
-      expect(sonuc, isTrue);
-      expect(gidenIstek.url.path, '/api/notes/Saha/Kesit.sbn2/category');
-      expect(stows.notProjeleri.value, isEmpty);
-      expect(notKategorisiAl('/Saha/Kesit').kategori, NotKategorisi.sirket);
-    });
+        expect(sonuc, isTrue);
+        expect(gidenIstek.url.path, '/api/notes/Saha/Kesit.sbn2/category');
+        expect(stows.notProjeleri.value, isEmpty);
+        expect(notKategorisiAl('/Saha/Kesit').kategori, NotKategorisi.sirket);
+      },
+    );
   });
 }

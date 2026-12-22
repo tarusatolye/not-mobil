@@ -213,7 +213,7 @@ class _BrowsePageState extends State<BrowsePage> {
           sliver: SliverToBoxAdapter(
             child: TarusBolumEtiketi(
               t.tarus.klasorler,
-              padding: const .fromLTRB(4, 8, 4, 8),
+              padding: const .fromLTRB(2, 8, 2, 8),
             ),
           ),
         ),
@@ -233,7 +233,7 @@ class _BrowsePageState extends State<BrowsePage> {
           sliver: SliverToBoxAdapter(
             child: TarusBolumEtiketi(
               t.tarus.notlar,
-              padding: const .fromLTRB(4, 14, 4, 4),
+              padding: const .fromLTRB(2, 14, 2, 4),
             ),
           ),
         ),
@@ -293,15 +293,15 @@ class _BrowsePageState extends State<BrowsePage> {
           TarusSayfaUstu(
             baslik: t.home.titles.browse,
             eylemler: [
-              IconButton(
-                tooltip: t.tarus.ara,
+              TarusUstCubukEylemi(
+                etiket: t.tarus.ara,
                 onPressed: aramayiAcKapat,
-                icon: Icon(aramaAcik ? TarusIkon.kapat : TarusIkon.ara),
+                ikon: aramaAcik ? TarusIkon.kapat : TarusIkon.ara,
               ),
-              IconButton(
-                tooltip: t.home.newFolder.newFolder,
+              TarusUstCubukEylemi(
+                etiket: t.home.newFolder.newFolder,
                 onPressed: yeniKlasor,
-                icon: const Icon(TarusIkon.yeniKlasor),
+                ikon: TarusIkon.yeniKlasor,
               ),
               const BrowseSortButton(),
               const HomeLayoutButton(),
@@ -360,7 +360,7 @@ class _BrowsePageState extends State<BrowsePage> {
                 sliver: SliverToBoxAdapter(
                   child: TarusBolumEtiketi(
                     t.tarus.klasorler,
-                    padding: const .fromLTRB(4, 8, 4, 8),
+                    padding: const .fromLTRB(2, 8, 2, 8),
                   ),
                 ),
               ),
@@ -411,8 +411,10 @@ class _BrowsePageState extends State<BrowsePage> {
                 sliver: SliverToBoxAdapter(
                   child: TarusBosDurum(
                     ikon: TarusIkon.etiket,
-                    baslik: '${_seciliKategori!.etiket} kategorisinde not yok',
-                    aciklama: 'Başka bir kategori seçebilir veya seçim çubuğundan kategori belirleyebilirsiniz.',
+                    baslik: t.tarus.kategori.notYok(
+                      kategori: _seciliKategori!.etiket,
+                    ),
+                    aciklama: t.tarus.kategori.notYokAciklama,
                   ),
                 ),
               ),
@@ -424,7 +426,7 @@ class _BrowsePageState extends State<BrowsePage> {
                     _seciliKategori == null
                         ? t.tarus.notlar
                         : '${t.tarus.notlar} · ${_seciliKategori!.etiket}',
-                    padding: const .fromLTRB(4, 14, 4, 4),
+                    padding: const .fromLTRB(2, 14, 2, 4),
                   ),
                 ),
               ),

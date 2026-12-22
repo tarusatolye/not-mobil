@@ -1,10 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:saber/data/nextcloud/hata_bildir.dart';
+import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/pages/user/hata_bildir_sayfasi.dart';
-import 'package:saber/tarus/tarus_ikon.dart';
-import 'package:saber/tarus/tarus_olcu.dart';
-import 'package:saber/tarus/tarus_renkler.dart';
+import 'package:saber/tarus/tarus_bilesenler.dart';
 
 /// Basılı tutma menüsü: web'deki sağ tık menüsünün mobil karşılığı
 /// (pusula-mobil ve posta-mobil `BaglamMenusu` ile aynı davranış).
@@ -73,96 +72,24 @@ class BaglamMenusu extends StatelessWidget {
   }
 }
 
-/// Ortada küçük "Hata bildir" diyaloğu (pusula-mobil `BaglamMenusu` ile aynı
-/// görünüm): hata tonlu simge kutusu, başlık, açıklama, kırmızı ana düğme ve
-/// sade "Vazgeç". `true` = bildir, `false`/null = vazgeç.
-class _HataBildirDiyalogu extends StatelessWidget {
-  const _HataBildirDiyalogu();
-
+/// Kabuk `BaglamMenusu` penceresi: başlık, kısa açıklama, altta Vazgeç ve
+/// Hata bildir. `true` = bildir, `false`/null = vazgeç.
+class const _HataBildirDiyalogu() extends StatelessWidget {
   @override
-  Widget build(BuildContext context) {
-    final r = TarusRenkler.of(context);
-    return Dialog(
-      backgroundColor: r.card,
-      insetPadding: const EdgeInsets.all(24),
-      shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(TarusOlcu.rModal)),
-        side: BorderSide(color: r.border),
+  Widget build(BuildContext context) => TarusDialog(
+    title: Text(t.tarus.hataBildir),
+    content: Text(t.tarus.hataBildirSorusu),
+    actions: [
+      TarusDialogDugmesi(
+        isCancelAction: true,
+        onPressed: () => Navigator.of(context).pop(false),
+        child: Text(t.tarus.vazgec),
       ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 350),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(22, 24, 22, 14),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: r.danger.withValues(alpha: 0.12),
-                    borderRadius: const BorderRadius.all(Radius.circular(16)),
-                  ),
-                  alignment: Alignment.center,
-                  child: Icon(TarusIkon.hataBildir, size: 24, color: r.danger),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Semantics(
-                header: true,
-                child: Text(
-                  'Hata bildir',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 17.5,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.3,
-                    color: r.text,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Bu ekranda bir sorun mu var? '
-                'Ekran adı bildirime otomatik eklenir.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13.5, height: 1.48, color: r.muted2),
-              ),
-              const SizedBox(height: 18),
-              FilledButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                style: FilledButton.styleFrom(
-                  backgroundColor: r.danger,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size.fromHeight(46),
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(12)),
-                  ),
-                  textStyle: const TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                child: const Text('Hata bildir'),
-              ),
-              const SizedBox(height: 4),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                style: TextButton.styleFrom(
-                  foregroundColor: r.muted2,
-                  minimumSize: const Size.fromHeight(44),
-                ),
-                child: const Text(
-                  'Vazgeç',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                ),
-              ),
-            ],
-          ),
-        ),
+      TarusDialogDugmesi(
+        isDefaultAction: true,
+        onPressed: () => Navigator.of(context).pop(true),
+        child: Text(t.tarus.hataBildir),
       ),
-    );
-  }
+    ],
+  );
 }

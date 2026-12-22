@@ -102,7 +102,7 @@ class const _KlasorKarti({
               color: r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa),
               borderRadius: BorderRadius.circular(TarusOlcu.rMd),
             ),
-            child: Icon(TarusIkon.klasor, size: 18, color: r.accent),
+            child: Icon(TarusIkon.klasor, size: 18, color: r.accentText),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -134,7 +134,7 @@ class const _KlasorKarti({
                 child: _MenuSatiri(
                   ikon: TarusIkon.sil,
                   metin: t.home.deleteFolder.deleteFolder,
-                  renk: r.danger,
+                  renk: r.dangerText,
                 ),
               ),
             ],

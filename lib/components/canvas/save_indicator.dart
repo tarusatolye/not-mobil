@@ -36,12 +36,12 @@ class SaveIndicator extends StatelessWidget {
               .saved => yerel.backButtonTooltip,
             },
             icon: switch (savingState.value) {
-              .waitingToSave => Icon(TarusIkon.kaydet, color: r.accent),
+              .waitingToSave => Icon(TarusIkon.kaydet, color: r.accentText),
               .saving => SizedBox.square(
                 dimension: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: r.accent,
+                  color: r.accentText,
                 ),
               ),
               .saved => const Icon(TarusIkon.geri),

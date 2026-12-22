@@ -48,10 +48,10 @@ void main() {
       for (final tema in TarusTema.hepsi) {
         final theme = TarusTemaKur.kur(tema);
         final r = theme.extension<TarusRenkler>()!;
-        expect(r.accent, tema.accent, reason: tema.id);
-        expect(r.bg, tema.bg, reason: tema.id);
-        expect(r.card, tema.card, reason: tema.id);
-        expect(theme.scaffoldBackgroundColor, tema.bg, reason: tema.id);
+        expect(r.accent, tema.renkler.accent, reason: tema.id);
+        expect(r.bg, tema.renkler.bg, reason: tema.id);
+        expect(r.card, tema.renkler.card, reason: tema.id);
+        expect(theme.scaffoldBackgroundColor, tema.renkler.bg, reason: tema.id);
 
         final kart = theme.cardTheme.shape! as RoundedRectangleBorder;
         expect(

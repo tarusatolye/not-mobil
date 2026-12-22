@@ -29,12 +29,15 @@ void main() {
     ]);
   });
 
-  test('renkler tarus.css token değerleri', () {
+  test('renkler kabuk paletinden, ad etkin dilde', () async {
     final karanlik = TarusTema.bul('karanlik')!;
-    expect(karanlik.bg, const Color(0xFF050505));
-    expect(karanlik.accent, const Color(0xFFAC865A));
-    expect(TarusTema.bul('violet')!.accent, const Color(0xFFD946EF));
+    expect(karanlik.renkler.bg, const Color(0xFF050505));
+    expect(karanlik.renkler.accent, const Color(0xFFAC865A));
+    expect(TarusTema.bul('violet')!.renkler.accent, const Color(0xFFD946EF));
+    await LocaleSettings.setLocaleRaw('tr');
     expect(TarusTema.bul('sand')!.ad, 'Kahve');
+    await LocaleSettings.setLocaleRaw('en');
+    expect(TarusTema.bul('sand')!.ad, 'Coffee');
     expect(TarusTema.bul('yok'), isNull);
   });
 
@@ -42,10 +45,11 @@ void main() {
     for (final t in TarusTema.hepsi) {
       final s = t.renkSemasi;
       expect(s.brightness, t.parlaklik, reason: t.id);
-      expect(s.primary, t.accent, reason: t.id);
-      expect(s.surface, t.bg, reason: t.id);
-      expect(s.onSurface, t.text, reason: t.id);
-      expect(s.error, t.danger, reason: t.id);
+      final r = t.renkler;
+      expect(s.primary, r.accentText, reason: t.id);
+      expect(s.surface, r.bg, reason: t.id);
+      expect(s.onSurface, r.text, reason: t.id);
+      expect(s.error, r.dangerText, reason: t.id);
     }
   });
 
@@ -71,8 +75,8 @@ void main() {
       final app = await uygulama(tester);
       final modern = TarusTema.bul('modern')!;
       expect(app.themeMode, ThemeMode.light);
-      expect(app.theme.colorScheme.surface, modern.bg);
-      expect(app.theme.colorScheme.primary, modern.accent);
+      expect(app.theme.colorScheme.surface, modern.renkler.bg);
+      expect(app.theme.colorScheme.primary, modern.renkler.accentText);
     });
 
     testWidgets('boş ya da bilinmeyen kayıt Modern açılır', (tester) async {
@@ -83,7 +87,7 @@ void main() {
         expect(app.themeMode, ThemeMode.light, reason: kayit);
         expect(
           app.theme.colorScheme.surface,
-          TarusTema.varsayilan.bg,
+          TarusTema.varsayilan.renkler.bg,
           reason: kayit,
         );
       }
@@ -95,15 +99,15 @@ void main() {
       final app = await uygulama(tester);
       final orman = TarusTema.bul('forest')!;
       expect(app.themeMode, ThemeMode.dark);
-      expect(app.darkTheme!.colorScheme.primary, orman.accent);
-      expect(app.theme.colorScheme.surface, orman.bg);
+      expect(app.darkTheme!.colorScheme.primary, orman.renkler.accentText);
+      expect(app.theme.colorScheme.surface, orman.renkler.bg);
     });
   });
 
-  test('kabuktaki TemaSecici sırasıyla eşleşir (ozluk deposu yanında ise)', () {
-    final kabuk = File('../kabuk/web/components/TemaSecici.tsx');
-    if (!kabuk.existsSync()) return; // CI'da ozluk yok
-    final idler = RegExp(r"id: '(\w+)'")
+  test('kabuktaki tema sırasıyla eşleşir (kabuk deposu yanında ise)', () {
+    final kabuk = File('../kabuk/mobil/context/ThemeContext.tsx');
+    if (!kabuk.existsSync()) return; // CI'da kabuk yok
+    final idler = RegExp(r"id: '(\w+)', +ad:")
         .allMatches(kabuk.readAsStringSync())
         .map((m) => m[1])
         .toList();

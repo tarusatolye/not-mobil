@@ -140,12 +140,12 @@ class _UpdateDialogState extends State<UpdateDialog> {
             Row(
               crossAxisAlignment: .start,
               children: [
-                Icon(TarusIkon.uyari, size: 16, color: r.danger),
+                Icon(TarusIkon.uyari, size: 16, color: r.dangerText),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     t.update.downloadNotAvailableYet,
-                    style: TextStyle(color: r.danger),
+                    style: TextStyle(color: r.dangerText),
                   ),
                 ),
               ],

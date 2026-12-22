@@ -1,7 +1,7 @@
 common:
   done: Tamamlandı
   continueBtn: Devam
-  cancel: İptal
+  cancel: Vazgeç
 home:
   tabs:
     home: Hızlı Bakış
@@ -50,11 +50,10 @@ home:
     numberRenamedTo: $n tane not çakışma olmaması için yeniden adlandırılacak
   deleteNote: Notu sil
   deleteNoteDialog:
-    confirmDelete:
-      one: Seçilen notu kalıcı olarak sil
-      other: Seçilen notları kalıcı olarak sil
-    deleteNotes: $n notu sil
-    deleteName: «$f» notunu sil
+    titleOne: Notu sil
+    titleMany: Seçilenleri sil
+    messageOne: “$f” kalıcı olarak silinecek.
+    messageMany: $n not kalıcı olarak silinecek.
     delete: Sil
   renameFolder:
     renameFolder: Klasörü adlandır
@@ -65,7 +64,8 @@ home:
     folderNameExists: Bu isme sahip bir klasör zaten var
   deleteFolder:
     deleteFolder: Klasörü sil
-    deleteName: $f silinecek
+    message: “$f” ve içindekiler silinecek.
+    messageEmpty: “$f” silinecek.
     delete: Sil
     alsoDeleteContents: Bu klasördeki tüm notları da sil
   sort:
@@ -172,7 +172,7 @@ settings:
   resyncEverything: Her şeyi yeniden senkronize et
   openDataDir: tarus Not klasörünü aç
   customDataDir:
-    cancel: İptal
+    cancel: Vazgeç
     select: Seç
     mustBeEmpty: Seçilen klasör boş olmalı
     mustBeDoneSyncing: Klasörü değiştirmeden önce senkronizasyonun tamamlandığından emin olun
@@ -185,8 +185,9 @@ logs:
   viewLogs: Kayıtları görüntüle
   debuggingInfo: Hata ayıklama için uygulama kayıtları
   noLogs: Henüz kayıt yok
+  duraklat: Duraklat
+  surdur: Sürdür
 login:
-  title: Giriş yap
   form:
     agreeToPrivacyPolicy(rich): Giriş yaparak ${linkToPrivacyPolicy(Gizlilik Politikasını)} kabul edersiniz.
   signup(rich): Henüz hesabınız yok mu? ${linkToSignup(Hesap oluşturmak için tıklayın)}!
@@ -219,12 +220,12 @@ profile:
   faq:
   - q: Çıkış yaparsam notlarımı kaybedecek miyim?
     a: Hayır. Notlarınız hem cihazınızda hem de sunucuda tutuluyor olacak. Siz tekrardan giriş yapana dek notlarınız senkronize edilmeyecek. Veri kaybı yaşamamak için çıkış yapmadan önce senkronizasyonun tamamlandığından emin olun (ana sayfada senkronizasyon ilerlemesini görebilirsiniz).
-  - q: Hesap parolamı nasıl değiştirebilirim?
-    a: Sunucu websitesine gidin ve hesabınıza giriş yapın. Arayüzde Ayarlar > Güvenlik > Parola değiştir yolunu takip edin. Parolanızı değiştirdikten sonra tarus Not'tan çıkış yapıp tekrardan giriş yapmanız gerekecek.
+  - q: Hesap şifremi nasıl değiştirebilirim?
+    a: Sunucu websitesine gidin ve hesabınıza giriş yapın. Arayüzde Ayarlar > Güvenlik > Şifre değiştir yolunu takip edin. Şifrenizi değiştirdikten sonra tarus Not'tan çıkış yapıp tekrardan giriş yapmanız gerekecek.
   - q: Hesabımı nasıl silebilirim?
     a: |-
       Üstte yer alan "@:profile.quickLinks.deleteAccount" butonuna tıklayın, gerekirse giriş yapın.
-      tarus Not'un ayrı bir hesabı yoktur; kimliğiniz Pusula hesabınızdır. Açılan pencerede Pusula e-postanızı ve parolanızı yazın; nelerin silineceği gösterilir ve onayınızla Pusula hesabınız, Not sunucusundaki notlarınız ve bu cihazdaki notlar kalıcı olarak silinir. Giremiyorsanız pencerede silme talebi sayfası ve e-posta yolu da bulunur.
+      tarus Not'un ayrı bir hesabı yoktur; kimliğiniz Pusula hesabınızdır. Açılan pencerede Pusula e-postanızı ve şifrenizi yazın; nelerin silineceği gösterilir ve onayınızla Pusula hesabınız, Not sunucusundaki notlarınız ve bu cihazdaki notlar kalıcı olarak silinir. Giremiyorsanız pencerede silme talebi sayfası ve e-posta yolu da bulunur.
       Eğer üçüncü parti bir sunucu kullanıyorsanız hesabınızı silme seçeneği sunulmuyor olabilir: daha fazla bilgi için ilgili sunucunun gizlilik politikasını inceleyin.
   quotaUsageUncapped: $used kullanıyorsunuz
 appInfo:
@@ -349,8 +350,65 @@ editor:
   untitled: İsimsiz
   needsToSaveBeforeExiting: Değişiklikler kaydediliyor… kayıt tamamlandığında editörden güvenli biçimde çıkabilirsiniz.
 tarus:
+  vazgec: Vazgeç
+  webSitesi: tarus web sitesi
+  hataBildirSorusu: Bu ekranda bir sorun mu var? Ekran adı bildirime otomatik eklenir.
+  kategori:
+    tumu: Tümü
+    ozel: Özel
+    sirket: Şirket İçi
+    proje: Proje
+    belirle: Kategori ve proje
+    bagliProje: "Bağlı proje: $proje. Devam ederek değiştirebilirsiniz."
+    projeyeBagla: Devam ederek notu bir Pusula projesine bağlayın.
+    projeSec: Proje seç
+    kaydet: Kaydet
+    kaydediliyor: Kaydediliyor…
+    notYok: $kategori kategorisinde not yok
+    notYokAciklama: Başka bir kategori seçin ya da bir notu seçip kategorisini belirleyin.
+  pusula:
+    hatali: E-posta ya da şifre hatalı.
+    yanitYok: Pusula yanıt vermedi ($kod).
+    anahtarYok: Pusula oturum anahtarı döndürmedi. Birazdan yeniden deneyin.
+    zamanAsimi: Pusula zamanında yanıt vermedi. Bağlantınızı denetleyip yeniden deneyin.
+    ulasilamadi: "Pusula'ya ulaşılamadı. İnternet bağlantınızı denetleyin."
+    hesapBilgisiYok: Hesap bilgisi alınamadı ($kod).
+    hesapSilinemedi: Hesap silinemedi ($kod).
+    belirtecAlinamadi: Eşitleme erişimi alınamadı ($kod).
+    notSunucusuReddetti: Not sunucusu eşitlemeyi kabul etmedi ($kod). Birazdan yeniden deneyin.
+    baglanilamadi: "Bağlanılamadı: $hata"
+  hesapSil:
+    girisAciklama: "tarus Not'un ayrı bir hesabı yoktur; kimliğiniz Pusula hesabınızdır. Hesabı silmek için Pusula e-postanızı ve şifrenizi yazın. Silmeden önce nelerin silineceğini göreceksiniz."
+    alanlariDoldurun: E-posta ve şifrenizi yazın.
+    parola: Şifre
+    giremiyorMusunuz: Giremiyor musunuz?
+    giremiyorsaniz: Şifreniz yoksa ya da giremiyorsanız silme talebini web sayfasından ya da $eposta adresine yazarak iletebilirsiniz. Talepler en geç 30 gün içinde sonuçlanır.
+    webTalebi: Silme talebi (web)
+    epostaTalebi: E-postayla iste
+    giriliyor: Giriliyor…
+    ikiAdim: İki adımlı doğrulama
+    ikiAdimAciklama: Hesabınızda iki adımlı doğrulama açık. Authenticator uygulamanızdaki kodu ya da bir kurtarma kodunu yazın.
+    kod: Doğrulama kodu
+    koduYazin: Doğrulama kodunu yazın.
+    dogrulaniyor: Doğrulanıyor…
+    kaliciBaslik: Hesabı kalıcı olarak sil
+    uyari: $hesap hesabı kalıcı olarak silinir; bu hesapla bir daha giriş yapamazsınız.
+    geriAlinamaz: Bu işlem geri alınamaz.
+    silinecekler: Silinecekler
+    notlar: Not sunucusundaki (not.tarus.tr) tüm notlarınız ve bu cihazdaki notlar
+    kalanlar: Şirkette kalanlar
+    silinmisKullanici: Bu kayıtlarda adınız yerine «Silinmiş kullanıcı» görünür.
+    dugme: Hesabımı kalıcı olarak sil
+    siliniyor: Siliniyor…
+    soru: Hesabınız kalıcı olarak silinsin mi?
+    sil: Sil
+    silindi: Hesabınız silindi
+    silindiAciklama: Pusula hesabınız silindi ve bu cihazdaki notlar kaldırıldı. Bu hesapla bir daha giriş yapılamaz.
+    notlarSilinemedi: Not sunucusundaki notlarınız silinemedi. Silinmesi için $eposta adresine yazın.
+    tamam: Tamam
   notMenusu: Not menüsü
   olustur: Oluştur
+  ekle: Ekle
   sonNotlar: Son notlar
   ara: Ara
   aramaYerTutucu: Not ve klasör ara
@@ -364,11 +422,41 @@ tarus:
   hakkindaAciklama: Sürüm, sürüm notları ve lisans
   hataBildir: Hata bildir
   hataBildirAciklama: Sorunu ekran adıyla birlikte tarus'a gönderin
+  hataBildirimi:
+    turHata: Hata
+    turFikir: Fikir
+    turDiger: Diğer
+    baslik: Başlık
+    baslikHata: Kısaca ne oldu?
+    baslikFikir: Önerinizin başlığı
+    baslikGenel: Kısa başlık
+    aciklamaHata: "Açıklama: hangi ekranda, ne yaparken?"
+    aciklama: Açıklama
+    ornekHata: Adım adım anlatın
+    ornekFikir: Fikrinizi anlatın
+    ornekGenel: Ne olduğunu anlatın
+    goruntu: Ekran görüntüsü (isteğe bağlı)
+    goruntuEkle: Görüntü ekle
+    goruntuKaldir: Ekran görüntüsünü kaldır
+    goruntuEklenemedi: Görüntü eklenemedi.
+    goruntuBuyuk: Ekran görüntüsü çok büyük (en çok 2 MB).
+    kayda: "Kayda eklenir: $bilgi"
+    ekran: "Ekran: $ad"
+    ekranDuzenleyici: Not düzenleyici
+    ekranGiris: Giriş
+    gonder: Gönder
+    hataGonderildi: Hata bildirimi gönderildi.
+    fikirGonderildi: Öneriniz gönderildi.
+    gonderildi: Bildiriminiz gönderildi.
+    onceBaglan: Hata bildirmek için önce Pusula eşitleme belirteciyle bağlanın.
+    ulasilamadi: Sunucuya ulaşılamadı. Bağlantınızı denetleyin.
+    gonderilemedi: Bildirim gönderilemedi ($kod).
   surumNotlari: Sürüm notları
   uygulama: Uygulama
   surum: Sürüm
   ilkYayin: İlk yayın
   gelistirici: Geliştirici
+  lisansNotu: tarus Not, açık kaynak Saber uygulaması (© 2022-$yil Adil Hanney ve katkıda bulunanlar) üzerine geliştirilmiştir. tarus Not da Saber gibi GNU Genel Kamu Lisansı sürüm 3 (GPL-3.0) ile lisanslıdır; tarus değişiklikleri © 2026-$yil tarus. Kaynak kodu aşağıdaki bağlantıdadır.
   lisans: Lisans
   kaynakKodu: tarus Not kaynak kodu
   saberProjesi: Saber (temel alınan proje)
@@ -405,25 +493,50 @@ tarus:
     gorunum: Görünüm
     tema: Tema
     destek: Destek
+  temalar:
+    modern:
+      ad: Modern Işık
+      aciklama: Açık slate zemin + beyaz kart.
+    sage:
+      ad: Adaçayı
+      aciklama: Sakin adaçayı yeşili açık yüzeyler.
+    karanlik:
+      ad: Karanlık
+      aciklama: Nötr siyah zemin + taba vurgu.
+    ocean:
+      ad: Okyanus
+      aciklama: Derin okyanus laciverti + gök mavisi.
+    sand:
+      ad: Kahve
+      aciklama: Sıcak kağıt beji + terracotta.
+    sunset:
+      ad: Günbatımı
+      aciklama: Kömür kızılı + alev turuncusu.
+    forest:
+      ad: Orman
+      aciklama: Derin orman yeşili + zümrüt vurgu.
+    violet:
+      ad: Menekşe
+      aciklama: Gece moru + fuşya ışıltısı.
   giris:
     urunTanimi: El Yazısı ve Eskiz Notları
     girisYapin: Giriş Yapın
     eposta: E-posta
     epostaOrnek: ornek@sirketiniz.com
     parola: Şifre
-    parolaOrnek: şifreniz
+    parolaOrnek: Şifrenizi girin
     beniHatirla: Beni Hatırla
     baglan: Giriş Yap
     alanlariDoldurun: Lütfen tüm alanları doldurun.
     ikiAdimBaslik: İki Adımlı Doğrulama
-    ikiAdimAciklama: Doğrulayıcı uygulamanızdaki 6 haneli kodu girin. Kurtarma kodu da kullanabilirsiniz.
+    ikiAdimAciklama: Doğrulama uygulamanızdaki 6 haneli kodu ya da kurtarma kodunuzu girin.
     koduGirin: Doğrulama kodunu girin.
     dogrula: Doğrula
-    girisEkraninaDon: Giriş ekranına dön
+    girisEkraninaDon: Geri dön
   cikis:
     denetleniyor: Eşitleme denetleniyor…
     baslik: Oturumu kapat
-    aciklama: Bu cihazdaki notlar silinecek. Notlarınız not.tarus.tr'de kalır; yeniden giriş yaptığınızda cihaza iner.
+    aciklama: Hesabınızdan çıkmak istediğinize emin misiniz? Bu cihazdaki notlar silinir, not.tarus.tr'de kalır.
     esitlenmemisBaslik: Eşitlenmemiş değişiklik var
     esitlenmemisAciklama: '${n} notta henüz not.tarus.tr''ye eşitlenmemiş değişiklik var. Şimdi çıkarsanız bu değişiklikler kaybolur.'
     denetlenemediBaslik: Eşitleme denetlenemedi

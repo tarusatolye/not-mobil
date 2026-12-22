@@ -5,7 +5,8 @@ import 'package:saber/components/nextcloud/nc_login_step.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/data/tarus_baglantilar.dart';
 import 'package:saber/i18n/strings.g.dart';
-import 'package:saber/tarus/tarus_ikon.dart';
+import 'package:saber/tarus/tarus_bilesenler.dart';
+import 'package:saber/tarus/tarus_olcu.dart';
 import 'package:saber/tarus/tarus_renkler.dart';
 
 class NcLoginPage extends StatefulWidget {
@@ -89,51 +90,34 @@ class _NcLoginPageState extends State<NcLoginPage> {
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
     final geriVar = widget.forceAppBarLeading || Navigator.of(context).canPop();
-    // Giriş zorunlu: açılıştaki giriş ekranında üst çubuk yok, marka
-    // başlığı NcLoginStep'te.
-    final ustCubukYok = step == .nc && !geriVar;
+    if (step == .done) {
+      return Scaffold(
+        backgroundColor: r.bg,
+        appBar: TarusUstCubuk(baslik: t.profile.title, geriVar: geriVar),
+        body: DoneLoginStep(recheckCurrentStep: recheckCurrentStep),
+      );
+    }
+    // Girişte üst çubuk yok (kabuk `GirisEkrani`): marka ve kart bütün
+    // ekranda ortalanır. Geri oku içeriğin üstünde durur, yer kaplamaz.
     return Scaffold(
       backgroundColor: r.bg,
-      appBar: ustCubukYok
-          ? null
-          : AppBar(
-              // Mobil standart üst çubuk: 54 pt, başlık 17/700, alt kenarlık.
-              toolbarHeight: 54,
-              elevation: 0,
-              backgroundColor: r.bg,
-              surfaceTintColor: Colors.transparent,
-              shape: Border(bottom: BorderSide(color: r.border)),
-              title: Text(
-                switch (step) {
-                  .waitingForPrefs => '',
-                  .done => t.profile.title,
-                  _ => t.login.title,
-                },
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  color: r.text,
-                ),
+      body: SafeArea(
+        child: Stack(
+          fit: .expand,
+          children: [
+            if (step == .nc)
+              NcLoginStep(recheckCurrentStep: recheckCurrentStep)
+            else
+              Center(child: CircularProgressIndicator(color: r.accentText)),
+            if (geriVar)
+              const Positioned(
+                left: TarusOlcu.ustCubukYatay,
+                top: (TarusOlcu.ustCubuk - TarusOlcu.ustCubukEylem) / 2,
+                child: TarusGeriDugmesi(),
               ),
-              leading: geriVar
-                  ? Padding(
-                      padding: const EdgeInsets.only(left: 8),
-                      child: IconButton(
-                        icon: Icon(TarusIkon.geri, color: r.text),
-                        onPressed: () => Navigator.of(context).pop(),
-                      ),
-                    )
-                  : null,
-            ),
-      body: switch (step) {
-        .waitingForPrefs => Center(
-          child: CircularProgressIndicator(color: r.accent),
+          ],
         ),
-        .nc => SafeArea(
-          child: NcLoginStep(recheckCurrentStep: recheckCurrentStep),
-        ),
-        .done => DoneLoginStep(recheckCurrentStep: recheckCurrentStep),
-      },
+      ),
     );
   }
 }

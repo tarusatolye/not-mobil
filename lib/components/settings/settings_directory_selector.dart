@@ -45,17 +45,14 @@ class SettingsDirectorySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      onTap: () => onPressed(context),
-      contentPadding: AyarSatiri.ic,
-      leading: AyarSatiri.ikon(icon),
-      title: AyarSatiri.baslik(
-        title,
+    return ValueListenableBuilder(
+      valueListenable: stows.customDataDir,
+      builder: (context, _, _) => AyarSatiri(
+        ikon: icon,
+        baslik: title,
+        aciklama: FileManager.documentsDirectory,
         degisti: stows.customDataDir.value != stows.customDataDir.defaultValue,
-      ),
-      subtitle: ValueListenableBuilder(
-        valueListenable: stows.customDataDir,
-        builder: (context, _, _) => Text(FileManager.documentsDirectory),
+        onTap: () => onPressed(context),
       ),
     );
   }

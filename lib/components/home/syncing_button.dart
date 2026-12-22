@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:saber/data/nextcloud/saber_syncer.dart';
 import 'package:saber/data/prefs.dart';
+import 'package:saber/i18n/strings.g.dart';
+import 'package:saber/tarus/tarus_bilesenler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
 
 class const SyncingButton({super.key}) extends HookWidget {
@@ -51,33 +53,30 @@ class const SyncingButton({super.key}) extends HookWidget {
 
     final percentage = getPercentage();
 
-    return IconButton(
+    return TarusUstCubukEylemi(
+      etiket: t.tarus.hesap.simdiEsitle,
       onPressed: stows.loggedIn
           ? onPressed
           : (debugForceButtonActive ? () {} : null),
-      padding: const .all(4),
-      constraints: const BoxConstraints(
-        minWidth: kMinInteractiveDimension,
-        minHeight: kMinInteractiveDimension,
-      ),
-      icon: Stack(
-        alignment: .center,
-        children: [
-          Positioned.fill(
-            child: AnimatedOpacity(
-              opacity: (stows.loggedIn && (percentage ?? 0) < 1) ? 1 : 0,
-              duration: const Duration(milliseconds: 200),
-              child: _AnimatedCircularProgressIndicator(
+      // İlerleme halkası 32, içinde öteki eylemlerle aynı 20'lik ikon.
+      child: SizedBox.square(
+        dimension: 32,
+        child: Stack(
+          alignment: .center,
+          children: [
+            Positioned.fill(
+              child: AnimatedOpacity(
+                opacity: (stows.loggedIn && (percentage ?? 0) < 1) ? 1 : 0,
                 duration: const Duration(milliseconds: 200),
-                percentage: percentage,
+                child: _AnimatedCircularProgressIndicator(
+                  duration: const Duration(milliseconds: 200),
+                  percentage: percentage,
+                ),
               ),
             ),
-          ),
-          const Padding(
-            padding: .all(4),
-            child: AspectRatio(aspectRatio: 1, child: Icon(TarusIkon.esitle)),
-          ),
-        ],
+            const Icon(TarusIkon.esitle),
+          ],
+        ),
       ),
     );
   }

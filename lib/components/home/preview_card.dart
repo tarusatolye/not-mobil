@@ -2,12 +2,10 @@ import 'dart:async';
 
 import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
-import 'package:saber/components/canvas/_stroke.dart';
 import 'package:saber/components/canvas/inner_canvas.dart';
 import 'package:saber/components/canvas/invert_widget.dart';
 import 'package:saber/components/home/kategori_rozeti.dart';
 import 'package:saber/components/home/sync_indicator.dart';
-import 'package:saber/data/extensions/color_extensions.dart';
 import 'package:saber/data/file_manager/file_manager.dart';
 import 'package:saber/data/is_this_a_test.dart';
 import 'package:saber/data/prefs.dart';
@@ -124,8 +122,9 @@ class _PreviewCardState extends State<PreviewCard> {
                       Positioned.fill(
                         top: kose,
                         child: ColoredBox(
-                          color: InnerCanvas.defaultBackgroundColor
-                              .withInversion(invert),
+                          color: invert
+                              ? r.card
+                              : InnerCanvas.defaultBackgroundColor,
                         ),
                       ),
                       ListenableBuilder(
@@ -143,16 +142,16 @@ class _PreviewCardState extends State<PreviewCard> {
                                 topLeft: icKose,
                                 topRight: icKose,
                               ),
-                              child: InvertWidget(
-                                invert: invert,
-                                child: thumbnail.doesImageExist
-                                    ? Image(
+                              child: thumbnail.doesImageExist
+                                  ? _KartKagidi(
+                                      kart: invert ? r.card : null,
+                                      child: Image(
                                         image: thumbnail.image!,
                                         alignment: .topCenter,
                                         fit: .cover,
-                                      )
-                                    : const _FallbackThumbnail(),
-                              ),
+                                      ),
+                                    )
+                                  : const _FallbackThumbnail(),
                             ),
                           ),
                         ),
@@ -226,7 +225,7 @@ class _PreviewCardState extends State<PreviewCard> {
                         padding: const .all(8),
                         child: DecoratedBox(
                           decoration: BoxDecoration(
-                            color: r.accent,
+                            color: r.actionPrimary,
                             shape: .circle,
                             border: Border.all(color: r.card, width: 2),
                           ),
@@ -253,32 +252,26 @@ class _PreviewCardState extends State<PreviewCard> {
     return ValueListenableBuilder(
       valueListenable: expanded,
       builder: (context, expanded, _) {
-        return DecoratedBox(
-          decoration: BoxDecoration(
+        return OpenContainer(
+          clipBehavior: Clip.antiAlias,
+          closedColor: r.card,
+          closedShape: RoundedRectangleBorder(
+            side: BorderSide(
+              color: expanded
+                  ? r.accent.withValues(alpha: TarusOlcu.seciliKenarAlfa)
+                  : r.border,
+            ),
             borderRadius: const .all(.circular(kose)),
-            boxShadow: r.elev1,
           ),
-          child: OpenContainer(
-            clipBehavior: Clip.antiAlias,
-            closedColor: r.card,
-            closedShape: RoundedRectangleBorder(
-              side: BorderSide(
-                color: expanded
-                    ? r.accent.withValues(alpha: TarusOlcu.seciliKenarAlfa)
-                    : r.border,
-              ),
-              borderRadius: const .all(.circular(kose)),
-            ),
-            closedElevation: 0,
-            closedBuilder: (context, action) => card,
-            openColor: r.bg,
-            openBuilder: (context, action) => Editor(path: widget.filePath),
-            transitionDuration: transitionDuration,
-            routeSettings: RouteSettings(
-              name: RoutePaths.editFilePath(widget.filePath),
-            ),
-            onClosed: (_) => _refreshThumbnailAfterDelay(),
+          closedElevation: 0,
+          closedBuilder: (context, action) => card,
+          openColor: r.bg,
+          openBuilder: (context, action) => Editor(path: widget.filePath),
+          transitionDuration: transitionDuration,
+          routeSettings: RouteSettings(
+            name: RoutePaths.editFilePath(widget.filePath),
           ),
+          onClosed: (_) => _refreshThumbnailAfterDelay(),
         );
       },
     );
@@ -292,18 +285,34 @@ class _PreviewCardState extends State<PreviewCard> {
   }
 }
 
+/// Koyu temada çevrilmiş önizleme: kağıt simsiyah değil, kartın renginde
+/// görünür. `screen` siyahı [kart] rengine taşır, açık mürekkebi korur; not
+/// dosyası ve kayıtlı önizleme değişmez. [kart] null ise kağıt olduğu gibi.
+class const _KartKagidi({
+  required final Color? kart,
+  required final Widget child,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    if (kart == null) return child;
+    return ColorFiltered(
+      colorFilter: ColorFilter.mode(kart!, BlendMode.screen),
+      child: InvertWidget(child: child),
+    );
+  }
+}
+
 class const _FallbackThumbnail() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final r = TarusRenkler.of(context);
     return ColoredBox(
-      color: InnerCanvas.defaultBackgroundColor,
+      color: r.card,
       child: Center(
         child: Text(
           t.home.noPreviewAvailable,
-          style: TextTheme.of(context).bodyMedium?.copyWith(
-            color: Stroke.defaultColor.withValues(alpha: 0.7),
-            fontStyle: FontStyle.italic,
-          ),
+          style: TextTheme.of(context).bodyMedium
+              ?.copyWith(color: r.muted, fontStyle: FontStyle.italic),
           textAlign: .center,
         ),
       ),

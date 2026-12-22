@@ -142,7 +142,7 @@ class _EditorBottomSheetState extends State<EditorBottomSheet> {
                       }
                     : null,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: r.danger,
+                  foregroundColor: r.dangerText,
                   side: BorderSide(color: r.danger.withValues(alpha: 0.45)),
                 ),
                 icon: const Icon(TarusIkon.sil, size: 18),
@@ -291,7 +291,6 @@ class _EditorBottomSheetState extends State<EditorBottomSheet> {
               builder: (context, setState) {
                 final isWatchingServer = widget.getIsWatchingServer();
                 return TarusKart(
-                  golge: false,
                   onTap: () => setState(() {
                     widget.setIsWatchingServer(!isWatchingServer);
                   }),
@@ -344,7 +343,7 @@ class _EditorBottomSheetState extends State<EditorBottomSheet> {
 }
 
 /// Kaydırıcılı ayar kartı (satır aralığı, çizgi kalınlığı): başlık, sağda
-/// değer rozeti, açıklama ve kaydırıcı.
+/// değer, açıklama ve kaydırıcı.
 class const _KaydiriciKart({
   required final String baslik,
   required final String aciklama,
@@ -358,7 +357,6 @@ class const _KaydiriciKart({
   Widget build(BuildContext context) {
     final r = TarusRenkler.of(context);
     return TarusKart(
-      golge: false,
       padding: const .fromLTRB(TarusOlcu.kart, 12, TarusOlcu.kart, 4),
       child: Column(
         crossAxisAlignment: .stretch,
@@ -375,27 +373,13 @@ class const _KaydiriciKart({
                   ),
                 ),
               ),
-              Container(
-                constraints: const BoxConstraints(minWidth: 36),
-                padding: const .symmetric(horizontal: 8, vertical: 2),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa),
-                  borderRadius: const .all(.circular(999)),
-                  border: Border.all(
-                    color: r.accent.withValues(
-                      alpha: TarusOlcu.seciliKenarAlfa,
-                    ),
-                  ),
-                ),
-                child: Text(
-                  '$deger',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: r.accent,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
+              Text(
+                '$deger',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: r.accentText,
+                  fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
             ],

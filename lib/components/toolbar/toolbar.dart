@@ -286,7 +286,7 @@ class _ToolbarState extends State<Toolbar> {
                 backgroundColor: WidgetStateProperty.all(
                   r.accent.withValues(alpha: TarusOlcu.seciliZeminAlfa),
                 ),
-                foregroundColor: WidgetStateProperty.all(r.accent),
+                foregroundColor: WidgetStateProperty.all(r.accentText),
                 side: WidgetStateProperty.all(
                   BorderSide(
                     color: r.accent.withValues(

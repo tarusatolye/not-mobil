@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saber/components/baglam_menusu.dart';
 import 'package:saber/data/flavor_config.dart';
+import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/pages/user/hata_bildir_sayfasi.dart';
 
 /// Basılı tutunca Hata bildir: pusula-mobil / posta-mobil `BaglamMenusu`.
 void main() {
   setUpAll(FlavorConfig.setup);
+  setUpAll(() => LocaleSettings.setLocaleRaw('tr'));
 
   var kartSecildi = 0;
 

@@ -45,6 +45,7 @@ import 'package:saber/data/tools/select.dart';
 import 'package:saber/data/tools/shape_pen.dart';
 import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/pages/home/whiteboard.dart';
+import 'package:saber/tarus/tarus_bildirim.dart';
 import 'package:saber/tarus/tarus_bilesenler.dart';
 import 'package:saber/tarus/tarus_ikon.dart';
 import 'package:saber/tarus/tarus_renkler.dart';
@@ -1626,10 +1627,10 @@ class EditorState extends State<Editor> {
               case .waitingToSave:
                 assert(!didPop);
                 saveToFile(); // trigger save now
-                snackBarNeedsToSaveBeforeExiting();
+                kaydedilmediBildir();
               case .saving:
                 assert(!didPop);
-                snackBarNeedsToSaveBeforeExiting();
+                kaydedilmediBildir();
               case .saved:
                 break;
             }
@@ -1641,7 +1642,6 @@ class EditorState extends State<Editor> {
         appBar: DynamicMaterialApp.isFullscreen
             ? null
             : AppBar(
-                toolbarHeight: kToolbarHeight,
                 title: widget.customTitle != null
                     ? Text(widget.customTitle!)
                     : Form(
@@ -1702,7 +1702,6 @@ class EditorState extends State<Editor> {
                         builder: (context) => TarusDialog(
                           title: Text(t.tarus.notMenusu),
                           kaydir: false,
-                          genislik: 500,
                           content: bottomSheet(context),
                         ),
                       );
@@ -1725,11 +1724,9 @@ class EditorState extends State<Editor> {
     );
   }
 
-  void snackBarNeedsToSaveBeforeExiting() {
+  void kaydedilmediBildir() {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(t.editor.needsToSaveBeforeExiting)));
+    TarusBildirim.goster(context, t.editor.needsToSaveBeforeExiting, .uyari);
   }
 
   Widget bottomSheet(BuildContext context) {
@@ -1988,23 +1985,13 @@ class EditorState extends State<Editor> {
     final disableReadOnly =
         await showDialog(
           context: context,
-          builder: (context) => TarusDialog(
-            title: Text(t.editor.versionTooNew.title),
-            content: Row(
-              crossAxisAlignment: .start,
-              children: [
-                Icon(
-                  TarusIkon.uyari,
-                  size: 18,
-                  color: TarusRenkler.of(context).warning,
-                ),
-                const SizedBox(width: 10),
-                Expanded(child: Text(t.editor.versionTooNew.subtitle)),
-              ],
-            ),
+          builder: (context) => TarusOnay(
+            baslik: t.editor.versionTooNew.title,
+            mesaj: t.editor.versionTooNew.subtitle,
+            renk: TarusRenkler.of(context).warningText,
             // Yeni sürümün kaydettiği notu düzenlemek veri kaybettirebilir:
             // izin düğmesi tehlike renginde.
-            actions: [
+            dugmeler: [
               TarusDialogDugmesi(
                 child: Text(t.common.cancel),
                 onPressed: () => Navigator.pop(context, false),
