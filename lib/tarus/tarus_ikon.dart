@@ -9,7 +9,7 @@ import 'package:lucide_icons_flutter/lucide_icons_600.dart';
 /// değişecekse yalnız bu dosya değişir.
 abstract final class TarusIkon {
   // Gezinme
-  static const IconData hizliBakis = LucideIcons.house;
+  static const IconData hizliBakis = LucideIcons.layoutDashboard;
   static const IconData notlar = LucideIcons.notebookText;
   static const IconData beyazTahta = LucideIcons.penLine;
   static const IconData ayarlar = LucideIcons.settings;
