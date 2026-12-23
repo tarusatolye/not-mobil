@@ -1,0 +1,1 @@
+Refreshed look matching the other tarus apps: themes, login, buttons and dialogs. New opening screen with the logo. Deleting a folder with notes now asks for confirmation.

@@ -1,3 +1,1 @@
-• Hesap ekranı diğer tarus uygulamalarıyla aynı düzende: profil kartı, Eşitleme ve depolama, Destek ve Hesap bölümleri, uygulama sürüm kartı
-• Modern ve Karanlık temada mavi vurgu yerine Not'un taba marka rengi
-• Pencerelerde İptal düğmesi artık kırmızı değil nötr; üst çubuklar 54 pt ve alt çizgili
+Görünüm öteki tarus uygulamalarıyla aynı oldu: temalar, giriş ekranı, düğmeler ve pencereler yenilendi, artı düğmesi alt çubuğun içine alındı. Uygulama logolu yeni açılış ekranıyla açılır. İçinde not olan klasör silinirken onay istenir.

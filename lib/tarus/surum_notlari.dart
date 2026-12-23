@@ -10,6 +10,14 @@ const ilkYayin = '2 Ekim 2026';
 
 const surumNotlari = <SurumNotu>[
   SurumNotu(
+    '1.3.5',
+    '23 Aralık 2026',
+    'Görünüm öteki tarus uygulamalarıyla aynı oldu: temalar, giriş ekranı, '
+        'düğmeler ve pencereler yenilendi, artı düğmesi alt çubuğun içine alındı. '
+        'Uygulama logolu yeni açılış ekranıyla açılır. İçinde not olan klasör '
+        'silinirken onay istenir.',
+  ),
+  SurumNotu(
     '1.3.4',
     '30 Kasım 2026',
     'Ayarlar ve pencereler diğer tarus uygulamalarıyla aynı görünümde; '
