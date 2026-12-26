@@ -683,18 +683,18 @@ packages:
     dependency: "direct main"
     description:
       name: go_router
-      sha256: e6a22be350fee0b36b17cbb9f786fec804d314b9187149353877a575ef25ef2c
+      sha256: d7a3576cb312649eaa51f2356450aed686085fb58fcdebda5b359aa951eef7ea
       url: "https://pub.dev"
     source: hosted
-    version: "18.2.1"
+    version: "17.5.0"
   golden_screenshot:
     dependency: "direct dev"
     description:
       name: golden_screenshot
-      sha256: "305ab1e46c6936302ccff6f17282a70a42975d0ae75751cc87c7b01eb61d266d"
+      sha256: "94857cfbdb3ff25cd24ebd7d9f0d21d08a8f1c198fc3529c76edb73c29158d92"
       url: "https://pub.dev"
     source: hosted
-    version: "12.2.0"
+    version: "11.2.0"
   hooks:
     dependency: transitive
     description:
@@ -868,14 +868,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.3"
-  listen:
-    dependency: transitive
-    description:
-      name: listen
-      sha256: "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.1"
   logging:
     dependency: "direct main"
     description:
@@ -1811,10 +1803,10 @@ packages:
     dependency: transitive
     description:
       name: test_api
-      sha256: "0a10344e901e5b2e63819567951cb6a06673ed6b84f40462188ff5a0c41f371f"
+      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.14"
+    version: "0.7.12"
   timezone:
     dependency: transitive
     description:
