@@ -7,6 +7,7 @@ version: 2
 updates:
   - package-ecosystem: "pub" # See documentation for possible values
     directory: "/" # Location of package manifests
+    target-branch: "test"
     schedule:
       interval: "monthly"
     groups:
@@ -16,6 +17,7 @@ updates:
       default-days: 7
   - package-ecosystem: "github-actions"
     directory: "/"
+    target-branch: "test"
     schedule:
       interval: "weekly"
     groups:
